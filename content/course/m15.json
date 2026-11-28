@@ -1,0 +1,818 @@
+{
+  "module": {
+    "id": "m15",
+    "number": 15,
+    "title": {
+      "es": "Fundamentos de accesibilidad",
+      "en": "Accessibility fundamentals"
+    },
+    "summary": {
+      "es": "Semántica, teclado, ARIA y pruebas: una base práctica para que las páginas funcionen para todas las personas.",
+      "en": "Semantics, keyboard, ARIA, and testing: a practical base so pages work for everyone."
+    },
+    "lessons": [
+      {
+        "id": "m15-l01",
+        "moduleId": "m15",
+        "order": 1,
+        "title": {
+          "es": "Semántica y nombre accesible",
+          "en": "Semantics and accessible names"
+        },
+        "summary": {
+          "es": "El elemento correcto aporta rol, nombre y estado; el nombre visible debe coincidir con el anunciado.",
+          "en": "The right element provides role, name, and state; the visible name should match the announced one."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m14-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Elegir el elemento nativo que ya aporta el rol necesario.",
+            "en": "Choose the native element that already provides the needed role."
+          },
+          {
+            "es": "Comprobar que cada control tiene un nombre accesible útil.",
+            "en": "Verify that every control has a useful accessible name."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "La accesibilidad empieza antes que ARIA: empieza en la elección del elemento. Un `button` llega con rol de botón, foco, respuesta a Enter y Espacio, y un nombre tomado de su texto. Un `div` con `onclick` llega sin nada de eso.\n\nEl nombre accesible es lo que el lector de pantalla anuncia. Se calcula, en orden, desde `aria-labelledby`, `aria-label`, el contenido del elemento o la etiqueta asociada. Cuanto más confíes en el texto visible, menos probable es que el nombre y la interfaz se contradigan.",
+              "en": "Accessibility starts before ARIA: it starts with element choice. A `button` arrives with a button role, focus, Enter and Space handling, and a name taken from its text. A `div` with `onclick` arrives with none of that.\n\nThe accessible name is what a screen reader announces. It is computed, in order, from `aria-labelledby`, `aria-label`, the element's content, or its associated label. The more you rely on visible text, the less likely the name and the interface will contradict each other."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Una región con título también necesita nombre. Si usas `aria-labelledby`, el `id` referenciado debe existir una sola vez y contener el texto del encabezado. Un `id` duplicado o inexistente deja la región sin nombre, aunque el encabezado se vea perfectamente en pantalla.",
+              "en": "A titled region also needs a name. If you use `aria-labelledby`, the referenced `id` must exist exactly once and contain the heading text. A duplicate or missing `id` leaves the region unnamed, even if the heading looks perfect on screen."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<main>\n  <h1>Preferencias de la cuenta</h1>\n  <section aria-labelledby=\"titulo-privacidad\">\n    <h2 id=\"titulo-privacidad\">Privacidad</h2>\n    <p>Elige quién puede ver tu perfil.</p>\n    <button type=\"button\">Guardar cambios</button>\n  </section>\n</main>",
+            "caption": {
+              "es": "La sección toma su nombre del encabezado y el botón del texto visible.",
+              "en": "The section takes its name from the heading and the button from its visible text."
+            }
+          },
+          {
+            "id": "compara",
+            "type": "compare",
+            "title": {
+              "es": "Compara",
+              "en": "Compare"
+            },
+            "bad": "<div class=\"boton\" onclick=\"guardar()\">Guardar</div>",
+            "good": "<button type=\"button\">Guardar</button>",
+            "why": {
+              "es": "El botón nativo ya tiene rol, foco y teclado; el div obliga a reconstruirlos.",
+              "en": "The native button already has role, focus, and keyboard behavior; the div forces you to rebuild them."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "warning",
+            "title": {
+              "es": "Cuidado",
+              "en": "Watch out"
+            },
+            "body": {
+              "es": "Un `aria-label` que no coincide con el texto visible rompe el control por voz: la persona dice lo que ve y el sistema busca otra cosa.",
+              "en": "An `aria-label` that does not match the visible text breaks voice control: the person says what they see and the system looks for something else."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada control usa un elemento nativo cuando existe.",
+                "Cada control tiene un nombre que describe su acción.",
+                "Los `id` referenciados por `aria-labelledby` existen una sola vez."
+              ],
+              "en": [
+                "Every control uses a native element when one exists.",
+                "Every control has a name describing its action.",
+                "IDs referenced by `aria-labelledby` exist exactly once."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Sustituye el div pulsable por un botón nativo y comprueba su nombre.",
+              "en": "Replace the clickable div with a native button and check its name."
+            },
+            "exerciseId": "ex-m15-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El elemento nativo aporta rol, nombre y teclado.",
+            "El nombre accesible debe coincidir con el texto visible.",
+            "Un `id` roto deja sin nombre a la región."
+          ],
+          "en": [
+            "The native element provides role, name, and keyboard behavior.",
+            "The accessible name should match the visible text.",
+            "A broken `id` leaves the region unnamed."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<div role=\"button\" tabindex=\"0\">Enviar</div>",
+            "good": "<button type=\"button\">Enviar</button>",
+            "why": {
+              "es": "El rol no añade el comportamiento de teclado ni el estado del botón nativo.",
+              "en": "The role does not add native keyboard behavior or button state."
+            }
+          },
+          {
+            "bad": "<section aria-labelledby=\"privacidad\"><h2>Privacidad</h2></section>",
+            "good": "<section aria-labelledby=\"privacidad\"><h2 id=\"privacidad\">Privacidad</h2></section>",
+            "why": {
+              "es": "Sin el `id`, la referencia no resuelve y la sección queda sin nombre.",
+              "en": "Without the `id`, the reference does not resolve and the section stays unnamed."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿De dónde toma su nombre un `button` sin ARIA?",
+              "en": "Where does a `button` without ARIA take its name from?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "De su texto visible",
+                  "en": "From its visible text"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Del nombre del archivo",
+                  "en": "From the file name"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "De su clase CSS",
+                  "en": "From its CSS class"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El contenido del botón es su nombre accesible por defecto.",
+              "en": "The button's content is its default accessible name."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m15-01",
+          "ex-m15-02",
+          "ex-m15-03"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "accessibility",
+            "the button element",
+            "headings",
+            "ARIA in HTML"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m15-l02",
+        "moduleId": "m15",
+        "order": 2,
+        "title": {
+          "es": "Teclado y orden de foco",
+          "en": "Keyboard and focus order"
+        },
+        "summary": {
+          "es": "El orden de tabulación sigue el DOM; los atajos de foco suelen crear más problemas de los que resuelven.",
+          "en": "Tab order follows the DOM; focus shortcuts usually create more problems than they solve."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m15-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Recorrer una página solo con teclado y detectar bloqueos.",
+            "en": "Traverse a page with the keyboard only and spot traps."
+          },
+          {
+            "es": "Escribir un enlace de salto al contenido principal.",
+            "en": "Write a skip link to the main content."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Quien no usa ratón navega con Tab, Mayús+Tab, Enter, Espacio y las flechas. El orden de tabulación sigue el orden del DOM, no la posición visual. Si el CSS reordena bloques, el foco puede saltar de forma extraña: la solución es ordenar el HTML como se lee.\n\nSolo son enfocables los elementos interactivos nativos y lo que tenga `tabindex`. Un `tabindex` positivo saca el elemento del orden natural y casi siempre empeora la experiencia. Evítalo.",
+              "en": "People who do not use a mouse navigate with Tab, Shift+Tab, Enter, Space, and the arrow keys. Tab order follows DOM order, not visual position. If CSS reorders blocks, focus can jump strangely: the fix is to order the HTML as it is read.\n\nOnly native interactive elements and elements with `tabindex` are focusable. A positive `tabindex` removes the element from the natural order and almost always makes things worse. Avoid it."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Un enlace de salto es el primer elemento enfocable de la página. Apunta al `id` de `main` y permite saltar la navegación repetida en cada página. No necesita JavaScript y beneficia a teclado, lectores de pantalla y personas con fatiga visual.",
+              "en": "A skip link is the first focusable element on the page. It points to the `id` of `main` and lets people skip navigation that repeats on every page. It needs no JavaScript and helps keyboard users, screen reader users, and people with visual fatigue."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<body>\n  <a href=\"#contenido\">Saltar al contenido</a>\n  <header>\n    <nav aria-label=\"Principal\">\n      <a href=\"index.html\">Inicio</a>\n    </nav>\n  </header>\n  <main id=\"contenido\">\n    <h1>Mi página</h1>\n  </main>\n</body>",
+            "caption": {
+              "es": "El primer Tab llega al salto; el segundo, a la navegación.",
+              "en": "The first Tab reaches the skip link; the second, the navigation."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "warning",
+            "title": {
+              "es": "Cuidado",
+              "en": "Watch out"
+            },
+            "body": {
+              "es": "`tabindex=\"0\"` en un div no lo convierte en botón: añade foco, pero Enter y Espacio siguen sin hacer nada.",
+              "en": "`tabindex=\"0\"` on a div does not make it a button: it adds focus, but Enter and Space still do nothing."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "La página se recorre entera con Tab sin trampas.",
+                "No hay `tabindex` positivos.",
+                "Existe un enlace de salto al contenido principal."
+              ],
+              "en": [
+                "The whole page can be traversed with Tab without traps.",
+                "There are no positive `tabindex` values.",
+                "A skip link to the main content exists."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Añade un enlace de salto que apunte al `main` de la página.",
+              "en": "Add a skip link that points to the page's `main`."
+            },
+            "exerciseId": "ex-m15-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El orden de foco sigue el orden del DOM.",
+            "Los `tabindex` positivos rompen el orden natural.",
+            "El enlace de salto evita la navegación repetida."
+          ],
+          "en": [
+            "Focus order follows DOM order.",
+            "Positive `tabindex` values break the natural order.",
+            "The skip link avoids repeated navigation."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<a href=\"inicio.html\" tabindex=\"3\">Inicio</a>",
+            "good": "<a href=\"inicio.html\">Inicio</a>",
+            "why": {
+              "es": "Un `tabindex` positivo crea un orden paralelo difícil de predecir.",
+              "en": "A positive `tabindex` creates a parallel order that is hard to predict."
+            }
+          },
+          {
+            "bad": "<div tabindex=\"0\" onclick=\"enviar()\">Enviar</div>",
+            "good": "<button type=\"button\">Enviar</button>",
+            "why": {
+              "es": "El foco no sustituye el comportamiento de teclado de un botón.",
+              "en": "Focus does not replace a button's keyboard behavior."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué determina el orden de tabulación por defecto?",
+              "en": "What determines the default tab order?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "El orden del DOM",
+                  "en": "DOM order"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "El tamaño de la fuente",
+                  "en": "Font size"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "El color de cada bloque",
+                  "en": "Each block's color"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El navegador recorre el documento en orden, salvo que un `tabindex` lo altere.",
+              "en": "The browser traverses the document in order unless a `tabindex` changes it."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m15-04",
+          "ex-m15-05",
+          "ex-m15-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "accessibility",
+            "the button element",
+            "headings",
+            "ARIA in HTML"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m15-l03",
+        "moduleId": "m15",
+        "order": 3,
+        "title": {
+          "es": "ARIA con criterio",
+          "en": "ARIA with judgment"
+        },
+        "summary": {
+          "es": "Roles, estados y regiones activas: cuándo ARIA añade información y cuándo solo añade ruido.",
+          "en": "Roles, states, and live regions: when ARIA adds information and when it only adds noise."
+        },
+        "estimatedMinutes": 13,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m15-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Aplicar la primera regla de ARIA: no usar ARIA si existe HTML nativo.",
+            "en": "Apply the first rule of ARIA: do not use ARIA if native HTML exists."
+          },
+          {
+            "es": "Expresar estados como `aria-expanded`, `aria-current` y regiones activas.",
+            "en": "Express states such as `aria-expanded`, `aria-current`, and live regions."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "ARIA describe roles, estados y propiedades para tecnologías de asistencia. No cambia el comportamiento: un `role=\"button\"` no añade teclado, foco ni envío. Por eso la primera regla es usar el elemento nativo y reservar ARIA para lo que HTML no puede expresar.\n\nLos estados deben actualizarse cuando cambian. `aria-expanded=\"false\"` describe un panel cerrado; si el panel se abre y el atributo no cambia, la tecnología de asistencia miente. En una página estática puedes marcar el estado inicial, pero el ejercicio real es mantenerlo sincronizado.",
+              "en": "ARIA describes roles, states, and properties for assistive technology. It does not change behavior: `role=\"button\"` adds no keyboard, focus, or submission. That is why the first rule is to use the native element and reserve ARIA for what HTML cannot express.\n\nStates must be updated when they change. `aria-expanded=\"false\"` describes a closed panel; if the panel opens and the attribute does not change, assistive technology is being lied to. On a static page you can mark the initial state, but the real exercise is keeping it in sync."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "`aria-current=\"page\"` marca el enlace de la página actual dentro de la navegación. `role=\"status\"` con `aria-live=\"polite\"` anuncia un mensaje cuando aparece, sin interrumpir. Usa regiones activas para confirmaciones y errores, no para contenido decorativo que cambia todo el tiempo.",
+              "en": "`aria-current=\"page\"` marks the link for the current page inside navigation. `role=\"status\"` with `aria-live=\"polite\"` announces a message when it appears, without interrupting. Use live regions for confirmations and errors, not for decorative content that changes constantly."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<nav aria-label=\"Principal\">\n  <a href=\"index.html\">Inicio</a>\n  <a href=\"catalogo.html\" aria-current=\"page\">Catálogo</a>\n</nav>\n\n<button type=\"button\" aria-expanded=\"false\" aria-controls=\"detalles\">\n  Ver detalles\n</button>\n<section id=\"detalles\" hidden>\n  <h2>Detalles del pedido</h2>\n</section>\n\n<p role=\"status\" aria-live=\"polite\">Cambios guardados.</p>",
+            "caption": {
+              "es": "Estado de página, panel plegable y mensaje de estado.",
+              "en": "Current page state, collapsible panel, and a status message."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "danger",
+            "title": {
+              "es": "Regla de oro",
+              "en": "Golden rule"
+            },
+            "body": {
+              "es": "No ARIA es mejor que ARIA incorrecta. Un rol que promete un comportamiento inexistente es peor que un div honesto.",
+              "en": "No ARIA is better than bad ARIA. A role that promises behavior that does not exist is worse than an honest div."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada rol tiene el comportamiento que promete.",
+                "Los estados reflejan la situación real del componente.",
+                "Las regiones activas se usan para mensajes relevantes."
+              ],
+              "en": [
+                "Every role has the behavior it promises.",
+                "States reflect the component's real situation.",
+                "Live regions are used for relevant messages."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Convierte un aviso visual en una región de estado anunciada.",
+              "en": "Turn a visual notice into an announced status region."
+            },
+            "exerciseId": "ex-m15-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "ARIA describe; no implementa comportamiento.",
+            "Los estados deben mantenerse sincronizados.",
+            "`aria-current` y las regiones activas resuelven casos concretos."
+          ],
+          "en": [
+            "ARIA describes; it does not implement behavior.",
+            "States must stay in sync.",
+            "`aria-current` and live regions solve specific cases."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<div role=\"button\">Cerrar</div>",
+            "good": "<button type=\"button\">Cerrar</button>",
+            "why": {
+              "es": "El rol sin teclado ni foco crea un control inutilizable.",
+              "en": "The role without keyboard or focus creates an unusable control."
+            }
+          },
+          {
+            "bad": "<p aria-live=\"assertive\">Oferta del día</p>",
+            "good": "<p role=\"status\" aria-live=\"polite\">Cambios guardados.</p>",
+            "why": {
+              "es": "Lo asertivo interrumpe; resérvalo para errores urgentes.",
+              "en": "Assertive interrupts; reserve it for urgent errors."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo marca el enlace de la página actual?",
+              "en": "Which attribute marks the link to the current page?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "aria-current=\"page\"",
+                  "en": "aria-current=\"page\""
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "aria-expanded=\"page\"",
+                  "en": "aria-expanded=\"page\""
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "role=\"page\"",
+                  "en": "role=\"page\""
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`aria-current` con el valor `page` identifica el elemento actual.",
+              "en": "`aria-current` with the value `page` identifies the current item."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m15-07",
+          "ex-m15-08",
+          "ex-m15-09"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "accessibility",
+            "the button element",
+            "headings",
+            "ARIA in HTML"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m15-l04",
+        "moduleId": "m15",
+        "order": 4,
+        "title": {
+          "es": "Formularios, tablas y pruebas",
+          "en": "Forms, tables, and testing"
+        },
+        "summary": {
+          "es": "Etiquetas, leyendas, cabeceras de tabla y una rutina de prueba que no depende de la vista.",
+          "en": "Labels, legends, table headers, and a testing routine that does not depend on sight."
+        },
+        "estimatedMinutes": 13,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m15-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Asociar etiquetas, ayudas y agrupaciones a los controles.",
+            "en": "Associate labels, hints, and groups with controls."
+          },
+          {
+            "es": "Probar una página con teclado, zoom y árbol de accesibilidad.",
+            "en": "Test a page with keyboard, zoom, and the accessibility tree."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Cada control necesita un nombre. La etiqueta visible con `for` e `id` es la forma más robusta; envolver el control en `label` también funciona. El `placeholder` no es una etiqueta: desaparece al escribir y suele tener poco contraste.\n\nCuando varios controles forman una decisión, agrúpalos con `fieldset` y `legend`. Para una ayuda adicional, enlaza el texto con `aria-describedby`. La ayuda se anuncia después del nombre y no lo sustituye.",
+              "en": "Every control needs a name. The visible label with `for` and `id` is the most robust form; wrapping the control in `label` also works. `placeholder` is not a label: it disappears while typing and often has poor contrast.\n\nWhen several controls form one decision, group them with `fieldset` and `legend`. For extra help, link the text with `aria-describedby`. The hint is announced after the name and does not replace it."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "En tablas de datos, `caption` describe la tabla y `th` con `scope` relaciona cada celda con su cabecera. En una tabla de maquetación no hay cabeceras que anunciar: otra razón para no usar tablas para diseñar.\n\nPrueba con Tab, con zoom al 200 %, con el CSS desactivado y con el árbol de accesibilidad del navegador. Si el contenido sigue teniendo sentido en esos contextos, la estructura es sólida.",
+              "en": "In data tables, `caption` describes the table and `th` with `scope` relates each cell to its header. In a layout table there are no headers to announce: another reason not to use tables for design.\n\nTest with Tab, at 200% zoom, with CSS disabled, and with the browser's accessibility tree. If the content still makes sense in those contexts, the structure is solid."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<form>\n  <fieldset>\n    <legend>Datos de contacto</legend>\n    <label for=\"nombre\">Nombre</label>\n    <input id=\"nombre\" name=\"nombre\" type=\"text\" aria-describedby=\"ayuda-nombre\" required>\n    <p id=\"ayuda-nombre\">Escribe tu nombre completo.</p>\n  </fieldset>\n</form>\n\n<table>\n  <caption>Temperaturas de la semana</caption>\n  <thead>\n    <tr><th scope=\"col\">Día</th><th scope=\"col\">Máxima</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Lunes</td><td>21 °C</td></tr>\n  </tbody>\n</table>",
+            "caption": {
+              "es": "Grupo con leyenda, ayuda enlazada y tabla con cabeceras.",
+              "en": "A group with a legend, linked help, and a table with headers."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Prueba barata",
+              "en": "A cheap test"
+            },
+            "body": {
+              "es": "Desactiva el CSS y recorre la página con Tab. Si algo deja de entenderse, la culpa no es del CSS: falta estructura.",
+              "en": "Disable CSS and traverse the page with Tab. If something stops making sense, CSS is not to blame: structure is missing."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada control tiene etiqueta visible y asociada.",
+                "Los grupos usan `fieldset` y `legend`.",
+                "Las tablas de datos tienen `caption` y `th` con `scope`."
+              ],
+              "en": [
+                "Every control has a visible, associated label.",
+                "Groups use `fieldset` and `legend`.",
+                "Data tables have `caption` and `th` with `scope`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Añade leyenda, etiqueta y ayuda a un campo de formulario.",
+              "en": "Add a legend, a label, and a hint to a form field."
+            },
+            "exerciseId": "ex-m15-10"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "La etiqueta visible es el nombre más fiable.",
+            "`fieldset` y `legend` agrupan decisiones.",
+            "Las tablas de datos necesitan cabeceras con `scope`."
+          ],
+          "en": [
+            "The visible label is the most reliable name.",
+            "`fieldset` and `legend` group decisions.",
+            "Data tables need headers with `scope`."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<input type=\"email\" placeholder=\"Correo\">",
+            "good": "<label for=\"correo\">Correo</label><input id=\"correo\" type=\"email\" placeholder=\"nombre@dominio.test\">",
+            "why": {
+              "es": "El placeholder desaparece y no es un nombre accesible estable.",
+              "en": "The placeholder disappears and is not a stable accessible name."
+            }
+          },
+          {
+            "bad": "<table><tr><td>Ciudad</td><td>Población</td></tr></table>",
+            "good": "<table><caption>Ciudades</caption><thead><tr><th scope=\"col\">Ciudad</th><th scope=\"col\">Población</th></tr></thead></table>",
+            "why": {
+              "es": "Sin `th`, cada dato se anuncia sin su cabecera.",
+              "en": "Without `th`, each datum is announced without its header."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento describe el propósito de una tabla?",
+              "en": "Which element describes a table's purpose?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "caption",
+                  "en": "caption"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "figcaption",
+                  "en": "figcaption"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "legend",
+                  "en": "legend"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`caption` es el título de la tabla y se anuncia con ella.",
+              "en": "`caption` is the table's title and is announced with it."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m15-10",
+          "ex-m15-11",
+          "ex-m15-12"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "accessibility",
+            "the button element",
+            "headings",
+            "ARIA in HTML"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

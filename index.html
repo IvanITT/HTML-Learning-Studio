@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <title>HTML Learning Studio</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/views.css">
+  <link rel="stylesheet" href="assets/css/editor.css">
+</head>
+<body>
+  <div id="app">
+    <div class="boot-screen" role="status" aria-live="polite">
+      <svg class="boot-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="15" fill="currentColor" opacity="0.12"></rect>
+        <path d="M22 20 12 32l10 12M42 20l10 12-10 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
+        <circle cx="32" cy="32" r="3" fill="currentColor"></circle>
+      </svg>
+      <p class="boot-text">Cargando HTML Learning Studio…<span lang="en"> · Loading…</span></p>
+      <div class="boot-skeleton" aria-hidden="true">
+        <span class="skeleton"></span>
+        <span class="skeleton"></span>
+        <span class="skeleton"></span>
+      </div>
+    </div>
+  </div>
+  <noscript>
+    <p class="noscript-message">HTML Learning Studio necesita JavaScript para funcionar. / HTML Learning Studio requires JavaScript.</p>
+  </noscript>
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>

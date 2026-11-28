@@ -1,0 +1,935 @@
+{
+  "module": {
+    "id": "m01",
+    "number": 1,
+    "title": {
+      "es": "Primeros pasos",
+      "en": "Getting started"
+    },
+    "summary": {
+      "es": "Qué es HTML, cómo lo interpreta el navegador y cómo se escribe un documento válido desde la primera línea.",
+      "en": "What HTML is, how browsers interpret it, and how to write a valid document from the very first line."
+    },
+    "lessons": [
+      {
+        "id": "m01-l01",
+        "moduleId": "m01",
+        "order": 1,
+        "title": {
+          "es": "Qué es HTML y cómo lo lee el navegador",
+          "en": "What HTML is and how browsers read it"
+        },
+        "summary": {
+          "es": "El lenguaje que describe la estructura y el significado de cada página web. Empieza aquí, sin dar por sabido nada.",
+          "en": "The language that describes the structure and meaning of every web page. Start here, with nothing taken for granted."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [],
+        "objectives": [
+          {
+            "es": "Explicar qué describe HTML y qué deja fuera.",
+            "en": "Explain what HTML describes and what it leaves out."
+          },
+          {
+            "es": "Reconocer las partes de un documento HTML completo.",
+            "en": "Recognize the parts of a complete HTML document."
+          },
+          {
+            "es": "Escribir una página válida con doctype, idioma, título y contenido.",
+            "en": "Write a valid page with a doctype, language, title, and content."
+          }
+        ],
+        "sections": [
+          {
+            "id": "estructura",
+            "type": "prose",
+            "title": {
+              "es": "La web empieza con estructura",
+              "en": "The web starts with structure"
+            },
+            "body": {
+              "es": "Cuando abres una página, el navegador no ve «párrafos» ni «botones»: recibe texto y lo convierte en un árbol de nodos llamado DOM. HTML es el lenguaje que describe ese árbol.\n\nNo es un lenguaje de programación: no tiene variables ni bucles. Es un lenguaje de marcado. Usas etiquetas para decir qué es cada cosa —un título, un párrafo, una imagen, un enlace— y el navegador decide cómo presentarla.\n\nEsa separación importa. HTML describe el significado; CSS se encarga de la apariencia y JavaScript del comportamiento.",
+              "en": "When you open a page, the browser does not see \"paragraphs\" or \"buttons\": it receives text and turns it into a tree of nodes called the DOM. HTML is the language that describes that tree.\n\nIt is not a programming language: it has no variables or loops. It is a markup language. You use tags to say what each thing is —a heading, a paragraph, an image, a link— and the browser decides how to present it.\n\nThat separation matters. HTML describes meaning; CSS handles appearance and JavaScript handles behavior."
+            }
+          },
+          {
+            "id": "idea-clave",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Una idea que lo cambia todo",
+              "en": "An idea that changes everything"
+            },
+            "body": {
+              "es": "Elige la etiqueta por lo que el contenido es, no por cómo se ve. Un titular es `h1` porque encabeza la página, no porque sea grande. Un texto importante es `strong` porque aporta énfasis semántico, no porque esté en negrita.",
+              "en": "Choose a tag for what the content is, not for how it looks. A heading is `h1` because it leads the page, not because it is large. Important text is `strong` because it carries semantic emphasis, not because it is bold."
+            }
+          },
+          {
+            "id": "documento-minimo",
+            "type": "code",
+            "title": {
+              "es": "Un documento mínimo",
+              "en": "A minimal document"
+            },
+            "code": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Mi primera página</title>\n  </head>\n  <body>\n    <h1>Hola, mundo</h1>\n    <p>Esto ya es una página web completa.</p>\n  </body>\n</html>",
+            "caption": {
+              "es": "Cinco decisiones: doctype, idioma, codificación, título y contenido.",
+              "en": "Five decisions: doctype, language, encoding, title, and content."
+            }
+          },
+          {
+            "id": "anatomia",
+            "type": "prose",
+            "title": {
+              "es": "Anatomía, línea por línea",
+              "en": "Anatomy, line by line"
+            },
+            "body": {
+              "es": "`<!DOCTYPE html>` no es una etiqueta: es una declaración que indica al navegador que use el modo estándar.\n\n`<html lang=\"es\">` es la raíz del documento. El atributo `lang` declara el idioma principal y ayuda a lectores de pantalla, traductores y buscadores.\n\n`<head>` guarda metadatos: información sobre la página que no se muestra en el contenido. Allí viven `meta charset=\"utf-8\"`, que permite representar acentos y otros caracteres, y `<title>`, el texto de la pestaña.\n\n`<body>` contiene lo visible: encabezados, párrafos, imágenes, enlaces y todo lo demás.",
+              "en": "`<!DOCTYPE html>` is not a tag: it is a declaration that tells the browser to use standards mode.\n\n`<html lang=\"es\">` is the root of the document. The `lang` attribute declares the main language and helps screen readers, translators, and search engines.\n\n`<head>` holds metadata: information about the page that is not shown in the content. This is where `meta charset=\"utf-8\"`, which lets the page represent accents and other characters, and `<title>`, the text in the tab, live.\n\n`<body>` holds what is visible: headings, paragraphs, images, links, and everything else."
+            }
+          },
+          {
+            "id": "demo",
+            "type": "demo",
+            "title": {
+              "es": "Así se ve",
+              "en": "What it looks like"
+            },
+            "caption": {
+              "es": "El documento renderizado por el navegador. Sin CSS propio: solo HTML.",
+              "en": "The document rendered by the browser. No custom CSS: just HTML."
+            },
+            "html": "<style>\n  body { font-family: system-ui, sans-serif; padding: 1.1rem; color: #1d1b16; }\n  h1 { font-size: 1.5rem; margin: 0 0 0.4rem; }\n  p { margin: 0; line-height: 1.6; }\n</style>\n<h1>Hola, mundo</h1>\n<p>Esto ya es una página web completa.</p>"
+          },
+          {
+            "id": "comparacion",
+            "type": "compare",
+            "title": {
+              "es": "Dos formas de empezar",
+              "en": "Two ways to start"
+            },
+            "bad": "<h1>Mi página</h1>\n<p>Hola.</p>",
+            "good": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Mi página</title>\n  </head>\n  <body>\n    <h1>Mi página</h1>\n    <p>Hola.</p>\n  </body>\n</html>",
+            "why": {
+              "es": "El primer fragmento puede mostrarse, pero no declara idioma, codificación ni título. El segundo es un documento completo y predecible en cualquier navegador.",
+              "en": "The first fragment may render, but it declares no language, encoding, or title. The second is a complete, predictable document in any browser."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El doctype está en la primera línea.",
+                "El elemento `<html>` declara el idioma con `lang`.",
+                "`<head>` incluye `meta charset` y un `title` descriptivo.",
+                "Hay un solo `h1` y el texto vive dentro de elementos, no suelto."
+              ],
+              "en": [
+                "The doctype is on the first line.",
+                "The `<html>` element declares a language with `lang`.",
+                "`<head>` includes `meta charset` and a descriptive `title`.",
+                "There is a single `h1`, and text lives inside elements, not loose."
+              ]
+            }
+          },
+          {
+            "id": "parseo",
+            "type": "prose",
+            "title": {
+              "es": "Cómo lo procesa el navegador",
+              "en": "How the browser processes it"
+            },
+            "body": {
+              "es": "El navegador lee el HTML de arriba abajo y construye el DOM. Si falta una etiqueta de cierre, intenta repararlo; si el marcado es ambiguo, puede colocar los nodos donde no esperabas. Escribir HTML válido no es burocracia: es la forma de que todos los navegadores entiendan lo mismo.\n\nCuando algo no se ve como esperas, abre las herramientas de desarrollo (F12), inspecciona el DOM y compáralo con tu código. Esa costumbre te acompañará siempre.",
+              "en": "The browser reads HTML from top to bottom and builds the DOM. If a closing tag is missing, it tries to repair it; if the markup is ambiguous, it may place nodes somewhere you did not expect. Writing valid HTML is not bureaucracy: it is how every browser understands the same thing.\n\nWhen something does not look right, open the developer tools (F12), inspect the DOM, and compare it with your code. That habit will stay with you."
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Tu turno",
+              "en": "Your turn"
+            },
+            "body": {
+              "es": "Completa una mini biografía y comprueba que el documento cumple todos los requisitos estructurales.",
+              "en": "Complete a mini bio and check that the document meets every structural requirement."
+            },
+            "exerciseId": "ex-m01-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "HTML describe estructura y significado; CSS y JavaScript cubren apariencia y comportamiento.",
+            "Un documento completo declara doctype, idioma, codificación y título.",
+            "`head` contiene metadatos; `body`, el contenido visible.",
+            "El navegador construye un DOM y repara errores, pero no adivina tu intención."
+          ],
+          "en": [
+            "HTML describes structure and meaning; CSS and JavaScript cover appearance and behavior.",
+            "A complete document declares a doctype, language, encoding, and title.",
+            "`head` holds metadata; `body` holds the visible content.",
+            "The browser builds a DOM and repairs errors, but it cannot guess your intent."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<h1>Hola</h1>",
+            "good": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Mi página</title>\n  </head>\n  <body>\n    <h1>Hola</h1>\n  </body>\n</html>",
+            "why": {
+              "es": "Sin doctype, el navegador puede activar el modo quirks y aplicar reglas de diseño antiguas.",
+              "en": "Without a doctype, the browser may trigger quirks mode and apply old layout rules."
+            }
+          },
+          {
+            "bad": "<div class=\"titulo\">Hola</div>",
+            "good": "<h1>Hola</h1>",
+            "why": {
+              "es": "Una clase no aporta significado por sí sola. Un encabezado real comunica la estructura a lectores de pantalla y buscadores.",
+              "en": "A class carries no meaning by itself. A real heading communicates structure to screen readers and search engines."
+            }
+          },
+          {
+            "bad": "<p>Primer párrafo<p>Segundo párrafo",
+            "good": "<p>Primer párrafo</p>\n<p>Segundo párrafo</p>",
+            "why": {
+              "es": "El parser puede cerrar algunos elementos por ti, pero el DOM resultante puede no ser el que imaginabas. Cierra lo que abres.",
+              "en": "The parser may close some elements for you, but the resulting DOM may not be what you imagined. Close what you open."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué parte del documento contiene el texto que aparece en la pestaña del navegador?",
+              "en": "Which part of the document contains the text shown in the browser tab?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "El elemento `<title>` dentro de `<head>`.",
+                  "en": "The `<title>` element inside `<head>`."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "El primer `<h1>` dentro de `<body>`.",
+                  "en": "The first `<h1>` inside `<body>`."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "El elemento `<main>`.",
+                  "en": "The `<main>` element."
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "es": "El pie de página.",
+                  "en": "The page footer."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El título de la pestaña lo aporta `<title>` dentro de `<head>`. El `h1` es el encabezado visible del contenido y no tiene por qué coincidir.",
+              "en": "The tab title comes from `<title>` inside `<head>`. The `h1` is the visible content heading and does not have to match it."
+            }
+          },
+          {
+            "id": "kc2",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué aporta `lang=\"es\"` en el elemento `<html>`?",
+              "en": "What does `lang=\"es\"` on the `<html>` element provide?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Declara el idioma principal del contenido.",
+                  "en": "It declares the main language of the content."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Traduce la página automáticamente al español.",
+                  "en": "It automatically translates the page into Spanish."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Aplica el idioma a las reglas CSS.",
+                  "en": "It applies the language to CSS rules."
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "es": "Obliga a guardar el archivo en UTF-8.",
+                  "en": "It forces the file to be saved as UTF-8."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`lang` informa del idioma del contenido. Ayuda a lectores de pantalla a pronunciar, a los navegadores a traducir y a los buscadores a entender la página. La codificación se declara con `meta charset`.",
+              "en": "`lang` states the content language. It helps screen readers pronounce text, browsers offer translation, and search engines understand the page. Encoding is declared with `meta charset`."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m01-01",
+          "ex-m01-02",
+          "ex-m01-03"
+        ],
+        "relatedLessonIds": [],
+        "references": [
+          "html",
+          "head",
+          "body",
+          "title",
+          "meta"
+        ],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "syntax",
+            "the-html-element",
+            "document-metadata"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m01-l02",
+        "moduleId": "m01",
+        "order": 2,
+        "title": {
+          "es": "Cómo el navegador convierte HTML en DOM",
+          "en": "How the browser turns HTML into a DOM"
+        },
+        "summary": {
+          "es": "El parser no es un lector pasivo: interpreta, repara y construye un árbol. Entender ese proceso explica por qué el inspector no siempre coincide con tu archivo.",
+          "en": "The parser is not a passive reader: it interprets, repairs, and builds a tree. Understanding that process explains why the inspector does not always match your file."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m01-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Describir el recorrido de bytes a DOM.",
+            "en": "Describe the journey from bytes to DOM."
+          },
+          {
+            "es": "Reconocer etiquetas opcionales y reparaciones del parser.",
+            "en": "Recognize optional tags and parser repairs."
+          },
+          {
+            "es": "Usar el inspector para comparar código y estructura real.",
+            "en": "Use the inspector to compare source and actual structure."
+          }
+        ],
+        "sections": [
+          {
+            "id": "flujo",
+            "type": "prose",
+            "title": {
+              "es": "Del texto al árbol",
+              "en": "From text to tree"
+            },
+            "body": {
+              "es": "El navegador recibe bytes, los decodifica según la codificación declarada y los convierte en una secuencia de tokens. Después aplica reglas de construcción para formar un árbol de nodos: el DOM.\n\nHTML está diseñado para ser tolerante. Si falta un cierre o un elemento aparece donde no debería, el parser intenta repararlo siguiendo reglas deterministas. Esa tolerancia es útil para la web, pero también significa que el DOM puede no parecerse exactamente a lo que escribiste.\n\nEl DOM es la estructura con la que trabajan el renderizado, CSS y JavaScript. No es «el texto del archivo»: es el resultado de interpretarlo.",
+              "en": "The browser receives bytes, decodes them according to the declared encoding, and turns them into a stream of tokens. It then applies tree-construction rules to build a tree of nodes: the DOM.\n\nHTML is designed to be forgiving. If a closing tag is missing or an element appears where it should not, the parser tries to repair it using deterministic rules. That tolerance is useful for the web, but it also means the DOM may not look exactly like what you wrote.\n\nThe DOM is the structure used by rendering, CSS, and JavaScript. It is not “the text of the file”: it is the result of interpreting it."
+            }
+          },
+          {
+            "id": "dom-no-es-fuente",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "El DOM no es tu código fuente",
+              "en": "The DOM is not your source"
+            },
+            "body": {
+              "es": "Cuando inspeccionas una página, ves el DOM normalizado: el navegador puede añadir `tbody`, mover nodos, cerrar etiquetas o descartar contenido inválido. Comparar el inspector con el archivo es una habilidad fundamental para depurar HTML.",
+              "en": "When you inspect a page, you see the normalized DOM: the browser may add `tbody`, move nodes, close tags, or discard invalid content. Comparing the inspector with your file is a core skill for debugging HTML."
+            }
+          },
+          {
+            "id": "etiquetas-opcionales",
+            "type": "code",
+            "title": {
+              "es": "Etiquetas que puedes omitir",
+              "en": "Tags you may omit"
+            },
+            "code": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Lista</title>\n  </head>\n  <body>\n    <ul>\n      <li>Primero\n      <li>Segundo\n    </ul>\n  </body>\n</html>",
+            "caption": {
+              "es": "HTML permite omitir algunos cierres, como el de `li`, cuando el siguiente elemento lo implica. Es válido; aun así, escribir los cierres ayuda a leer y a mantener el código.",
+              "en": "HTML allows some end tags, such as `li`, to be omitted when the next element implies them. It is valid; even so, writing the closing tags helps readability and maintenance."
+            }
+          },
+          {
+            "id": "reparacion",
+            "type": "demo",
+            "title": {
+              "es": "El navegador repara",
+              "en": "The browser repairs"
+            },
+            "caption": {
+              "es": "Este fragmento no cierra los párrafos, pero el navegador crea dos párrafos y un bloque separado. Inspecciona el DOM para verlo.",
+              "en": "This fragment does not close the paragraphs, but the browser creates two paragraphs and a separate block. Inspect the DOM to see it."
+            },
+            "html": "<style>\n  body { font-family: system-ui, sans-serif; padding: 1rem; color: #1d1b16; }\n  p { margin: 0 0 .5rem; }\n  div { margin-top: .6rem; padding: .55rem .7rem; border: 1px dashed #a8d8d0; border-radius: 6px; background: #dcf1ec; }\n</style>\n<p>Primer párrafo\n<p>Segundo párrafo\n<div>Bloque</div>"
+          },
+          {
+            "id": "anidamiento",
+            "type": "prose",
+            "title": {
+              "es": "Anidar bien importa",
+              "en": "Nesting matters"
+            },
+            "body": {
+              "es": "El parser no adivina tu intención: sigue reglas. Un `p` no puede contener otro bloque como `div`; si lo intentas, el navegador cerrará el párrafo antes y colocará el bloque fuera. El resultado puede ser funcional, pero no será la estructura que esperabas.\n\nLa solución no es memorizar todas las reglas del parser, sino escribir un anidamiento explícito y comprobar el DOM cuando algo se comporte de forma extraña.",
+              "en": "The parser does not guess your intent: it follows rules. A `p` cannot contain another block such as `div`; if you try, the browser closes the paragraph first and places the block outside. The result may work, but it will not be the structure you expected.\n\nThe solution is not to memorize every parser rule, but to write explicit nesting and inspect the DOM when something behaves unexpectedly."
+            }
+          },
+          {
+            "id": "comparacion",
+            "type": "compare",
+            "title": {
+              "es": "Dos formas de anidar",
+              "en": "Two ways to nest"
+            },
+            "bad": "<p>Hola<div>Mundo</div></p>",
+            "good": "<p>Hola</p>\n<div>Mundo</div>",
+            "why": {
+              "es": "El parser cierra el párrafo antes del bloque en ambos casos, pero el segundo expresa la estructura real desde el principio. El marcado no depende de una reparación.",
+              "en": "The parser closes the paragraph before the block in both cases, but the second expresses the real structure from the start. The markup does not depend on a repair."
+            }
+          },
+          {
+            "id": "diagrama",
+            "type": "figure",
+            "title": {
+              "es": "El recorrido del documento",
+              "en": "The document's journey"
+            },
+            "height": 210,
+            "caption": {
+              "es": "Bytes → caracteres → tokens → nodos → DOM. Cada etapa puede normalizar lo que escribiste.",
+              "en": "Bytes → characters → tokens → nodes → DOM. Each stage can normalize what you wrote."
+            },
+            "html": "<svg viewBox=\"0 0 680 180\" role=\"img\" aria-label=\"Del texto al DOM\" style=\"font-family:system-ui,sans-serif;max-width:100%;height:auto\">\n  <rect width=\"680\" height=\"180\" fill=\"#fbf8f1\"/>\n  <g font-size=\"13\" text-anchor=\"middle\">\n    <rect x=\"18\" y=\"58\" width=\"118\" height=\"64\" rx=\"10\" fill=\"#fffdf8\" stroke=\"#cfc5b2\"/>\n    <text x=\"77\" y=\"84\" fill=\"#686256\">Bytes</text>\n    <text x=\"77\" y=\"102\" fill=\"#0f766e\" font-family=\"monospace\" font-size=\"11\">74 65 78 74</text>\n    <path d=\"M142 90h42\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"m184 90-8-5v10z\" fill=\"#0f766e\"/>\n    <rect x=\"190\" y=\"58\" width=\"118\" height=\"64\" rx=\"10\" fill=\"#fffdf8\" stroke=\"#cfc5b2\"/>\n    <text x=\"249\" y=\"84\" fill=\"#686256\">Caracteres</text>\n    <text x=\"249\" y=\"102\" fill=\"#b45309\" font-family=\"monospace\" font-size=\"11\">&lt;h1&gt;Hola&lt;/h1&gt;</text>\n    <path d=\"M314 90h42\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"m356 90-8-5v10z\" fill=\"#0f766e\"/>\n    <rect x=\"362\" y=\"58\" width=\"118\" height=\"64\" rx=\"10\" fill=\"#fffdf8\" stroke=\"#cfc5b2\"/>\n    <text x=\"421\" y=\"84\" fill=\"#686256\">Tokens</text>\n    <text x=\"421\" y=\"102\" fill=\"#0b6685\" font-family=\"monospace\" font-size=\"11\">start-tag / text</text>\n    <path d=\"M486 90h42\" stroke=\"#0f766e\" stroke-width=\"2\"/><path d=\"m528 90-8-5v10z\" fill=\"#0f766e\"/>\n    <rect x=\"534\" y=\"58\" width=\"118\" height=\"64\" rx=\"10\" fill=\"#fffdf8\" stroke=\"#cfc5b2\"/>\n    <text x=\"593\" y=\"84\" fill=\"#686256\">DOM</text>\n    <text x=\"593\" y=\"102\" fill=\"#146b39\" font-family=\"monospace\" font-size=\"11\">h1 → «Hola»</text>\n    <text x=\"340\" y=\"34\" fill=\"#1d1b16\" font-size=\"15\" font-weight=\"600\">El navegador construye, no solo lee</text>\n  </g>\n</svg>"
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Puedo explicar la diferencia entre archivo y DOM.",
+                "Sé que algunos cierres son opcionales y que el parser repara errores.",
+                "Compruebo el DOM en el inspector cuando el resultado no coincide.",
+                "Escribo el anidamiento de forma explícita."
+              ],
+              "en": [
+                "I can explain the difference between the file and the DOM.",
+                "I know some end tags are optional and the parser repairs errors.",
+                "I check the DOM in the inspector when the result does not match.",
+                "I write nesting explicitly."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica en el simulador",
+              "en": "Practice in the simulator"
+            },
+            "body": {
+              "es": "Abre el ejercicio y observa cómo el documento inicial se convierte en una estructura válida. Después cambia el anidamiento y vuelve a comprobarlo.",
+              "en": "Open the exercise and watch the starter document become a valid structure. Then change the nesting and check it again."
+            },
+            "exerciseId": "ex-m01-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El navegador construye un DOM a partir del HTML; no ejecuta el archivo tal cual.",
+            "HTML tolera errores, pero el resultado puede diferir de la intención.",
+            "Algunos cierres son opcionales; el anidamiento no es opcional.",
+            "El inspector muestra la estructura real y es la mejor herramienta para depurar."
+          ],
+          "en": [
+            "The browser builds a DOM from HTML; it does not run the file as-is.",
+            "HTML tolerates errors, but the result may differ from your intent.",
+            "Some end tags are optional; nesting is not optional.",
+            "The inspector shows the real structure and is the best debugging tool."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<p>Hola<div>Mundo</div></p>",
+            "good": "<p>Hola</p>\n<div>Mundo</div>",
+            "why": {
+              "es": "Un párrafo no puede contener un bloque. El parser cierra el `p` antes del `div`, aunque el código parezca anidarlo.",
+              "en": "A paragraph cannot contain a block. The parser closes the `p` before the `div`, even though the code appears to nest it."
+            }
+          },
+          {
+            "bad": "<div><span>Texto</div></span>",
+            "good": "<div><span>Texto</span></div>",
+            "why": {
+              "es": "El cierre de `span` llega después del de `div`. Ese cruce obliga al parser a reparar y puede producir un árbol inesperado.",
+              "en": "The `span` closes after the `div`. That crossing forces the parser to repair and can produce an unexpected tree."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué construye el navegador a partir del HTML?",
+              "en": "What does the browser build from HTML?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Un árbol de nodos llamado DOM.",
+                  "en": "A tree of nodes called the DOM."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Una hoja de estilos CSS.",
+                  "en": "A CSS style sheet."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Un archivo JavaScript.",
+                  "en": "A JavaScript file."
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "es": "Una base de datos IndexedDB.",
+                  "en": "An IndexedDB database."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El parser crea el DOM, la estructura que después usan el renderizado, CSS y JavaScript.",
+              "en": "The parser creates the DOM, the structure later used by rendering, CSS, and JavaScript."
+            }
+          },
+          {
+            "id": "kc2",
+            "type": "single-choice",
+            "prompt": {
+              "es": "El inspector del navegador muestra…",
+              "en": "The browser inspector shows…"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Exactamente el texto del archivo, sin cambios.",
+                  "en": "Exactly the file text, unchanged."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "El DOM normalizado, con posibles reparaciones.",
+                  "en": "The normalized DOM, including possible repairs."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Solo el CSS aplicado.",
+                  "en": "Only the applied CSS."
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "es": "El historial de Git.",
+                  "en": "The Git history."
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "El inspector representa la estructura resultante. Si difiere del archivo, el parser tomó decisiones que conviene entender.",
+              "en": "The inspector represents the resulting structure. If it differs from the file, the parser made decisions worth understanding."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m01-04",
+          "ex-m01-05",
+          "ex-m01-06"
+        ],
+        "relatedLessonIds": [
+          "m01-l01",
+          "m01-l03"
+        ],
+        "references": [
+          "html",
+          "head",
+          "body",
+          "p",
+          "div"
+        ],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "parsing",
+            "tree-construction",
+            "optional-tags"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m01-l03",
+        "moduleId": "m01",
+        "order": 3,
+        "title": {
+          "es": "Tu primera estructura semántica",
+          "en": "Your first semantic structure"
+        },
+        "summary": {
+          "es": "Una página no es una pila de divs. Aprende a nombrar las regiones con header, nav, main, aside y footer, y a ordenar los encabezados.",
+          "en": "A page is not a pile of divs. Learn to name regions with header, nav, main, aside, and footer, and to order headings."
+        },
+        "estimatedMinutes": 14,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m01-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Identificar las regiones principales de una página.",
+            "en": "Identify the main regions of a page."
+          },
+          {
+            "es": "Elegir elementos semánticos frente a div y span.",
+            "en": "Choose semantic elements over div and span."
+          },
+          {
+            "es": "Construir una jerarquía de encabezados coherente.",
+            "en": "Build a coherent heading hierarchy."
+          }
+        ],
+        "sections": [
+          {
+            "id": "regiones",
+            "type": "prose",
+            "title": {
+              "es": "Las regiones de una página",
+              "en": "The regions of a page"
+            },
+            "body": {
+              "es": "Una página típica tiene una cabecera, una navegación, un contenido principal y un pie. HTML ofrece elementos para nombrar esas regiones: `header`, `nav`, `main`, `aside` y `footer`.\n\nNo son decoración. Los lectores de pantalla permiten saltar entre landmarks, los navegadores ofrecen modos de lectura y tu código se vuelve más fácil de mantener. Un `main` bien usado indica dónde empieza el contenido que no se repite en otras páginas.",
+              "en": "A typical page has a header, navigation, main content, and a footer. HTML offers elements to name those regions: `header`, `nav`, `main`, `aside`, and `footer`.\n\nThey are not decoration. Screen readers let users jump between landmarks, browsers offer reading modes, and your code becomes easier to maintain. A well-used `main` indicates where the content that is not repeated across pages begins."
+            }
+          },
+          {
+            "id": "esqueleto",
+            "type": "code",
+            "title": {
+              "es": "Un esqueleto con landmarks",
+              "en": "A skeleton with landmarks"
+            },
+            "code": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Mi sitio · Inicio</title>\n  </head>\n  <body>\n    <header>\n      <h1>Mi sitio</h1>\n      <nav aria-label=\"Principal\">\n        <a href=\"/\">Inicio</a>\n        <a href=\"/sobre-mi\">Sobre mí</a>\n      </nav>\n    </header>\n    <main>\n      <h2>Últimos artículos</h2>\n      <article>\n        <h3>Por qué HTML importa</h3>\n        <p>El significado viaja con el contenido.</p>\n      </article>\n    </main>\n    <footer>\n      <p>© 2026 Mi sitio</p>\n    </footer>\n  </body>\n</html>",
+            "caption": {
+              "es": "Una página pequeña, pero completa: reglas de navegación, contenido principal y pie del sitio.",
+              "en": "A small but complete page: navigation rules, main content, and site footer."
+            }
+          },
+          {
+            "id": "semantica-no-decoracion",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Semántica no es decoración",
+              "en": "Semantics is not decoration"
+            },
+            "body": {
+              "es": "Elige `header` porque es la cabecera, no porque quede bien con un borde. Usa `div` cuando necesitas un contenedor sin significado y `span` cuando necesitas agrupar texto en línea. Si existe un elemento que describe el papel del contenido, suele ser mejor opción.",
+              "en": "Choose `header` because it is the header, not because it looks good with a border. Use `div` when you need a container without meaning and `span` when you need to group inline text. If an element describes the role of the content, it is usually the better choice."
+            }
+          },
+          {
+            "id": "demo",
+            "type": "demo",
+            "title": {
+              "es": "Así se organiza",
+              "en": "How it is organized"
+            },
+            "caption": {
+              "es": "La misma estructura, con estilos mínimos para que las regiones se vean.",
+              "en": "The same structure, with minimal styles so the regions are visible."
+            },
+            "html": "<style>\n  body { font-family: system-ui, sans-serif; padding: 1rem; color: #1d1b16; }\n  header, footer { padding: .6rem .8rem; border-radius: 8px; background: #dcf1ec; }\n  nav { margin-top: .35rem; font-size: .85rem; }\n  nav a { margin-right: .6rem; color: #0f766e; }\n  main { margin: 1rem 0; padding: .8rem; border: 1px solid #e4dccd; border-radius: 8px; }\n  h1 { font-size: 1.15rem; margin: 0; }\n  h2 { font-size: 1rem; }\n  h3 { font-size: .92rem; margin-bottom: .2rem; }\n  p { margin: 0; font-size: .85rem; }\n  footer p { font-size: .75rem; }\n</style>\n<header>\n  <h1>Mi sitio</h1>\n  <nav><a href=\"#\">Inicio</a><a href=\"#\">Sobre mí</a></nav>\n</header>\n<main>\n  <h2>Últimos artículos</h2>\n  <article><h3>Por qué HTML importa</h3><p>El significado viaja con el contenido.</p></article>\n</main>\n<footer><p>© 2026 Mi sitio</p></footer>"
+          },
+          {
+            "id": "encabezados",
+            "type": "prose",
+            "title": {
+              "es": "Una jerarquía, no una escalera",
+              "en": "A hierarchy, not a ladder"
+            },
+            "body": {
+              "es": "Los encabezados describen la estructura del contenido. Un `h1` identifica el tema principal; los `h2` dividen sus grandes apartados; los `h3` son subapartados. No elijas el nivel por el tamaño: el tamaño es CSS.\n\nEvita saltar de `h1` a `h4`. Los lectores de pantalla y las herramientas de outline usan esos niveles para navegar. Si el diseño necesita otro tamaño, usa CSS, no cambies el significado.",
+              "en": "Headings describe the structure of the content. An `h1` identifies the main topic; `h2` splits its major sections; `h3` are subsections. Do not choose the level for its size: size is CSS.\n\nAvoid jumping from `h1` to `h4`. Screen readers and outline tools use those levels to navigate. If the design needs another size, use CSS; do not change the meaning."
+            }
+          },
+          {
+            "id": "comparacion",
+            "type": "compare",
+            "title": {
+              "es": "Sopa de divs frente a estructura",
+              "en": "Div soup versus structure"
+            },
+            "bad": "<div class=\"cabecera\">\n  <div class=\"titulo\">Mi sitio</div>\n</div>\n<div class=\"contenido\">\n  <div class=\"articulo\">...</div>\n</div>",
+            "good": "<header>\n  <h1>Mi sitio</h1>\n</header>\n<main>\n  <article>\n    <h2>...</h2>\n  </article>\n</main>",
+            "why": {
+              "es": "Las clases no comunican estructura. Los elementos semánticos sí: un lector de pantalla puede saltar al `main` y reconocer encabezados sin depender de nombres de clase.",
+              "en": "Classes do not communicate structure. Semantic elements do: a screen reader can jump to `main` and recognize headings without relying on class names."
+            }
+          },
+          {
+            "id": "mapa",
+            "type": "figure",
+            "title": {
+              "es": "Mapa de regiones",
+              "en": "Region map"
+            },
+            "height": 230,
+            "caption": {
+              "es": "Las regiones visibles de una página típica. `main` es única por documento; `nav` puede repetirse si cada una tiene un nombre accesible.",
+              "en": "The visible regions of a typical page. `main` is unique per document; `nav` can repeat if each one has an accessible name."
+            },
+            "html": "<svg viewBox=\"0 0 680 200\" role=\"img\" aria-label=\"Mapa de regiones HTML\" style=\"font-family:system-ui,sans-serif;max-width:100%;height:auto\">\n  <rect width=\"680\" height=\"200\" fill=\"#fbf8f1\"/>\n  <rect x=\"22\" y=\"18\" width=\"636\" height=\"44\" rx=\"8\" fill=\"#dcf1ec\" stroke=\"#a8d8d0\"/>\n  <text x=\"38\" y=\"45\" font-size=\"13\" font-weight=\"600\" fill=\"#0f766e\">header</text>\n  <text x=\"120\" y=\"45\" font-size=\"12\" fill=\"#686256\">cabecera y navegación principal</text>\n  <rect x=\"22\" y=\"72\" width=\"440\" height=\"78\" rx=\"8\" fill=\"#fffdf8\" stroke=\"#cfc5b2\"/>\n  <text x=\"38\" y=\"98\" font-size=\"13\" font-weight=\"600\" fill=\"#0f766e\">main</text>\n  <text x=\"38\" y=\"118\" font-size=\"12\" fill=\"#686256\">contenido principal, único por página</text>\n  <rect x=\"42\" y=\"130\" width=\"390\" height=\"10\" rx=\"5\" fill=\"#e4dccd\"/>\n  <rect x=\"474\" y=\"72\" width=\"184\" height=\"78\" rx=\"8\" fill=\"#fbe9d3\" stroke=\"#e6c98c\"/>\n  <text x=\"490\" y=\"98\" font-size=\"13\" font-weight=\"600\" fill=\"#b45309\">aside</text>\n  <text x=\"490\" y=\"118\" font-size=\"12\" fill=\"#686256\">contenido relacionado</text>\n  <rect x=\"22\" y=\"160\" width=\"636\" height=\"24\" rx=\"6\" fill=\"#f8f3e9\" stroke=\"#e4dccd\"/>\n  <text x=\"38\" y=\"177\" font-size=\"12\" font-weight=\"600\" fill=\"#686256\">footer</text>\n  <text x=\"100\" y=\"177\" font-size=\"11\" fill=\"#8b8477\">información del sitio</text>\n</svg>"
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Hay un solo `main` y contiene el contenido principal.",
+                "La navegación está en `nav`, con un nombre accesible si hay más de una.",
+                "Los encabezados siguen una jerarquía lógica y no saltan niveles.",
+                "Los `div` y `span` se usan solo cuando no existe un elemento más descriptivo."
+              ],
+              "en": [
+                "There is a single `main`, and it contains the main content.",
+                "Navigation lives in `nav`, with an accessible name if there is more than one.",
+                "Headings follow a logical hierarchy and do not skip levels.",
+                "`div` and `span` are used only when no more descriptive element exists."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Aplica la estructura",
+              "en": "Apply the structure"
+            },
+            "body": {
+              "es": "Vuelve a tu mini biografía y pregúntate qué regiones tiene. Aunque el ejercicio no exija `main`, añadirlo te obliga a pensar como una página real.",
+              "en": "Return to your mini bio and ask what regions it has. Even if the exercise does not require `main`, adding it forces you to think like a real page."
+            },
+            "exerciseId": "ex-m01-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "header, nav, main, aside y footer describen regiones reales.",
+            "main debe ser único y contener el contenido principal.",
+            "Las clases no sustituyen el significado de un elemento.",
+            "La jerarquía de encabezados comunica la estructura; el tamaño pertenece a CSS."
+          ],
+          "en": [
+            "header, nav, main, aside, and footer describe real regions.",
+            "main must be unique and contain the main content.",
+            "Classes do not replace the meaning of an element.",
+            "The heading hierarchy communicates structure; size belongs to CSS."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<div class=\"footer\">© Mi sitio</div>",
+            "good": "<footer>© Mi sitio</footer>",
+            "why": {
+              "es": "La clase no convierte un div en un pie semántico. `footer` permite que las tecnologías de asistencia reconozcan la región.",
+              "en": "A class does not turn a div into a semantic footer. `footer` lets assistive technologies recognize the region."
+            }
+          },
+          {
+            "bad": "<h1>Mi página</h1>\n<h4>Sección</h4>",
+            "good": "<h1>Mi página</h1>\n<h2>Sección</h2>",
+            "why": {
+              "es": "Saltar de h1 a h4 rompe el outline. El nivel debe reflejar la profundidad del contenido, no el tamaño deseado.",
+              "en": "Jumping from h1 to h4 breaks the outline. The level must reflect content depth, not the desired size."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento debe contener el contenido principal y único de la página?",
+              "en": "Which element should contain the page's unique main content?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "`<main>`",
+                  "en": "`<main>`"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "`<section>`",
+                  "en": "`<section>`"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "`<div class=\"main\">`",
+                  "en": "`<div class=\"main\">`"
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "es": "`<article>`",
+                  "en": "`<article>`"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`main` identifica el contenido principal y no debe repetirse en la misma página. `section` o `article` pueden vivir dentro de él.",
+              "en": "`main` identifies the main content and must not repeat on the same page. `section` or `article` can live inside it."
+            }
+          },
+          {
+            "id": "kc2",
+            "type": "single-choice",
+            "prompt": {
+              "es": "Si quieres que un subtítulo se vea más pequeño sin cambiar su nivel, ¿qué haces?",
+              "en": "If you want a subheading to look smaller without changing its level, what do you do?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Cambiar el elemento a `<h5>`.",
+                  "en": "Change the element to `<h5>`."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Usar CSS sobre el nivel correcto.",
+                  "en": "Use CSS on the correct level."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Convertirlo en `<div>` con negrita.",
+                  "en": "Turn it into a bold `<div>`."
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "es": "Usar `<small>` alrededor del texto.",
+                  "en": "Wrap the text in `<small>`."
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "El nivel expresa la estructura; el tamaño es presentación. Cambiar el nivel para conseguir un tamaño rompe la semántica.",
+              "en": "The level expresses structure; size is presentation. Changing the level to get a size breaks semantics."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m01-07",
+          "ex-m01-08",
+          "ex-m01-09",
+          "ex-m01-10"
+        ],
+        "relatedLessonIds": [
+          "m01-l02",
+          "m02-l01"
+        ],
+        "references": [
+          "header",
+          "nav",
+          "main",
+          "aside",
+          "footer",
+          "h1",
+          "h2"
+        ],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "sections",
+            "headings",
+            "landmarks"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

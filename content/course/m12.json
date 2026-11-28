@@ -1,0 +1,569 @@
+{
+  "module": {
+    "id": "m12",
+    "number": 12,
+    "title": {
+      "es": "Metadatos, título y presencia en buscadores",
+      "en": "Metadata, title, and search presence"
+    },
+    "summary": {
+      "es": "Escribe un head honesto: título, codificación, descripción, viewport y metadatos que describen la página real.",
+      "en": "Write an honest head: title, encoding, description, viewport, and metadata that describe the real page."
+    },
+    "lessons": [
+      {
+        "id": "m12-l01",
+        "moduleId": "m12",
+        "order": 1,
+        "title": {
+          "es": "Título, codificación y descripción",
+          "en": "Title, encoding, and description"
+        },
+        "summary": {
+          "es": "Los metadatos que identifican la página antes de que se lea el contenido.",
+          "en": "The metadata that identifies the page before the content is read."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m11-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Escribir un título específico y breve.",
+            "en": "Write a specific, short title."
+          },
+          {
+            "es": "Declarar codificación, viewport y descripción.",
+            "en": "Declare encoding, viewport, and description."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`title` es el nombre de la página en la pestaña, en marcadores y en resultados de búsqueda. Debe ser específico y caber en una línea; entre 15 y 60 caracteres es una guía práctica, no una ley.\n\n`meta charset=\"utf-8\"` debe aparecer al principio de `head`. `meta name=\"viewport\"` prepara la vista móvil y `meta name=\"description\"` resume la página. La descripción no cambia el ranking por sí sola, pero sí la decisión de quien lee el resultado.",
+              "en": "`title` is the page's name in the tab, bookmarks, and search results. It must be specific and fit on one line; 15 to 60 characters is a practical guide, not a law.\n\n`meta charset=\"utf-8\"` must appear early in `head`. `meta name=\"viewport\"` prepares the mobile view, and `meta name=\"description\"` summarizes the page. The description does not change ranking by itself, but it does shape the decision of the person reading the result."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Guía de HTML accesible para principiantes</title>\n  <meta name=\"description\" content=\"Aprende a estructurar páginas HTML con ejemplos breves y accesibles.\">\n</head>",
+            "caption": {
+              "es": "Codificación, viewport, título y descripción en orden.",
+              "en": "Encoding, viewport, title, and description in order."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un título genérico como «Inicio» no distingue la página de las demás.",
+              "en": "A generic title like “Home” does not distinguish the page from the rest."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El título describe la página concreta.",
+                "`charset` aparece al principio del head.",
+                "La descripción resume el contenido real."
+              ],
+              "en": [
+                "The title describes this specific page.",
+                "`charset` appears early in the head.",
+                "The description summarizes the real content."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m12-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`title` identifica la página fuera del sitio.",
+            "`charset` evita caracteres rotos.",
+            "La descripción se escribe para personas."
+          ],
+          "en": [
+            "`title` identifies the page outside the site.",
+            "`charset` prevents broken characters.",
+            "The description is written for people."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<title>Inicio</title>",
+            "good": "<title>Guía de HTML accesible para principiantes</title>",
+            "why": {
+              "es": "«Inicio» no dice qué contiene la página.",
+              "en": "“Home” does not say what the page contains."
+            }
+          },
+          {
+            "bad": "<meta name=\"description\" content=\"HTML, HTML, HTML, curso, curso\">",
+            "good": "<meta name=\"description\" content=\"Ejercicios breves para aprender estructura HTML accesible.\">",
+            "why": {
+              "es": "Repetir palabras clave no describe la página.",
+              "en": "Repeating keywords does not describe the page."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Dónde debe aparecer `meta charset`?",
+              "en": "Where should `meta charset` appear?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Al principio de head.",
+                  "en": "Early in head."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Al final de body.",
+                  "en": "At the end of body."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Dentro de title.",
+                  "en": "Inside title."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El navegador necesita la codificación antes de interpretar el texto.",
+              "en": "The browser needs the encoding before interpreting text."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m12-01",
+          "ex-m12-02",
+          "ex-m12-03",
+          "ex-m12-04"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document metadata",
+            "the title element",
+            "the meta element"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m12-l02",
+        "moduleId": "m12",
+        "order": 2,
+        "title": {
+          "es": "Enlaces de metadatos y rastreo",
+          "en": "Metadata links and crawling"
+        },
+        "summary": {
+          "es": "link rel, meta robots y metadatos sociales que describen sin engañar.",
+          "en": "link rel, meta robots, and social metadata that describe without deceiving."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m12-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Enlazar icono y hoja de estilos desde head.",
+            "en": "Link an icon and stylesheet from head."
+          },
+          {
+            "es": "Controlar el rastreo y la vista previa social.",
+            "en": "Control crawling and social previews."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`link` declara relaciones con recursos: `rel=\"icon\"` para el icono, `rel=\"stylesheet\"` para CSS, `rel=\"alternate\"` para otra versión del documento. Vive en `head` y usa rutas locales en este curso.\n\n`<meta name=\"robots\" content=\"noindex\">` pide no incluir la página en resultados. Los metadatos sociales (`og:title`, `og:description`) alimentan vistas previas al compartir. Deben coincidir con el contenido real: prometer lo que la página no ofrece se paga en confianza.",
+              "en": "`link` declares relationships with resources: `rel=\"icon\"` for the icon, `rel=\"stylesheet\"` for CSS, `rel=\"alternate\"` for another version of the document. It lives in `head` and uses local paths in this course.\n\n`meta name=\"robots\" content=\"noindex\">` asks search engines to keep the page out of results. Social metadata (`og:title`, `og:description`) feeds previews when shared. They must match the real content: promising what the page does not offer costs trust."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<head>\n  <meta charset=\"utf-8\">\n  <title>Guía de HTML accesible</title>\n  <link rel=\"icon\" href=\"favicon.svg\">\n  <link rel=\"stylesheet\" href=\"estilos.css\">\n  <meta name=\"robots\" content=\"index, follow\">\n  <meta property=\"og:title\" content=\"Guía de HTML accesible\">\n</head>",
+            "caption": {
+              "es": "Icono, estilos, rastreo y título social en el mismo head.",
+              "en": "Icon, styles, crawling, and social title in the same head."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "`noindex` es una petición, no un borrado: no sustituye a retirar contenido privado.",
+              "en": "`noindex` is a request, not a deletion: it does not replace removing private content."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Los `link` viven en `head`.",
+                "`rel` describe la relación real.",
+                "Los metadatos sociales coinciden con la página."
+              ],
+              "en": [
+                "`link` elements live in `head`.",
+                "`rel` describes the real relationship.",
+                "Social metadata matches the page."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m12-05"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`link rel` declara recursos y versiones.",
+            "`robots` controla la indexación.",
+            "La vista previa debe ser honesta."
+          ],
+          "en": [
+            "`link rel` declares resources and versions.",
+            "`robots` controls indexing.",
+            "The preview must be honest."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<body><link rel=\"stylesheet\" href=\"estilos.css\"></body>",
+            "good": "<head><link rel=\"stylesheet\" href=\"estilos.css\"></head>",
+            "why": {
+              "es": "Los enlaces de metadatos viven en head, no en el contenido visible.",
+              "en": "Metadata links live in head, not in visible content."
+            }
+          },
+          {
+            "bad": "<meta property=\"og:title\" content=\"Oferta increíble\">",
+            "good": "<meta property=\"og:title\" content=\"Guía de HTML accesible\">",
+            "why": {
+              "es": "La vista previa debe describir el contenido real.",
+              "en": "The preview must describe the real content."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué `rel` enlaza el icono del sitio?",
+              "en": "Which `rel` links the site icon?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "icon",
+                  "en": "icon"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "stylesheet",
+                  "en": "stylesheet"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "robots",
+                  "en": "robots"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`rel=\"icon\"` identifica el icono de la pestaña.",
+              "en": "`rel=\"icon\"` identifies the tab icon."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m12-05",
+          "ex-m12-06",
+          "ex-m12-07"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document metadata",
+            "the title element",
+            "the meta element"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m12-l03",
+        "moduleId": "m12",
+        "order": 3,
+        "title": {
+          "es": "SEO honesto y revisión",
+          "en": "Honest SEO and review"
+        },
+        "summary": {
+          "es": "Un título, una descripción y una estructura que se sostienen sin trucos.",
+          "en": "One title, one description, and a structure that holds up without tricks."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m12-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Revisar metadatos contra el contenido visible.",
+            "en": "Review metadata against visible content."
+          },
+          {
+            "es": "Evitar duplicar títulos y encabezados principales.",
+            "en": "Avoid duplicating titles and main headings."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Los buscadores leen el mismo documento que las personas. Un `title` claro, una descripción que corresponde y una jerarquía de encabezados coherente hacen más que cualquier lista de palabras clave.\n\nRevisa que haya un solo `h1`, que el título no se repita en varias páginas y que la descripción no prometa algo ausente. Si el contenido cambia, los metadatos cambian con él.",
+              "en": "Search engines read the same document people do. A clear `title`, a matching description, and a coherent heading hierarchy do more than any keyword list.\n\nCheck that there is a single `h1`, that the title is not repeated across pages, and that the description does not promise something absent. If the content changes, the metadata changes with it."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<head>\n  <meta charset=\"utf-8\">\n  <title>Tablas accesibles: guía práctica</title>\n  <meta name=\"description\" content=\"Cómo usar caption, th y scope para que una tabla se entienda.\">\n</head>\n<body>\n  <main>\n    <h1>Tablas accesibles</h1>\n    <h2>Cabeceras y scope</h2>\n  </main>\n</body>",
+            "caption": {
+              "es": "Título, descripción y encabezados describen el mismo tema.",
+              "en": "Title, description, and headings describe the same topic."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Si necesitas engañar al buscador para que te encuentre, el problema es el contenido.",
+              "en": "If you need to trick the search engine into finding you, the content is the problem."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Hay un solo `h1`.",
+                "El título y la descripción coinciden con el contenido.",
+                "Los encabezados no saltan niveles."
+              ],
+              "en": [
+                "There is a single `h1`.",
+                "Title and description match the content.",
+                "Headings do not skip levels."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m12-08"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Los metadatos describen, no maquillan.",
+            "Un `h1` claro ayuda a personas y buscadores.",
+            "La revisión periódica mantiene la coherencia."
+          ],
+          "en": [
+            "Metadata describes, it does not disguise.",
+            "A clear `h1` helps people and search engines.",
+            "Periodic review keeps coherence."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<title>Mi sitio</title><h1>Mi sitio</h1>",
+            "good": "<title>Tablas accesibles: guía práctica</title><h1>Tablas accesibles</h1>",
+            "why": {
+              "es": "Un título genérico no distingue la página ni su tema.",
+              "en": "A generic title distinguishes neither the page nor its topic."
+            }
+          },
+          {
+            "bad": "<h1>Tema</h1><h1>Otro tema</h1>",
+            "good": "<h1>Tema</h1><h2>Otro tema</h2>",
+            "why": {
+              "es": "Dos h1 compiten por ser el título principal.",
+              "en": "Two h1 elements compete to be the main title."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué relación deben tener título y descripción con el contenido?",
+              "en": "How should title and description relate to the content?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Deben describirlo con exactitud.",
+                  "en": "They must describe it accurately."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Pueden prometer más de lo que hay.",
+                  "en": "They may promise more than exists."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Deben repetir palabras clave.",
+                  "en": "They must repeat keywords."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "La coherencia entre metadatos y contenido sostiene la confianza.",
+              "en": "Coherence between metadata and content sustains trust."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m12-08",
+          "ex-m12-09",
+          "ex-m12-10"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document metadata",
+            "the title element",
+            "the meta element"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

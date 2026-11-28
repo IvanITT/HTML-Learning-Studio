@@ -1,0 +1,754 @@
+{
+  "module": {
+    "id": "m14",
+    "number": 14,
+    "title": {
+      "es": "Elementos interactivos",
+      "en": "Interactive elements"
+    },
+    "summary": {
+      "es": "Usa details, dialog, progress y meter para resolver interacciones comunes sin reinventarlas con divs.",
+      "en": "Use details, dialog, progress, and meter to solve common interactions without reinventing them with divs."
+    },
+    "lessons": [
+      {
+        "id": "m14-l01",
+        "moduleId": "m14",
+        "order": 1,
+        "title": {
+          "es": "Detalles y resumen",
+          "en": "Details and summary"
+        },
+        "summary": {
+          "es": "Contenido plegable nativo, accesible por teclado y sin JavaScript.",
+          "en": "Native collapsible content, keyboard accessible, and JavaScript-free."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m13-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Construir un bloque plegable con details y summary.",
+            "en": "Build a collapsible block with details and summary."
+          },
+          {
+            "es": "Abrir un detalle por defecto cuando corresponda.",
+            "en": "Open a detail by default when appropriate."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`details` crea un bloque que se pliega y se despliega. `summary` es su primer hijo y actúa como título pulsable; el resto del contenido aparece al abrirlo. El navegador aporta teclado y estado, así que no necesitas JavaScript para lo básico.\n\nEl atributo `open` hace que el bloque empiece abierto. Úsalo cuando la información sea esencial o cuando el detalle deba verse al imprimir. Sin `summary`, el navegador muestra un texto por defecto poco útil.",
+              "en": "`details` creates a block that collapses and expands. `summary` is its first child and acts as the clickable title; the rest of the content appears when opened. The browser provides keyboard behavior and state, so you do not need JavaScript for the basics.\n\nThe `open` attribute makes the block start open. Use it when the information is essential or when the detail should be visible when printing. Without `summary`, the browser shows an unhelpful default label."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<details>\n  <summary>¿Qué es HTML?</summary>\n  <p>Un lenguaje de marcado para estructurar documentos.</p>\n</details>\n\n<details open>\n  <summary>Envío y devoluciones</summary>\n  <p>Los envíos tardan entre 2 y 4 días laborables.</p>\n</details>",
+            "caption": {
+              "es": "Un detalle cerrado y otro abierto de inicio.",
+              "en": "One closed detail and one open by default."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "`summary` debe describir el contenido que revela; «Más» no ayuda a decidir si abrirlo.",
+              "en": "`summary` must describe the content it reveals; “More” does not help anyone decide whether to open it."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada `details` tiene un `summary`.",
+                "El `summary` describe el contenido.",
+                "`open` se usa solo con motivo."
+              ],
+              "en": [
+                "Every `details` has a `summary`.",
+                "The `summary` describes the content.",
+                "`open` is used only for a reason."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m14-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`details` es contenido plegable nativo.",
+            "`summary` es el título interactivo.",
+            "`open` controla el estado inicial."
+          ],
+          "en": [
+            "`details` is native collapsible content.",
+            "`summary` is the interactive title.",
+            "`open` controls the initial state."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<details><p>Pregunta sin título.</p></details>",
+            "good": "<details><summary>¿Cómo funciona?</summary><p>La respuesta.</p></details>",
+            "why": {
+              "es": "Sin summary, el control no tiene un nombre útil.",
+              "en": "Without summary, the control has no useful name."
+            }
+          },
+          {
+            "bad": "<div class=\"desplegable\"><p>Contenido</p></div>",
+            "good": "<details><summary>Más información</summary><p>Contenido</p></details>",
+            "why": {
+              "es": "Un div no aporta estado ni teclado; details sí.",
+              "en": "A div provides no state or keyboard behavior; details does."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento actúa como título pulsable?",
+              "en": "Which element acts as the clickable title?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "summary",
+                  "en": "summary"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "legend",
+                  "en": "legend"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "caption",
+                  "en": "caption"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`summary` es el primer hijo de `details` y resume su contenido.",
+              "en": "`summary` is the first child of `details` and summarizes its content."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m14-01",
+          "ex-m14-02",
+          "ex-m14-03"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "interactive elements",
+            "the details element",
+            "the dialog element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m14-l02",
+        "moduleId": "m14",
+        "order": 2,
+        "title": {
+          "es": "Diálogos",
+          "en": "Dialogs"
+        },
+        "summary": {
+          "es": "dialog, open y formularios method=\"dialog\" para confirmar sin salir de la página.",
+          "en": "dialog, open, and method=\"dialog\" forms to confirm without leaving the page."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m14-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Marcar un diálogo con nombre accesible.",
+            "en": "Mark up a dialog with an accessible name."
+          },
+          {
+            "es": "Cerrar un diálogo con un formulario nativo.",
+            "en": "Close a dialog with a native form."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`dialog` representa una ventana o panel interactivo. Sin `open` está oculto; con `open` se muestra en el flujo. Para abrirlo como modal se usa JavaScript (`showModal()`), pero la estructura y el nombre accesible son HTML.\n\nUn diálogo necesita un nombre: `aria-labelledby` apuntando a su título o `aria-label`. Un `form method=\"dialog\"` cierra el diálogo sin navegar y permite botones de confirmar o cancelar.",
+              "en": "`dialog` represents an interactive window or panel. Without `open` it is hidden; with `open` it is shown in the flow. Opening it as a modal uses JavaScript (`showModal()`), but the structure and accessible name are HTML.\n\nA dialog needs a name: `aria-labelledby` pointing to its title or `aria-label`. A `form method=\"dialog\"` closes the dialog without navigating and supports confirm or cancel buttons."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<dialog open aria-labelledby=\"titulo-dialogo\">\n  <h2 id=\"titulo-dialogo\">Eliminar borrador</h2>\n  <p>Esta acción no se puede deshacer.</p>\n  <form method=\"dialog\">\n    <button>Cancelar</button>\n  </form>\n</dialog>",
+            "caption": {
+              "es": "Un diálogo nombrado por su título y cerrado con un formulario.",
+              "en": "A dialog named by its title and closed with a form."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un diálogo sin nombre se anuncia como «diálogo» y quien lo escucha no sabe qué pregunta.",
+              "en": "An unnamed dialog is announced as “dialog” and the listener does not know what it asks."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El diálogo tiene nombre accesible.",
+                "El título existe y coincide con el `id`.",
+                "El cierre usa `method=\"dialog\"`."
+              ],
+              "en": [
+                "The dialog has an accessible name.",
+                "The title exists and matches the `id`.",
+                "Closing uses `method=\"dialog\"`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m14-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`dialog` es el elemento nativo para diálogos.",
+            "`open` muestra el diálogo en el flujo.",
+            "`method=\"dialog\"` cierra sin navegar."
+          ],
+          "en": [
+            "`dialog` is the native element for dialogs.",
+            "`open` shows the dialog in the flow.",
+            "`method=\"dialog\"` closes without navigating."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<dialog open><p>¿Seguro?</p></dialog>",
+            "good": "<dialog open aria-labelledby=\"t\"><h2 id=\"t\">Confirmar</h2><p>¿Seguro?</p></dialog>",
+            "why": {
+              "es": "Sin nombre, el diálogo no comunica su propósito.",
+              "en": "Without a name, the dialog does not communicate its purpose."
+            }
+          },
+          {
+            "bad": "<form action=\"cerrar.html\"><button>Cerrar</button></form>",
+            "good": "<form method=\"dialog\"><button>Cerrar</button></form>",
+            "why": {
+              "es": "`method=\"dialog\"` cierra el diálogo; una acción navega.",
+              "en": "`method=\"dialog\"` closes the dialog; an action navigates."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué método de formulario cierra un diálogo?",
+              "en": "Which form method closes a dialog?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "method=\"post\"",
+                  "en": "method=\"post\""
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "method=\"dialog\"",
+                  "en": "method=\"dialog\""
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "method=\"get\"",
+                  "en": "method=\"get\""
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "`method=\"dialog\"` cierra el diálogo que contiene el formulario.",
+              "en": "`method=\"dialog\"` closes the dialog containing the form."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m14-04",
+          "ex-m14-05",
+          "ex-m14-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "interactive elements",
+            "the details element",
+            "the dialog element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m14-l03",
+        "moduleId": "m14",
+        "order": 3,
+        "title": {
+          "es": "Progreso y medidas",
+          "en": "Progress and measurements"
+        },
+        "summary": {
+          "es": "progress para tareas en curso y meter para valores dentro de un rango.",
+          "en": "progress for tasks in progress and meter for values within a range."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m14-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Distinguir progress de meter.",
+            "en": "Distinguish progress from meter."
+          },
+          {
+            "es": "Dar valor, rango y texto de respaldo.",
+            "en": "Provide value, range, and fallback text."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`progress` muestra el avance de una tarea. Con `value` y `max` representa una cantidad completada; sin `value`, indica una operación en curso de duración desconocida.\n\n`meter` muestra una medida dentro de un rango conocido, como batería o temperatura. `min`, `max`, `low`, `high` y `optimum` describen el rango. Ambos necesitan texto de respaldo para navegadores que no los representan y para quien no ve la barra.",
+              "en": "`progress` shows task progress. With `value` and `max` it represents a completed amount; without `value`, it indicates an ongoing operation of unknown length.\n\n`meter` shows a measurement within a known range, such as battery or temperature. `min`, `max`, `low`, `high`, and `optimum` describe the range. Both need fallback text for browsers that do not render them and for anyone who cannot see the bar."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<p>Descarga del archivo:</p>\n<progress value=\"70\" max=\"100\">70 %</progress>\n\n<label for=\"bateria\">Batería</label>\n<meter id=\"bateria\" value=\"0.6\" min=\"0\" max=\"1\" low=\"0.3\" high=\"0.7\">60 %</meter>",
+            "caption": {
+              "es": "Una tarea con progreso y una medida con rango.",
+              "en": "A task with progress and a measurement with a range."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No uses `progress` para una medida estática ni `meter` para una tarea que avanza.",
+              "en": "Do not use `progress` for a static measurement or `meter` for an advancing task."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "`progress` tiene `value` y `max` si el avance se conoce.",
+                "`meter` declara su rango.",
+                "Ambos incluyen texto de respaldo."
+              ],
+              "en": [
+                "`progress` has `value` and `max` when progress is known.",
+                "`meter` declares its range.",
+                "Both include fallback text."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m14-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`progress` mide avance.",
+            "`meter` mide un valor en un rango.",
+            "El texto de respaldo sigue siendo necesario."
+          ],
+          "en": [
+            "`progress` measures progress.",
+            "`meter` measures a value in a range.",
+            "Fallback text is still necessary."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<progress value=\"0.6\">60 %</progress>",
+            "good": "<meter value=\"0.6\" min=\"0\" max=\"1\">60 %</meter>",
+            "why": {
+              "es": "Una medida no es un avance de tarea.",
+              "en": "A measurement is not task progress."
+            }
+          },
+          {
+            "bad": "<progress></progress>",
+            "good": "<progress value=\"40\" max=\"100\">40 %</progress>",
+            "why": {
+              "es": "Sin texto, la barra no comunica nada a quien no la ve.",
+              "en": "Without text, the bar communicates nothing to someone who cannot see it."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento mide batería dentro de un rango?",
+              "en": "Which element measures battery within a range?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "progress",
+                  "en": "progress"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "meter",
+                  "en": "meter"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "output",
+                  "en": "output"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "`meter` representa una medida escalar dentro de un rango.",
+              "en": "`meter` represents a scalar measurement within a range."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m14-07",
+          "ex-m14-08"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "interactive elements",
+            "the details element",
+            "the dialog element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m14-l04",
+        "moduleId": "m14",
+        "order": 4,
+        "title": {
+          "es": "Interacción revisada",
+          "en": "Interaction reviewed"
+        },
+        "summary": {
+          "es": "Combina elementos nativos y comprueba teclado, nombres y estados.",
+          "en": "Combine native elements and check keyboard, names, and states."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m14-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Integrar detalles, diálogo y progreso.",
+            "en": "Integrate details, dialog, and progress."
+          },
+          {
+            "es": "Sustituir divs interactivos por elementos nativos.",
+            "en": "Replace interactive divs with native elements."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Los elementos nativos ya traen teclado, foco y estados. Un `div` con `onclick` no los trae y obliga a reconstruirlos con ARIA y JavaScript, casi siempre con errores.\n\nAntes de publicar una interacción, recórrela con Tab, Enter y Escape. Comprueba que cada control tiene nombre, que el estado se anuncia y que el contenido sigue disponible sin ratón.",
+              "en": "Native elements already bring keyboard, focus, and states. A `div` with `onclick` does not, and forces you to rebuild them with ARIA and JavaScript, almost always with mistakes.\n\nBefore publishing an interaction, traverse it with Tab, Enter, and Escape. Check that every control has a name, that state is announced, and that content remains available without a mouse."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<main>\n  <h1>Centro de ayuda</h1>\n  <details>\n    <summary>Estado de la migración</summary>\n    <p>La migración avanza según el plan.</p>\n  </details>\n  <p>Progreso total:</p>\n  <progress value=\"40\" max=\"100\">40 %</progress>\n</main>",
+            "caption": {
+              "es": "Detalles y progreso conviviendo en una página comprensible.",
+              "en": "Details and progress living together on an understandable page."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Si necesitas ARIA para que un div parezca un botón, usa un botón.",
+              "en": "If you need ARIA to make a div act like a button, use a button."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "La interacción funciona con teclado.",
+                "Cada control tiene nombre y estado.",
+                "No hay divs que imiten controles nativos."
+              ],
+              "en": [
+                "The interaction works with a keyboard.",
+                "Every control has a name and state.",
+                "No divs imitate native controls."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m14-09"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Lo nativo cubre teclado y foco.",
+            "El estado debe ser perceptible.",
+            "La revisión manual cierra la brecha."
+          ],
+          "en": [
+            "Native elements cover keyboard and focus.",
+            "State must be perceivable.",
+            "Manual review closes the gap."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<div onclick=\"abrir()\">Abrir</div>",
+            "good": "<button type=\"button\">Abrir</button>",
+            "why": {
+              "es": "Un div no recibe foco ni responde a Enter sin trabajo extra.",
+              "en": "A div receives no focus and does not respond to Enter without extra work."
+            }
+          },
+          {
+            "bad": "<details><p>Contenido sin título.</p></details>",
+            "good": "<details><summary>Ver contenido</summary><p>Contenido.</p></details>",
+            "why": {
+              "es": "El control plegable necesita un nombre que describa lo que revela.",
+              "en": "The collapsible control needs a name describing what it reveals."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué gana una interacción al usar elementos nativos?",
+              "en": "What does an interaction gain from native elements?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Teclado, foco y estados incluidos.",
+                  "en": "Keyboard, focus, and states included."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Más JavaScript.",
+                  "en": "More JavaScript."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Peor accesibilidad.",
+                  "en": "Worse accessibility."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El navegador ya implementa el comportamiento accesible.",
+              "en": "The browser already implements the accessible behavior."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m14-09",
+          "ex-m14-10"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "interactive elements",
+            "the details element",
+            "the dialog element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

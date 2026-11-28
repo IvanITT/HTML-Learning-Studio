@@ -1,0 +1,1747 @@
+{
+  "moduleId": "m15",
+  "exercises": [
+    {
+      "id": "ex-m15-01",
+      "moduleId": "m15",
+      "lessonId": "m15-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 2,
+      "estimatedMinutes": 7,
+      "title": {
+        "es": "Botón con nombre",
+        "en": "A button with a name"
+      },
+      "brief": {
+        "es": "Sustituye el div pulsable por un botón nativo que funcione con teclado y tenga nombre.",
+        "en": "Replace the clickable div with a native button that works with the keyboard and has a name."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento button",
+          "Incluye: Texto en button",
+          "Incluye: Sin div[onclick]"
+        ],
+        "en": [
+          "Include: button element",
+          "Include: Text in button",
+          "Include: No div[onclick]"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Botón con nombre</title>\n  </head>\n  <body>\n    <main>\n      <h1>Preferencias</h1>\n      <p>Guarda los cambios cuando termines.</p>\n      <div onclick=\"guardar()\">Guardar cambios</div>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "button"
+          },
+          "label": {
+            "es": "Elemento button",
+            "en": "button element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento button.",
+            "en": "Not met: button element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "button",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en button",
+            "en": "Text in button"
+          },
+          "message": {
+            "es": "No se cumple: Texto en button.",
+            "en": "Not met: Text in button."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.absent",
+            "selector": "div[onclick]"
+          },
+          "label": {
+            "es": "Sin div[onclick]",
+            "en": "No div[onclick]"
+          },
+          "message": {
+            "es": "No se cumple: Sin div[onclick].",
+            "en": "Not met: No div[onclick]."
+          },
+          "why": {
+            "es": "Los patrones obsoletos confunden la estructura y la accesibilidad.",
+            "en": "Obsolete patterns confuse structure and accessibility."
+          },
+          "hint": {
+            "es": "Sustituye el patrón antiguo por el elemento moderno equivalente.",
+            "en": "Replace the old pattern with the modern equivalent."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un `button` con `type=\"button\"` no envía formularios por accidente.",
+          "en": "A `button` with `type=\"button\"` does not submit forms by accident."
+        },
+        {
+          "es": "El texto del botón es su nombre accesible: escribe la acción completa.",
+          "en": "The button text is its accessible name: write the complete action."
+        },
+        {
+          "es": "Elimina el `onclick` del div; el botón nativo ya responde a Enter y Espacio.",
+          "en": "Remove `onclick` from the div; the native button already responds to Enter and Space."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Botón con nombre.",
+        "en": "Correct document. You practiced: A button with a name."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Botón con nombre</title>\n  </head>\n  <body>\n    <main>\n      <h1>Preferencias</h1>\n      <p>Guarda los cambios cuando termines.</p>\n      <button type=\"button\">Guardar cambios</button>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "buttons",
+        "semantics"
+      ],
+      "concepts": [
+        "button",
+        "accessible name",
+        "native semantics"
+      ]
+    },
+    {
+      "id": "ex-m15-02",
+      "moduleId": "m15",
+      "lessonId": "m15-l01",
+      "order": 2,
+      "type": "fix",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Sección con nombre",
+        "en": "A named section"
+      },
+      "brief": {
+        "es": "La sección apunta a un id que ya no existe. Repara la referencia sin duplicar identificadores.",
+        "en": "The section points to an id that no longer exists. Repair the reference without duplicating identifiers."
+      },
+      "task": {
+        "es": [
+          "Incluye: section con aria-labelledby",
+          "Incluye: h2 con id",
+          "Incluye: IDs únicos"
+        ],
+        "en": [
+          "Include: section with aria-labelledby",
+          "Include: h2 with id",
+          "Include: Unique IDs"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Sección con nombre</title>\n  </head>\n  <body>\n    <main>\n      <h1>Resumen anual</h1>\n      <section aria-labelledby=\"resumen\">\n        <h2 id=\"resumen-antiguo\">Resumen</h2>\n        <p>El proyecto cerró el año con tres entregas.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "section",
+            "name": "aria-labelledby",
+            "equals": "resumen"
+          },
+          "label": {
+            "es": "section con aria-labelledby",
+            "en": "section with aria-labelledby"
+          },
+          "message": {
+            "es": "No se cumple: section con aria-labelledby.",
+            "en": "Not met: section with aria-labelledby."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "h2",
+            "name": "id",
+            "equals": "resumen"
+          },
+          "label": {
+            "es": "h2 con id",
+            "en": "h2 with id"
+          },
+          "message": {
+            "es": "No se cumple: h2 con id.",
+            "en": "Not met: h2 with id."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.uniqueIds"
+          },
+          "label": {
+            "es": "IDs únicos",
+            "en": "Unique IDs"
+          },
+          "message": {
+            "es": "No se cumple: IDs únicos.",
+            "en": "Not met: Unique IDs."
+          },
+          "why": {
+            "es": "Los IDs deben ser únicos para que enlaces y etiquetas funcionen.",
+            "en": "IDs must be unique for links and labels to work."
+          },
+          "hint": {
+            "es": "Haz que cada `id` aparezca una sola vez.",
+            "en": "Make each `id` appear only once."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`aria-labelledby` contiene un `id`, no texto libre.",
+          "en": "`aria-labelledby` contains an `id`, not free text."
+        },
+        {
+          "es": "Haz que el `id` del `h2` coincida exactamente con el valor del atributo.",
+          "en": "Make the `h2`'s `id` match the attribute value exactly."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Sección con nombre.",
+        "en": "Correct document. You practiced: A named section."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Sección con nombre</title>\n  </head>\n  <body>\n    <main>\n      <h1>Resumen anual</h1>\n      <section aria-labelledby=\"resumen\">\n        <h2 id=\"resumen\">Resumen</h2>\n        <p>El proyecto cerró el año con tres entregas.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "aria",
+        "ids"
+      ],
+      "concepts": [
+        "aria-labelledby",
+        "section",
+        "unique ids"
+      ]
+    },
+    {
+      "id": "ex-m15-03",
+      "moduleId": "m15",
+      "lessonId": "m15-l01",
+      "order": 3,
+      "type": "complete",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Imagen informativa y decorativa",
+        "en": "Informative and decorative images"
+      },
+      "brief": {
+        "es": "Describe la imagen que aporta información y silencia la que solo decora.",
+        "en": "Describe the image that carries information and silence the one that only decorates."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto alternativo",
+          "Incluye: img con alt",
+          "Incluye: figcaption dentro de figure",
+          "Incluye: Texto en figcaption"
+        ],
+        "en": [
+          "Include: Alternative text",
+          "Include: img with alt",
+          "Include: figcaption inside figure",
+          "Include: Text in figcaption"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Imágenes del taller</title>\n  </head>\n  <body>\n    <main>\n      <h1>Taller de cerámica</h1>\n      <img src=\"taller.svg\">\n      <p>El taller abre los sábados por la mañana.</p>\n      <img src=\"adorno.svg\">\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "alt",
+            "pattern": "\\S",
+            "minCount": 1
+          },
+          "label": {
+            "es": "img con alt",
+            "en": "img with alt"
+          },
+          "message": {
+            "es": "No se cumple: img con alt.",
+            "en": "Not met: img with alt."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "figcaption",
+            "parentSelector": "figure"
+          },
+          "label": {
+            "es": "figcaption dentro de figure",
+            "en": "figcaption inside figure"
+          },
+          "message": {
+            "es": "No se cumple: figcaption dentro de figure.",
+            "en": "Not met: figcaption inside figure."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "figcaption",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en figcaption",
+            "en": "Text in figcaption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en figcaption.",
+            "en": "Not met: Text in figcaption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La imagen informativa necesita un `alt` que describa lo que aporta.",
+          "en": "The informative image needs an `alt` describing what it contributes."
+        },
+        {
+          "es": "La imagen decorativa usa `alt=\"\"`, no un texto como «adorno».",
+          "en": "The decorative image uses `alt=\"\"`, not text such as \"decoration\"."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Imagen informativa y decorativa.",
+        "en": "Correct document. You practiced: Informative and decorative images."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Imágenes del taller</title>\n  </head>\n  <body>\n    <main>\n      <h1>Taller de cerámica</h1>\n      <figure>\n        <img src=\"taller.svg\" alt=\"Personas moldeando vasijas en el taller\">\n        <figcaption>El taller abre los sábados por la mañana.</figcaption>\n      </figure>\n      <img src=\"adorno.svg\" alt=\"\">\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "images",
+        "figures"
+      ],
+      "concepts": [
+        "alt",
+        "figcaption",
+        "decorative image"
+      ]
+    },
+    {
+      "id": "ex-m15-04",
+      "moduleId": "m15",
+      "lessonId": "m15-l02",
+      "order": 4,
+      "type": "build",
+      "difficulty": 2,
+      "estimatedMinutes": 7,
+      "title": {
+        "es": "Enlace de salto",
+        "en": "Skip link"
+      },
+      "brief": {
+        "es": "Añade el primer enlace de la página para saltar la navegación y llegar al contenido.",
+        "en": "Add the page's first link so people can skip navigation and reach the content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento a[href='#contenido']",
+          "Incluye: Enlaces con nombre",
+          "Incluye: main con id",
+          "Incluye: a[href='#contenido'] antes de main"
+        ],
+        "en": [
+          "Include: a[href='#contenido'] element",
+          "Include: Named links",
+          "Include: main with id",
+          "Include: a[href='#contenido'] before main"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Enlace de salto</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"contacto.html\">Contacto</a>\n      </nav>\n    </header>\n    <main>\n      <h1>Noticias</h1>\n      <p>Novedades de la semana.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "a[href='#contenido']"
+          },
+          "label": {
+            "es": "Elemento a[href='#contenido']",
+            "en": "a[href='#contenido'] element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento a[href='#contenido'].",
+            "en": "Not met: a[href='#contenido'] element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "main",
+            "name": "id",
+            "equals": "contenido"
+          },
+          "label": {
+            "es": "main con id",
+            "en": "main with id"
+          },
+          "message": {
+            "es": "No se cumple: main con id.",
+            "en": "Not met: main with id."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.order",
+            "before": "a[href='#contenido']",
+            "after": "main"
+          },
+          "label": {
+            "es": "a[href='#contenido'] antes de main",
+            "en": "a[href='#contenido'] before main"
+          },
+          "message": {
+            "es": "No se cumple: a[href='#contenido'] antes de main.",
+            "en": "Not met: a[href='#contenido'] before main."
+          },
+          "why": {
+            "es": "El orden del documento cambia cómo se interpreta y se navega.",
+            "en": "Document order changes how it is interpreted and navigated."
+          },
+          "hint": {
+            "es": "Reordena los bloques para que aparezcan en orden de lectura.",
+            "en": "Reorder the blocks to match reading order."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El enlace debe ser el primer elemento enfocable del `body`.",
+          "en": "The link must be the first focusable element in `body`."
+        },
+        {
+          "es": "El destino del enlace es el `id` del `main`.",
+          "en": "The link target is the `id` of `main`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Enlace de salto.",
+        "en": "Correct document. You practiced: Skip link."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Enlace de salto</title>\n  </head>\n  <body>\n    <a href=\"#contenido\">Saltar al contenido</a>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"contacto.html\">Contacto</a>\n      </nav>\n    </header>\n    <main id=\"contenido\">\n      <h1>Noticias</h1>\n      <p>Novedades de la semana.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "keyboard",
+        "navigation"
+      ],
+      "concepts": [
+        "skip link",
+        "focus order",
+        "main"
+      ]
+    },
+    {
+      "id": "ex-m15-05",
+      "moduleId": "m15",
+      "lessonId": "m15-l02",
+      "order": 5,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Sin tabulación artificial",
+        "en": "No artificial tab order"
+      },
+      "brief": {
+        "es": "La navegación impone un orden con tabindex positivos. Devuélvela al orden natural.",
+        "en": "The navigation imposes an order with positive tabindex values. Return it to the natural order."
+      },
+      "task": {
+        "es": [
+          "Incluye: Sin atributo tabindex",
+          "Incluye: Cantidad de nav a",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: No tabindex attribute",
+          "Include: Count of nav a",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Orden de tabulación</title>\n  </head>\n  <body>\n    <nav aria-label=\"Principal\">\n      <a href=\"index.html\" tabindex=\"2\">Inicio</a>\n      <a href=\"catalogo.html\" tabindex=\"1\">Catálogo</a>\n      <a href=\"contacto.html\" tabindex=\"3\">Contacto</a>\n    </nav>\n    <main>\n      <h1>Orden de foco</h1>\n      <p>El orden debe seguir el documento.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "*",
+            "name": "tabindex"
+          },
+          "label": {
+            "es": "Sin atributo tabindex",
+            "en": "No tabindex attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo tabindex.",
+            "en": "Not met: No tabindex attribute."
+          },
+          "why": {
+            "es": "La presentación pertenece a CSS, no al marcado.",
+            "en": "Presentation belongs to CSS, not to markup."
+          },
+          "hint": {
+            "es": "Quita el atributo y deja que CSS controle la apariencia.",
+            "en": "Remove the attribute and let CSS control appearance."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "nav a",
+            "min": 3,
+            "max": 3
+          },
+          "label": {
+            "es": "Cantidad de nav a",
+            "en": "Count of nav a"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de nav a.",
+            "en": "Not met: Count of nav a."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Quita los atributos `tabindex`; el orden del DOM ya es correcto.",
+          "en": "Remove the `tabindex` attributes; DOM order is already correct."
+        },
+        {
+          "es": "Si el orden visual no coincide, reordena el HTML, no el foco.",
+          "en": "If visual order does not match, reorder the HTML, not the focus."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Sin tabulación artificial.",
+        "en": "Correct document. You practiced: No artificial tab order."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Orden de tabulación</title>\n  </head>\n  <body>\n    <nav aria-label=\"Principal\">\n      <a href=\"index.html\">Inicio</a>\n      <a href=\"catalogo.html\">Catálogo</a>\n      <a href=\"contacto.html\">Contacto</a>\n    </nav>\n    <main>\n      <h1>Orden de foco</h1>\n      <p>El orden debe seguir el documento.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "keyboard",
+        "fix"
+      ],
+      "concepts": [
+        "tabindex",
+        "focus order",
+        "navigation"
+      ]
+    },
+    {
+      "id": "ex-m15-06",
+      "moduleId": "m15",
+      "lessonId": "m15-l02",
+      "order": 6,
+      "type": "review",
+      "difficulty": 3,
+      "estimatedMinutes": 9,
+      "title": {
+        "es": "Revisión de foco y etiquetas",
+        "en": "Focus and label review"
+      },
+      "brief": {
+        "es": "Audita la página: jerarquía, enlaces con nombre y un control sin etiqueta.",
+        "en": "Audit the page: hierarchy, named links, and one unlabeled control."
+      },
+      "task": {
+        "es": [
+          "Incluye: Jerarquía de encabezados",
+          "Incluye: Etiquetas de formulario",
+          "Incluye: Enlaces con nombre",
+          "Incluye: Cantidad de a[href]"
+        ],
+        "en": [
+          "Include: Heading hierarchy",
+          "Include: Form labels",
+          "Include: Named links",
+          "Include: Count of a[href]"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Revisión de foco</title>\n  </head>\n  <body>\n    <main>\n      <h1>Suscripción</h1>\n      <h3>Datos</h3>\n      <nav>\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"#ayuda\"></a>\n      </nav>\n      <form>\n        <input type=\"email\" name=\"correo\" placeholder=\"Correo\">\n        <button type=\"submit\">Suscribirme</button>\n      </form>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id` o envoltura.",
+            "en": "Associate a label using for/id or wrapping."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "a[href]",
+            "min": 2,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de a[href]",
+            "en": "Count of a[href]"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de a[href].",
+            "en": "Not met: Count of a[href]."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El salto de `h1` a `h3` rompe el esquema: usa `h2`.",
+          "en": "The jump from `h1` to `h3` breaks the outline: use `h2`."
+        },
+        {
+          "es": "Un enlace sin texto no tiene nombre accesible aunque tenga `href`.",
+          "en": "A link with no text has no accessible name even with `href`."
+        },
+        {
+          "es": "Asocia la etiqueta con `for`/`id` o envuelve el campo.",
+          "en": "Associate the label with `for`/`id` or wrap the field."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Revisión de foco y etiquetas.",
+        "en": "Correct document. You practiced: Focus and label review."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Revisión de foco</title>\n  </head>\n  <body>\n    <main>\n      <h1>Suscripción</h1>\n      <h2>Datos</h2>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"#ayuda\">Ayuda sobre la suscripción</a>\n      </nav>\n      <form>\n        <label for=\"correo\">Correo electrónico</label>\n        <input id=\"correo\" type=\"email\" name=\"correo\">\n        <button type=\"submit\">Suscribirme</button>\n      </form>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "review",
+        "forms"
+      ],
+      "concepts": [
+        "heading order",
+        "link text",
+        "form labels"
+      ]
+    },
+    {
+      "id": "ex-m15-07",
+      "moduleId": "m15",
+      "lessonId": "m15-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Mensaje de estado",
+        "en": "Status message"
+      },
+      "brief": {
+        "es": "Convierte el aviso visual en una región de estado que se anuncie sin interrumpir.",
+        "en": "Turn the visual notice into a status region announced without interrupting."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento [role='status']",
+          "Incluye: [role='status'] con aria-live",
+          "Incluye: Texto en [role='status']"
+        ],
+        "en": [
+          "Include: [role='status'] element",
+          "Include: [role='status'] with aria-live",
+          "Include: Text in [role='status']"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Mensaje de estado</title>\n  </head>\n  <body>\n    <main>\n      <h1>Editor</h1>\n      <p class=\"estado\">Cambios guardados.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "[role='status']"
+          },
+          "label": {
+            "es": "Elemento [role='status']",
+            "en": "[role='status'] element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento [role='status'].",
+            "en": "Not met: [role='status'] element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "[role='status']",
+            "name": "aria-live",
+            "equals": "polite"
+          },
+          "label": {
+            "es": "[role='status'] con aria-live",
+            "en": "[role='status'] with aria-live"
+          },
+          "message": {
+            "es": "No se cumple: [role='status'] con aria-live.",
+            "en": "Not met: [role='status'] with aria-live."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "[role='status']",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en [role='status']",
+            "en": "Text in [role='status']"
+          },
+          "message": {
+            "es": "No se cumple: Texto en [role='status'].",
+            "en": "Not met: Text in [role='status']."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`role=\"status\"` ya implica una región activa educada.",
+          "en": "`role=\"status\"` already implies a polite live region."
+        },
+        {
+          "es": "Escribe un mensaje completo, no solo «OK».",
+          "en": "Write a complete message, not just \"OK\"."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Mensaje de estado.",
+        "en": "Correct document. You practiced: Status message."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Mensaje de estado</title>\n  </head>\n  <body>\n    <main>\n      <h1>Editor</h1>\n      <p role=\"status\" aria-live=\"polite\">Cambios guardados correctamente.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "aria",
+        "status"
+      ],
+      "concepts": [
+        "role status",
+        "aria-live",
+        "announcements"
+      ]
+    },
+    {
+      "id": "ex-m15-08",
+      "moduleId": "m15",
+      "lessonId": "m15-l03",
+      "order": 8,
+      "type": "fix",
+      "difficulty": 3,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Página actual en la navegación",
+        "en": "Current page in navigation"
+      },
+      "brief": {
+        "es": "El enlace activo usa un valor inventado. Marca correctamente la página actual.",
+        "en": "The active link uses an invented value. Mark the current page correctly."
+      },
+      "task": {
+        "es": [
+          "Incluye: a con aria-current",
+          "Incluye: Cantidad de a[aria-current]",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: a with aria-current",
+          "Include: Count of a[aria-current]",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página actual</title>\n  </head>\n  <body>\n    <nav aria-label=\"Principal\">\n      <a href=\"index.html\">Inicio</a>\n      <a href=\"catalogo.html\" aria-current=\"true\">Catálogo</a>\n      <a href=\"contacto.html\">Contacto</a>\n    </nav>\n    <main>\n      <h1>Catálogo</h1>\n      <p>Selección de productos disponibles.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "a",
+            "name": "aria-current",
+            "equals": "page",
+            "minCount": 1
+          },
+          "label": {
+            "es": "a con aria-current",
+            "en": "a with aria-current"
+          },
+          "message": {
+            "es": "No se cumple: a con aria-current.",
+            "en": "Not met: a with aria-current."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "a[aria-current]",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de a[aria-current]",
+            "en": "Count of a[aria-current]"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de a[aria-current].",
+            "en": "Not met: Count of a[aria-current]."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El valor válido para una página completa es `page`.",
+          "en": "The valid value for a full page is `page`."
+        },
+        {
+          "es": "Solo un enlace debe llevar `aria-current` en esta navegación.",
+          "en": "Only one link should carry `aria-current` in this navigation."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Página actual en la navegación.",
+        "en": "Correct document. You practiced: Current page in navigation."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página actual</title>\n  </head>\n  <body>\n    <nav aria-label=\"Principal\">\n      <a href=\"index.html\">Inicio</a>\n      <a href=\"catalogo.html\" aria-current=\"page\">Catálogo</a>\n      <a href=\"contacto.html\">Contacto</a>\n    </nav>\n    <main>\n      <h1>Catálogo</h1>\n      <p>Selección de productos disponibles.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "aria",
+        "navigation"
+      ],
+      "concepts": [
+        "aria-current",
+        "navigation",
+        "state"
+      ]
+    },
+    {
+      "id": "ex-m15-09",
+      "moduleId": "m15",
+      "lessonId": "m15-l03",
+      "order": 9,
+      "type": "complete",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Botón que controla una región",
+        "en": "Button controlling a region"
+      },
+      "brief": {
+        "es": "Conecta el botón con el panel y declara su estado inicial cerrado.",
+        "en": "Connect the button to the panel and declare its initial closed state."
+      },
+      "task": {
+        "es": [
+          "Incluye: button con aria-expanded",
+          "Incluye: button con aria-controls",
+          "Incluye: #detalles con id",
+          "Incluye: IDs únicos"
+        ],
+        "en": [
+          "Include: button with aria-expanded",
+          "Include: button with aria-controls",
+          "Include: #detalles with id",
+          "Include: Unique IDs"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Botón y región</title>\n  </head>\n  <body>\n    <main>\n      <h1>Pedido 1042</h1>\n      <button type=\"button\">Ver detalles</button>\n      <section id=\"detalles\" hidden>\n        <h2>Detalles del pedido</h2>\n        <p>Entrega prevista el martes.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "button",
+            "name": "aria-expanded",
+            "equals": "false"
+          },
+          "label": {
+            "es": "button con aria-expanded",
+            "en": "button with aria-expanded"
+          },
+          "message": {
+            "es": "No se cumple: button con aria-expanded.",
+            "en": "Not met: button with aria-expanded."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "button",
+            "name": "aria-controls",
+            "equals": "detalles"
+          },
+          "label": {
+            "es": "button con aria-controls",
+            "en": "button with aria-controls"
+          },
+          "message": {
+            "es": "No se cumple: button con aria-controls.",
+            "en": "Not met: button with aria-controls."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "#detalles",
+            "name": "id",
+            "equals": "detalles"
+          },
+          "label": {
+            "es": "#detalles con id",
+            "en": "#detalles with id"
+          },
+          "message": {
+            "es": "No se cumple: #detalles con id.",
+            "en": "Not met: #detalles with id."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.uniqueIds"
+          },
+          "label": {
+            "es": "IDs únicos",
+            "en": "Unique IDs"
+          },
+          "message": {
+            "es": "No se cumple: IDs únicos.",
+            "en": "Not met: Unique IDs."
+          },
+          "why": {
+            "es": "Los IDs deben ser únicos para que enlaces y etiquetas funcionen.",
+            "en": "IDs must be unique for links and labels to work."
+          },
+          "hint": {
+            "es": "Haz que cada `id` aparezca una sola vez.",
+            "en": "Make each `id` appear only once."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`aria-expanded` describe si la región está abierta o cerrada.",
+          "en": "`aria-expanded` describes whether the region is open or closed."
+        },
+        {
+          "es": "`aria-controls` debe contener el `id` exacto de la región.",
+          "en": "`aria-controls` must contain the exact `id` of the region."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Botón que controla una región.",
+        "en": "Correct document. You practiced: Button controlling a region."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Botón y región</title>\n  </head>\n  <body>\n    <main>\n      <h1>Pedido 1042</h1>\n      <button type=\"button\" aria-expanded=\"false\" aria-controls=\"detalles\">Ver detalles</button>\n      <section id=\"detalles\" hidden>\n        <h2>Detalles del pedido</h2>\n        <p>Entrega prevista el martes.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "aria",
+        "disclosure"
+      ],
+      "concepts": [
+        "aria-expanded",
+        "aria-controls",
+        "disclosure"
+      ]
+    },
+    {
+      "id": "ex-m15-10",
+      "moduleId": "m15",
+      "lessonId": "m15-l04",
+      "order": 10,
+      "type": "build",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Campo con leyenda y ayuda",
+        "en": "Field with legend and help"
+      },
+      "brief": {
+        "es": "Agrupa el campo, dale una etiqueta visible y enlaza una ayuda breve.",
+        "en": "Group the field, give it a visible label, and link a short hint."
+      },
+      "task": {
+        "es": [
+          "Incluye: fieldset con hijos legend",
+          "Incluye: Etiquetas de formulario",
+          "Incluye: input con aria-describedby",
+          "Incluye: p con id"
+        ],
+        "en": [
+          "Include: fieldset with legend children",
+          "Include: Form labels",
+          "Include: input with aria-describedby",
+          "Include: p with id"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Campo con ayuda</title>\n  </head>\n  <body>\n    <main>\n      <h1>Contacto</h1>\n      <form>\n        <label for=\"nombre\">Nombre</label>\n        <input id=\"nombre\" name=\"nombre\" type=\"text\">\n        <button type=\"submit\">Enviar</button>\n      </form>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "fieldset",
+            "childSelector": "legend"
+          },
+          "label": {
+            "es": "fieldset con hijos legend",
+            "en": "fieldset with legend children"
+          },
+          "message": {
+            "es": "No se cumple: fieldset con hijos legend.",
+            "en": "Not met: fieldset with legend children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id` o envoltura.",
+            "en": "Associate a label using for/id or wrapping."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "aria-describedby",
+            "equals": "ayuda-nombre"
+          },
+          "label": {
+            "es": "input con aria-describedby",
+            "en": "input with aria-describedby"
+          },
+          "message": {
+            "es": "No se cumple: input con aria-describedby.",
+            "en": "Not met: input with aria-describedby."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "p",
+            "name": "id",
+            "equals": "ayuda-nombre"
+          },
+          "label": {
+            "es": "p con id",
+            "en": "p with id"
+          },
+          "message": {
+            "es": "No se cumple: p con id.",
+            "en": "Not met: p with id."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`legend` debe ser el primer hijo de `fieldset`.",
+          "en": "`legend` must be the first child of `fieldset`."
+        },
+        {
+          "es": "La ayuda se enlaza con `aria-describedby` y un `id` existente.",
+          "en": "The hint is linked with `aria-describedby` and an existing `id`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Campo con leyenda y ayuda.",
+        "en": "Correct document. You practiced: Field with legend and help."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Campo con ayuda</title>\n  </head>\n  <body>\n    <main>\n      <h1>Contacto</h1>\n      <form>\n        <fieldset>\n          <legend>Datos de contacto</legend>\n          <label for=\"nombre\">Nombre</label>\n          <input id=\"nombre\" name=\"nombre\" type=\"text\" aria-describedby=\"ayuda-nombre\">\n          <p id=\"ayuda-nombre\">Escribe tu nombre completo, sin iniciales.</p>\n        </fieldset>\n        <button type=\"submit\">Enviar</button>\n      </form>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "forms",
+        "fieldsets"
+      ],
+      "concepts": [
+        "fieldset",
+        "legend",
+        "aria-describedby"
+      ]
+    },
+    {
+      "id": "ex-m15-11",
+      "moduleId": "m15",
+      "lessonId": "m15-l04",
+      "order": 11,
+      "type": "fix",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Tabla con cabeceras",
+        "en": "Table with headers"
+      },
+      "brief": {
+        "es": "La tabla tiene filas de datos sin cabeceras ni título. Añade ambas cosas.",
+        "en": "The table has data rows without headers or a title. Add both."
+      },
+      "task": {
+        "es": [
+          "Incluye: table con hijos caption",
+          "Incluye: Cabeceras de tabla",
+          "Incluye: Texto en caption"
+        ],
+        "en": [
+          "Include: table with caption children",
+          "Include: Table headers",
+          "Include: Text in caption"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla con cabeceras</title>\n  </head>\n  <body>\n    <main>\n      <h1>Clima</h1>\n      <table>\n        <tr><td>Ciudad</td><td>Máxima</td></tr>\n        <tr><td>Sevilla</td><td>31 °C</td></tr>\n      </table>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "caption"
+          },
+          "label": {
+            "es": "table con hijos caption",
+            "en": "table with caption children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos caption.",
+            "en": "Not met: table with caption children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "table.headers",
+            "requireScope": true
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y su `scope`.",
+            "en": "Add non-empty `th` cells and their `scope`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "caption",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en caption",
+            "en": "Text in caption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en caption.",
+            "en": "Not met: Text in caption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`caption` va justo después de abrir `table`.",
+          "en": "`caption` goes right after the opening `table`."
+        },
+        {
+          "es": "Cada `th` necesita `scope=\"col\"` o `scope=\"row\"`.",
+          "en": "Each `th` needs `scope=\"col\"` or `scope=\"row\"`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Tabla con cabeceras.",
+        "en": "Correct document. You practiced: Table with headers."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla con cabeceras</title>\n  </head>\n  <body>\n    <main>\n      <h1>Clima</h1>\n      <table>\n        <caption>Temperaturas máximas del viernes</caption>\n        <thead>\n          <tr><th scope=\"col\">Ciudad</th><th scope=\"col\">Máxima</th></tr>\n        </thead>\n        <tbody>\n          <tr><td>Sevilla</td><td>31 °C</td></tr>\n        </tbody>\n      </table>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "tables",
+        "fix"
+      ],
+      "concepts": [
+        "caption",
+        "th",
+        "scope"
+      ]
+    },
+    {
+      "id": "ex-m15-12",
+      "moduleId": "m15",
+      "lessonId": "m15-l04",
+      "order": 12,
+      "type": "review",
+      "difficulty": 4,
+      "estimatedMinutes": 10,
+      "title": {
+        "es": "Auditoría de accesibilidad",
+        "en": "Accessibility audit"
+      },
+      "brief": {
+        "es": "Corrige los cuatro fallos que impiden usar la página con teclado y lector de pantalla.",
+        "en": "Fix the four failures that keep the page from working with keyboard and screen reader."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto alternativo",
+          "Incluye: Etiquetas de formulario",
+          "Incluye: Jerarquía de encabezados",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: Alternative text",
+          "Include: Form labels",
+          "Include: Heading hierarchy",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Auditoría</title>\n  </head>\n  <body>\n    <main>\n      <h1>Boletín</h1>\n      <h4>Este mes</h4>\n      <img src=\"portada.svg\">\n      <nav>\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"#archivo\"></a>\n      </nav>\n      <form>\n        <input type=\"email\" name=\"correo\" placeholder=\"Tu correo\">\n        <button type=\"submit\">Recibir</button>\n      </form>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id` o envoltura.",
+            "en": "Associate a label using for/id or wrapping."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Revisa cada `img`, cada `input` y cada `a` por separado.",
+          "en": "Review every `img`, `input`, and `a` separately."
+        },
+        {
+          "es": "La jerarquía empieza en `h1`; el siguiente nivel es `h2`.",
+          "en": "The hierarchy starts at `h1`; the next level is `h2`."
+        },
+        {
+          "es": "Un enlace vacío sigue siendo un enlace sin nombre.",
+          "en": "An empty link is still a link with no name."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Auditoría de accesibilidad.",
+        "en": "Correct document. You practiced: Accessibility audit."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Auditoría</title>\n  </head>\n  <body>\n    <main>\n      <h1>Boletín</h1>\n      <h2>Este mes</h2>\n      <img src=\"portada.svg\" alt=\"Portada del boletín de noviembre\">\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"#archivo\">Archivo de números anteriores</a>\n      </nav>\n      <form>\n        <label for=\"correo\">Correo electrónico</label>\n        <input id=\"correo\" type=\"email\" name=\"correo\">\n        <button type=\"submit\">Recibir</button>\n      </form>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "a11y",
+        "review",
+        "audit"
+      ],
+      "concepts": [
+        "alt",
+        "labels",
+        "heading order",
+        "link text"
+      ]
+    }
+  ]
+}

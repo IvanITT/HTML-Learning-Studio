@@ -1,0 +1,1256 @@
+{
+  "moduleId": "m03",
+  "exercises": [
+    {
+      "id": "ex-m03-01",
+      "moduleId": "m03",
+      "lessonId": "m03-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Etiqueta y cierre",
+        "en": "Tag and closing"
+      },
+      "brief": {
+        "es": "Escribe una sección con un párrafo y comprueba que ambas etiquetas se cierran.",
+        "en": "Write a section with a paragraph and check that both tags close."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento section",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: section element",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "section"
+          },
+          "label": {
+            "es": "Elemento section",
+            "en": "section element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento section.",
+            "en": "Not met: section element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento section.",
+          "en": "Start with: section element."
+        },
+        {
+          "es": "Después revisa: Texto en p.",
+          "en": "Then check: Text in p."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Etiqueta y cierre.",
+        "en": "Correct document. You practiced: Tag and closing."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Etiqueta y cierre</title>\n  </head>\n  <body>\n    <section>\n      <p>Texto dentro de la sección.</p>\n    </section>\n  </body>\n</html>",
+      "tags": [
+        "tags",
+        "syntax"
+      ],
+      "concepts": [
+        "section",
+        "p",
+        "closing"
+      ]
+    },
+    {
+      "id": "ex-m03-02",
+      "moduleId": "m03",
+      "lessonId": "m03-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Nombre y contenido",
+        "en": "Name and content"
+      },
+      "brief": {
+        "es": "Construye un artículo con un encabezado y un párrafo dentro.",
+        "en": "Build an article with a heading and a paragraph inside."
+      },
+      "task": {
+        "es": [
+          "Incluye: h1 dentro de article",
+          "Incluye: p dentro de article"
+        ],
+        "en": [
+          "Include: h1 inside article",
+          "Include: p inside article"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "h1",
+            "parentSelector": "article"
+          },
+          "label": {
+            "es": "h1 dentro de article",
+            "en": "h1 inside article"
+          },
+          "message": {
+            "es": "No se cumple: h1 dentro de article.",
+            "en": "Not met: h1 inside article."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "p",
+            "parentSelector": "article"
+          },
+          "label": {
+            "es": "p dentro de article",
+            "en": "p inside article"
+          },
+          "message": {
+            "es": "No se cumple: p dentro de article.",
+            "en": "Not met: p inside article."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: h1 dentro de article.",
+          "en": "Start with: h1 inside article."
+        },
+        {
+          "es": "Después revisa: p dentro de article.",
+          "en": "Then check: p inside article."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Nombre y contenido.",
+        "en": "Correct document. You practiced: Name and content."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Nombre y contenido</title>\n  </head>\n  <body>\n    <article>\n      <h1>Artículo</h1>\n      <p>Un párrafo dentro del artículo.</p>\n    </article>\n  </body>\n</html>",
+      "tags": [
+        "nesting",
+        "article"
+      ],
+      "concepts": [
+        "article",
+        "h1",
+        "p"
+      ]
+    },
+    {
+      "id": "ex-m03-03",
+      "moduleId": "m03",
+      "lessonId": "m03-l01",
+      "order": 3,
+      "type": "fix",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Etiquetas balanceadas",
+        "en": "Balanced tags"
+      },
+      "brief": {
+        "es": "Corrige el marcado roto sin perder el contenido.",
+        "en": "Fix the broken markup without losing content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: Elemento div"
+        ],
+        "en": [
+          "Include: Balanced tags",
+          "Include: div element"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <div><p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "div"
+          },
+          "label": {
+            "es": "Elemento div",
+            "en": "div element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento div.",
+            "en": "Not met: div element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas equilibradas.",
+          "en": "Start with: Balanced tags."
+        },
+        {
+          "es": "Después revisa: Elemento div.",
+          "en": "Then check: div element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Etiquetas balanceadas.",
+        "en": "Correct document. You practiced: Balanced tags."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Etiquetas balanceadas</title>\n  </head>\n  <body>\n    <div>\n      <p>Contenido corregido.</p>\n    </div>\n  </body>\n</html>",
+      "tags": [
+        "parser",
+        "fix"
+      ],
+      "concepts": [
+        "balance",
+        "div"
+      ]
+    },
+    {
+      "id": "ex-m03-04",
+      "moduleId": "m03",
+      "lessonId": "m03-l02",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Atributos con valor",
+        "en": "Valued attributes"
+      },
+      "brief": {
+        "es": "Añade fuente y texto alternativo a una imagen.",
+        "en": "Add a source and alternative text to an image."
+      },
+      "task": {
+        "es": [
+          "Incluye: img con src",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: img with src",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "src",
+            "minCount": 1
+          },
+          "label": {
+            "es": "img con src",
+            "en": "img with src"
+          },
+          "message": {
+            "es": "No se cumple: img con src.",
+            "en": "Not met: img with src."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: img con src.",
+          "en": "Start with: img with src."
+        },
+        {
+          "es": "Después revisa: Texto alternativo.",
+          "en": "Then check: Alternative text."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Atributos con valor.",
+        "en": "Correct document. You practiced: Valued attributes."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Atributos con valor</title>\n  </head>\n  <body>\n    <img src=\"grafico.svg\" alt=\"Gráfico de ventas\">\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "images"
+      ],
+      "concepts": [
+        "src",
+        "alt"
+      ]
+    },
+    {
+      "id": "ex-m03-05",
+      "moduleId": "m03",
+      "lessonId": "m03-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Atributos booleanos",
+        "en": "Boolean attributes"
+      },
+      "brief": {
+        "es": "Marca un campo como obligatorio y crea un botón de envío.",
+        "en": "Mark a field as required and create a submit button."
+      },
+      "task": {
+        "es": [
+          "Incluye: input con required",
+          "Incluye: Texto en button"
+        ],
+        "en": [
+          "Include: input with required",
+          "Include: Text in button"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "required",
+            "minCount": 1
+          },
+          "label": {
+            "es": "input con required",
+            "en": "input with required"
+          },
+          "message": {
+            "es": "No se cumple: input con required.",
+            "en": "Not met: input with required."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "button",
+            "minLength": 3
+          },
+          "label": {
+            "es": "Texto en button",
+            "en": "Text in button"
+          },
+          "message": {
+            "es": "No se cumple: Texto en button.",
+            "en": "Not met: Text in button."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: input con required.",
+          "en": "Start with: input with required."
+        },
+        {
+          "es": "Después revisa: Texto en button.",
+          "en": "Then check: Text in button."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Atributos booleanos.",
+        "en": "Correct document. You practiced: Boolean attributes."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Atributos booleanos</title>\n  </head>\n  <body>\n    <form>\n      <label for=\"nombre\">Nombre</label>\n      <input id=\"nombre\" type=\"text\" name=\"nombre\" required>\n      <button type=\"submit\">Enviar</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "forms"
+      ],
+      "concepts": [
+        "required",
+        "button"
+      ]
+    },
+    {
+      "id": "ex-m03-06",
+      "moduleId": "m03",
+      "lessonId": "m03-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Atributos seguros",
+        "en": "Safe attributes"
+      },
+      "brief": {
+        "es": "Usa una clase y evita atributos de presentación en el marcado.",
+        "en": "Use a class and avoid presentation attributes in markup."
+      },
+      "task": {
+        "es": [
+          "Incluye: section con class",
+          "Incluye: Sin atributo style"
+        ],
+        "en": [
+          "Include: section with class",
+          "Include: No style attribute"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "section",
+            "name": "class",
+            "equals": "tarjeta"
+          },
+          "label": {
+            "es": "section con class",
+            "en": "section with class"
+          },
+          "message": {
+            "es": "No se cumple: section con class.",
+            "en": "Not met: section with class."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "*",
+            "name": "style"
+          },
+          "label": {
+            "es": "Sin atributo style",
+            "en": "No style attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo style.",
+            "en": "Not met: No style attribute."
+          },
+          "why": {
+            "es": "Evita atributos que mezclan estructura con presentación.",
+            "en": "Avoid attributes that mix structure with presentation."
+          },
+          "hint": {
+            "es": "Quita el atributo y expresa el estilo con CSS si hiciera falta.",
+            "en": "Remove the attribute and use CSS for presentation if needed."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: section con class.",
+          "en": "Start with: section with class."
+        },
+        {
+          "es": "Después revisa: Sin atributo style.",
+          "en": "Then check: No style attribute."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Atributos seguros.",
+        "en": "Correct document. You practiced: Safe attributes."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Atributos seguros</title>\n  </head>\n  <body>\n    <section class=\"tarjeta\">\n      <p>Contenido de la tarjeta.</p>\n    </section>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "separation"
+      ],
+      "concepts": [
+        "class",
+        "style"
+      ]
+    },
+    {
+      "id": "ex-m03-07",
+      "moduleId": "m03",
+      "lessonId": "m03-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Hijo directo",
+        "en": "Direct child"
+      },
+      "brief": {
+        "es": "Construye una lista con dos elementos li directos.",
+        "en": "Build a list with two direct li children."
+      },
+      "task": {
+        "es": [
+          "Incluye: Estructura de lista",
+          "Incluye: ul con hijos li"
+        ],
+        "en": [
+          "Include: List structure",
+          "Include: ul with li children"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "list.structure"
+          },
+          "label": {
+            "es": "Estructura de lista",
+            "en": "List structure"
+          },
+          "message": {
+            "es": "No se cumple: Estructura de lista.",
+            "en": "Not met: List structure."
+          },
+          "why": {
+            "es": "Una lista válida contiene elementos li directos.",
+            "en": "A valid list contains direct li children."
+          },
+          "hint": {
+            "es": "Usa `li` como hijos directos de la lista.",
+            "en": "Use `li` as direct children of the list."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "ul",
+            "childSelector": "li",
+            "minCount": 2
+          },
+          "label": {
+            "es": "ul con hijos li",
+            "en": "ul with li children"
+          },
+          "message": {
+            "es": "No se cumple: ul con hijos li.",
+            "en": "Not met: ul with li children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Estructura de lista.",
+          "en": "Start with: List structure."
+        },
+        {
+          "es": "Después revisa: ul con hijos li.",
+          "en": "Then check: ul with li children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Hijo directo.",
+        "en": "Correct document. You practiced: Direct child."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Hijo directo</title>\n  </head>\n  <body>\n    <ul>\n      <li>Primero</li>\n      <li>Segundo</li>\n    </ul>\n  </body>\n</html>",
+      "tags": [
+        "nesting",
+        "lists"
+      ],
+      "concepts": [
+        "ul",
+        "li"
+      ]
+    },
+    {
+      "id": "ex-m03-08",
+      "moduleId": "m03",
+      "lessonId": "m03-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Ancestro correcto",
+        "en": "Correct ancestor"
+      },
+      "brief": {
+        "es": "Coloca un encabezado y un párrafo dentro de un artículo.",
+        "en": "Place a heading and paragraph inside an article."
+      },
+      "task": {
+        "es": [
+          "Incluye: h1 dentro de article",
+          "Incluye: p dentro de article"
+        ],
+        "en": [
+          "Include: h1 inside article",
+          "Include: p inside article"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "h1",
+            "parentSelector": "article"
+          },
+          "label": {
+            "es": "h1 dentro de article",
+            "en": "h1 inside article"
+          },
+          "message": {
+            "es": "No se cumple: h1 dentro de article.",
+            "en": "Not met: h1 inside article."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "p",
+            "parentSelector": "article"
+          },
+          "label": {
+            "es": "p dentro de article",
+            "en": "p inside article"
+          },
+          "message": {
+            "es": "No se cumple: p dentro de article.",
+            "en": "Not met: p inside article."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: h1 dentro de article.",
+          "en": "Start with: h1 inside article."
+        },
+        {
+          "es": "Después revisa: p dentro de article.",
+          "en": "Then check: p inside article."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Ancestro correcto.",
+        "en": "Correct document. You practiced: Correct ancestor."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Ancestro correcto</title>\n  </head>\n  <body>\n    <article>\n      <h1>Título</h1>\n      <p>Texto del artículo.</p>\n    </article>\n  </body>\n</html>",
+      "tags": [
+        "nesting",
+        "article"
+      ],
+      "concepts": [
+        "article",
+        "parent"
+      ]
+    },
+    {
+      "id": "ex-m03-09",
+      "moduleId": "m03",
+      "lessonId": "m03-l03",
+      "order": 9,
+      "type": "fix",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Anidamiento sin cruces",
+        "en": "Nesting without crossings"
+      },
+      "brief": {
+        "es": "Repara el cruce de etiquetas y conserva el párrafo dentro de la sección.",
+        "en": "Repair the crossed tags and keep the paragraph inside the section."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: p dentro de section"
+        ],
+        "en": [
+          "Include: Balanced tags",
+          "Include: p inside section"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <div><p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "p",
+            "parentSelector": "section"
+          },
+          "label": {
+            "es": "p dentro de section",
+            "en": "p inside section"
+          },
+          "message": {
+            "es": "No se cumple: p dentro de section.",
+            "en": "Not met: p inside section."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas equilibradas.",
+          "en": "Start with: Balanced tags."
+        },
+        {
+          "es": "Después revisa: p dentro de section.",
+          "en": "Then check: p inside section."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Anidamiento sin cruces.",
+        "en": "Correct document. You practiced: Nesting without crossings."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Anidamiento sin cruces</title>\n  </head>\n  <body>\n    <div>\n      <section>\n        <p>Texto anidado.</p>\n      </section>\n    </div>\n  </body>\n</html>",
+      "tags": [
+        "nesting",
+        "parser"
+      ],
+      "concepts": [
+        "nesting",
+        "section"
+      ]
+    },
+    {
+      "id": "ex-m03-10",
+      "moduleId": "m03",
+      "lessonId": "m03-l04",
+      "order": 10,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Elementos vacíos",
+        "en": "Void elements"
+      },
+      "brief": {
+        "es": "Inserta un salto de línea y una imagen sin cerrar etiquetas que no lo necesitan.",
+        "en": "Insert a line break and an image without closing tags that do not need one."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento br",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: br element",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "br"
+          },
+          "label": {
+            "es": "Elemento br",
+            "en": "br element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento br.",
+            "en": "Not met: br element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento br.",
+          "en": "Start with: br element."
+        },
+        {
+          "es": "Después revisa: Texto alternativo.",
+          "en": "Then check: Alternative text."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Elementos vacíos.",
+        "en": "Correct document. You practiced: Void elements."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Elementos vacíos</title>\n  </head>\n  <body>\n    <p>Línea uno<br>Línea dos</p>\n    <img src=\"flor.svg\" alt=\"Una flor\">\n  </body>\n</html>",
+      "tags": [
+        "void",
+        "images"
+      ],
+      "concepts": [
+        "br",
+        "img"
+      ]
+    },
+    {
+      "id": "ex-m03-11",
+      "moduleId": "m03",
+      "lessonId": "m03-l04",
+      "order": 11,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Sin etiquetas obsoletas",
+        "en": "No obsolete tags"
+      },
+      "brief": {
+        "es": "Sustituye etiquetas antiguas por estructura moderna.",
+        "en": "Replace old tags with modern structure."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento main",
+          "Incluye: Sin font, center, marquee"
+        ],
+        "en": [
+          "Include: main element",
+          "Include: No font, center, marquee"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.absent",
+            "selector": "font, center, marquee"
+          },
+          "label": {
+            "es": "Sin font, center, marquee",
+            "en": "No font, center, marquee"
+          },
+          "message": {
+            "es": "No se cumple: Sin font, center, marquee.",
+            "en": "Not met: No font, center, marquee."
+          },
+          "why": {
+            "es": "Las etiquetas obsoletas confunden la estructura y la accesibilidad.",
+            "en": "Obsolete tags confuse structure and accessibility."
+          },
+          "hint": {
+            "es": "Elimina la etiqueta antigua y usa un elemento semántico.",
+            "en": "Remove the old tag and use a semantic element."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento main.",
+          "en": "Start with: main element."
+        },
+        {
+          "es": "Después revisa: Sin font, center, marquee.",
+          "en": "Then check: No font, center, marquee."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Sin etiquetas obsoletas.",
+        "en": "Correct document. You practiced: No obsolete tags."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Sin etiquetas obsoletas</title>\n  </head>\n  <body>\n    <main>\n      <h1>Título</h1>\n      <p>Contenido moderno.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "obsolete",
+        "semantics"
+      ],
+      "concepts": [
+        "main",
+        "obsolete"
+      ]
+    },
+    {
+      "id": "ex-m03-12",
+      "moduleId": "m03",
+      "lessonId": "m03-l04",
+      "order": 12,
+      "type": "fix",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Documento corregido",
+        "en": "Corrected document"
+      },
+      "brief": {
+        "es": "Corrige el cierre y deja una sección con encabezado y párrafo.",
+        "en": "Fix the closing and leave a section with a heading and paragraph."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: Elemento section",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: Balanced tags",
+          "Include: section element",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <div><p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "section"
+          },
+          "label": {
+            "es": "Elemento section",
+            "en": "section element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento section.",
+            "en": "Not met: section element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas equilibradas.",
+          "en": "Start with: Balanced tags."
+        },
+        {
+          "es": "Después revisa: Elemento section.",
+          "en": "Then check: section element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Documento corregido.",
+        "en": "Correct document. You practiced: Corrected document."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Documento corregido</title>\n  </head>\n  <body>\n    <section>\n      <h2>Sección</h2>\n      <p>Contenido corregido.</p>\n    </section>\n  </body>\n</html>",
+      "tags": [
+        "parser",
+        "fix"
+      ],
+      "concepts": [
+        "section",
+        "balance"
+      ]
+    }
+  ]
+}

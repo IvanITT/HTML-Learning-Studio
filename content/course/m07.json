@@ -1,0 +1,756 @@
+{
+  "module": {
+    "id": "m07",
+    "number": 7,
+    "title": {
+      "es": "Audio, vídeo y contenido incrustado",
+      "en": "Audio, video, and embedded content"
+    },
+    "summary": {
+      "es": "Reproduce medios con controles, fuentes alternativas y respaldo textual, e incrusta documentos con iframes seguros.",
+      "en": "Play media with controls, alternative sources, and text fallbacks, and embed documents with safe iframes."
+    },
+    "lessons": [
+      {
+        "id": "m07-l01",
+        "moduleId": "m07",
+        "order": 1,
+        "title": {
+          "es": "Audio con controles y respaldo",
+          "en": "Audio with controls and fallback"
+        },
+        "summary": {
+          "es": "El elemento audio, sus fuentes alternativas y el texto que aparece cuando no puede reproducirse.",
+          "en": "The audio element, its alternative sources, and the text shown when it cannot play."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m06-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Añadir controles de reproducción a un audio.",
+            "en": "Add playback controls to audio."
+          },
+          {
+            "es": "Ofrecer varias fuentes y un texto de respaldo.",
+            "en": "Provide several sources and fallback text."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`audio` inserta sonido sin plugins. El atributo `controls` hace que el navegador muestre reproducción, pausa y volumen; sin él, el archivo puede cargarse pero nadie puede manejarlo.\n\nPuedes usar `src` directamente o varios elementos `source` con `type`. El navegador elige el primer formato que entiende. El texto dentro de `audio` es el respaldo para quien no puede reproducirlo: no es decoración, es la alternativa.",
+              "en": "`audio` inserts sound without plugins. The `controls` attribute makes the browser show play, pause, and volume; without it, the file may load but nobody can operate it.\n\nYou can use `src` directly or several `source` elements with `type`. The browser picks the first format it understands. The text inside `audio` is the fallback for anyone who cannot play it: it is not decoration, it is the alternative."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<audio controls preload=\"metadata\">\n  <source src=\"episodio.mp3\" type=\"audio/mpeg\">\n  <source src=\"episodio.ogg\" type=\"audio/ogg\">\n  Tu navegador no admite audio. Puedes descargar el episodio en MP3.\n</audio>",
+            "caption": {
+              "es": "Dos fuentes con tipo, controles visibles y un respaldo textual.",
+              "en": "Two typed sources, visible controls, and a text fallback."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "warning",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No uses `autoplay` con contenido informativo: interrumpe a la persona y consume datos sin permiso.",
+              "en": "Do not use `autoplay` for informative content: it interrupts people and spends data without permission."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El audio tiene `controls`.",
+                "Cada `source` declara su `type`.",
+                "Hay un texto de respaldo dentro del elemento."
+              ],
+              "en": [
+                "The audio has `controls`.",
+                "Each `source` declares its `type`.",
+                "There is fallback text inside the element."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m07-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`controls` hace el audio operable.",
+            "Varias `source` cubren formatos distintos.",
+            "El respaldo textual cubre los fallos."
+          ],
+          "en": [
+            "`controls` makes audio operable.",
+            "Several `source` elements cover different formats.",
+            "The text fallback covers failures."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<audio src=\"podcast.mp3\"></audio>",
+            "good": "<audio controls src=\"podcast.mp3\">Tu navegador no admite audio; descarga el MP3.</audio>",
+            "why": {
+              "es": "Sin controles nadie puede reproducirlo y sin texto no hay alternativa.",
+              "en": "Without controls nobody can play it, and without text there is no alternative."
+            }
+          },
+          {
+            "bad": "<audio controls autoplay src=\"musica.mp3\">",
+            "good": "<audio controls preload=\"metadata\" src=\"musica.mp3\">",
+            "why": {
+              "es": "El autoplay interrumpe; `preload` prepara la reproducción sin empezar.",
+              "en": "Autoplay interrupts; `preload` prepares playback without starting."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo muestra los controles de reproducción?",
+              "en": "Which attribute shows playback controls?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "autoplay",
+                  "en": "autoplay"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "controls",
+                  "en": "controls"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "preload",
+                  "en": "preload"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "Sin `controls`, el audio no ofrece una interfaz para manejarlo.",
+              "en": "Without `controls`, audio offers no interface to operate it."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m07-01",
+          "ex-m07-02",
+          "ex-m07-03"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "embedded content",
+            "the audio element",
+            "the video element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m07-l02",
+        "moduleId": "m07",
+        "order": 2,
+        "title": {
+          "es": "Vídeo, póster y pistas",
+          "en": "Video, poster, and tracks"
+        },
+        "summary": {
+          "es": "Dimensiones, imagen de portada y subtítulos con track dentro de video.",
+          "en": "Dimensions, cover image, and captions with track inside video."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m07-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Reservar espacio y portada en un vídeo.",
+            "en": "Reserve space and a cover image for a video."
+          },
+          {
+            "es": "Añadir una pista de subtítulos al vídeo.",
+            "en": "Add a captions track to a video."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`video` funciona como `audio` pero muestra imagen. Declara `width` y `height` para reservar espacio y evitar saltos, y usa `poster` para la imagen previa a la reproducción.\n\n`track` añade pistas de texto. Para contenido hablado, `kind=\"captions\"` con `srclang` y `label` hace el vídeo comprensible sin sonido. Las pistas son hijos directos de `video`, después de las fuentes.",
+              "en": "`video` works like `audio` but shows images. Declare `width` and `height` to reserve space and avoid shifts, and use `poster` for the image before playback.\n\n`track` adds text tracks. For spoken content, `kind=\"captions\"` with `srclang` and `label` makes the video understandable without sound. Tracks are direct children of `video`, after the sources."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<video controls width=\"640\" height=\"360\" poster=\"portada.svg\">\n  <source src=\"tour.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"tour-es.vtt\" srclang=\"es\" label=\"Español\" default>\n  Tu navegador no admite vídeo; el recorrido también está descrito en la página.\n</video>",
+            "caption": {
+              "es": "Dimensiones, portada, fuente y subtítulos en un solo vídeo.",
+              "en": "Dimensions, poster, source, and captions in one video."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "warning",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Los subtítulos no son un extra: sin ellos, el audio no llega a quien no puede oírlo.",
+              "en": "Captions are not an extra: without them, the audio never reaches people who cannot hear it."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El vídeo tiene `controls` y dimensiones.",
+                "La pista usa `kind=\"captions\"`.",
+                "Hay texto de respaldo."
+              ],
+              "en": [
+                "The video has `controls` and dimensions.",
+                "The track uses `kind=\"captions\"`.",
+                "There is fallback text."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m07-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`video` añade imagen al modelo de audio.",
+            "`poster` muestra una portada.",
+            "`track` aporta subtítulos."
+          ],
+          "en": [
+            "`video` adds image to the audio model.",
+            "`poster` shows a cover image.",
+            "`track` provides captions."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<video controls src=\"charla.mp4\"></video>",
+            "good": "<video controls src=\"charla.mp4\"><track kind=\"captions\" src=\"charla.vtt\" srclang=\"es\" label=\"Español\"></video>",
+            "why": {
+              "es": "Un vídeo con voz necesita subtítulos para ser accesible.",
+              "en": "A video with speech needs captions to be accessible."
+            }
+          },
+          {
+            "bad": "<video src=\"tour.mp4\" poster=\"portada.svg\">",
+            "good": "<video controls width=\"640\" height=\"360\" src=\"tour.mp4\" poster=\"portada.svg\">",
+            "why": {
+              "es": "Sin controles no se puede reproducir y sin dimensiones el diseño salta.",
+              "en": "Without controls it cannot play, and without dimensions the layout shifts."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué valor de `kind` añade subtítulos?",
+              "en": "Which `kind` value adds captions?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "captions",
+                  "en": "captions"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "poster",
+                  "en": "poster"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "controls",
+                  "en": "controls"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`kind=\"captions\"` describe la pista de subtítulos.",
+              "en": "`kind=\"captions\"` describes the captions track."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m07-04",
+          "ex-m07-05",
+          "ex-m07-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "embedded content",
+            "the audio element",
+            "the video element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m07-l03",
+        "moduleId": "m07",
+        "order": 3,
+        "title": {
+          "es": "Iframes con nombre y sandbox",
+          "en": "Named and sandboxed iframes"
+        },
+        "summary": {
+          "es": "Incrusta otro documento con título, restricciones y contenido de respaldo.",
+          "en": "Embed another document with a title, restrictions, and fallback content."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m07-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Dar un nombre accesible a cada iframe.",
+            "en": "Give every iframe an accessible name."
+          },
+          {
+            "es": "Limitar el contenido incrustado con sandbox.",
+            "en": "Restrict embedded content with sandbox."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`iframe` incrusta otro documento dentro de la página. Como cualquier marco, necesita un `title` que describa qué contiene; sin él, el lector de pantalla anuncia un marco sin nombre.\n\n`sandbox` aplica restricciones al documento incrustado. Si el contenido no es de confianza, no lo incrustes; si lo es, limita sus capacidades. El texto entre las etiquetas es el respaldo cuando el marco no se muestra.",
+              "en": "`iframe` embeds another document inside the page. Like any frame, it needs a `title` describing what it contains; without one, screen readers announce an unnamed frame.\n\n`sandbox` restricts the embedded document. If the content is not trusted, do not embed it; if it is, limit its capabilities. The text between the tags is the fallback when the frame is not shown."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<iframe src=\"demo.html\" title=\"Demostración del editor\" sandbox loading=\"lazy\">\n  <p>Tu navegador no muestra contenido incrustado. Abre la demostración en una pestaña.</p>\n</iframe>",
+            "caption": {
+              "es": "Un iframe con nombre, restricciones y respaldo.",
+              "en": "An iframe with a name, restrictions, and fallback."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un iframe sin `title` es un marco sin nombre en el árbol de accesibilidad.",
+              "en": "An iframe without `title` is an unnamed frame in the accessibility tree."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada iframe tiene `title`.",
+                "El contenido no confiable va con `sandbox`.",
+                "Hay un texto de respaldo."
+              ],
+              "en": [
+                "Every iframe has `title`.",
+                "Untrusted content uses `sandbox`.",
+                "There is fallback text."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m07-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`iframe` incrusta un documento completo.",
+            "`title` nombra el marco.",
+            "`sandbox` reduce lo que puede hacer el contenido."
+          ],
+          "en": [
+            "`iframe` embeds a whole document.",
+            "`title` names the frame.",
+            "`sandbox` reduces what the content can do."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<iframe src=\"mapa.html\"></iframe>",
+            "good": "<iframe src=\"mapa.html\" title=\"Mapa del barrio\"></iframe>",
+            "why": {
+              "es": "Sin nombre, el marco no se puede identificar.",
+              "en": "Without a name, the frame cannot be identified."
+            }
+          },
+          {
+            "bad": "<iframe src=\"widget.html\" title=\"Widget\"></iframe>",
+            "good": "<iframe src=\"widget.html\" title=\"Widget\" sandbox></iframe>",
+            "why": {
+              "es": "El contenido incrustado no debería tener más permisos de los necesarios.",
+              "en": "Embedded content should not have more permissions than it needs."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo nombra un iframe para tecnologías de asistencia?",
+              "en": "Which attribute names an iframe for assistive technology?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "name",
+                  "en": "name"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "title",
+                  "en": "title"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "alt",
+                  "en": "alt"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "`title` describe el marco; `name` es para destinos de navegación.",
+              "en": "`title` describes the frame; `name` is for navigation targets."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m07-07",
+          "ex-m07-08",
+          "ex-m07-09"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "embedded content",
+            "the audio element",
+            "the video element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m07-l04",
+        "moduleId": "m07",
+        "order": 4,
+        "title": {
+          "es": "Medios accesibles en una página",
+          "en": "Accessible media on a page"
+        },
+        "summary": {
+          "es": "Combina figura, leyenda, subtítulos y transcripción en un conjunto coherente.",
+          "en": "Combine figure, caption, captions, and a transcript into a coherent set."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m07-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Relacionar un medio con su contexto mediante figure.",
+            "en": "Relate a media element to its context with figure."
+          },
+          {
+            "es": "Ofrecer una transcripción enlazada para audio.",
+            "en": "Offer a linked transcript for audio."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Un medio rara vez vive solo: necesita contexto. `figure` agrupa el vídeo o el audio con su `figcaption`, igual que con una imagen, y la leyenda explica para qué sirve.\n\nEl audio hablado necesita una transcripción; los subtítulos no bastan para quien no puede ver ni oír. Enlaza la transcripción con un texto que describa el destino. Cada alternativa debe ser local y estar disponible sin depender de la reproducción.",
+              "en": "Media rarely lives alone: it needs context. `figure` groups the video or audio with its `figcaption`, just like an image, and the caption explains what it is for.\n\nSpoken audio needs a transcript; captions are not enough for someone who can neither see nor hear. Link the transcript with text that describes the destination. Every alternative must be local and available without relying on playback."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<figure>\n  <video controls width=\"640\" height=\"360\" src=\"entrevista.mp4\">\n    <track kind=\"captions\" src=\"entrevista.vtt\" srclang=\"es\" label=\"Español\" default>\n    Tu navegador no admite vídeo.\n  </video>\n  <figcaption>Entrevista completa. <a href=\"transcripcion.html\">Leer la transcripción</a>.</figcaption>\n</figure>",
+            "caption": {
+              "es": "El vídeo, sus subtítulos y la transcripción comparten contexto.",
+              "en": "The video, its captions, and the transcript share context."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Una alternativa que exige reproducir el medio no es una alternativa.",
+              "en": "An alternative that requires playing the media is not an alternative."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El medio está dentro de `figure`.",
+                "La leyenda explica el contenido.",
+                "La transcripción se enlaza con texto útil."
+              ],
+              "en": [
+                "The media is inside `figure`.",
+                "The caption explains the content.",
+                "The transcript is linked with useful text."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m07-10"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`figure` da contexto al medio.",
+            "La transcripción cubre más casos que los subtítulos.",
+            "Las alternativas deben ser locales."
+          ],
+          "en": [
+            "`figure` gives media context.",
+            "A transcript covers more cases than captions.",
+            "Alternatives must be local."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<video controls src=\"charla.mp4\"></video>",
+            "good": "<figure><video controls src=\"charla.mp4\"><track kind=\"captions\" src=\"charla.vtt\" srclang=\"es\" label=\"Español\"></video><figcaption>Charla inaugural.</figcaption></figure>",
+            "why": {
+              "es": "Sin contexto ni subtítulos, el vídeo pierde información y accesibilidad.",
+              "en": "Without context or captions, the video loses information and accessibility."
+            }
+          },
+          {
+            "bad": "<audio controls src=\"podcast.mp3\"></audio><a href=\"transcripcion.html\">Aquí</a>",
+            "good": "<audio controls src=\"podcast.mp3\">Tu navegador no admite audio.</audio><a href=\"transcripcion.html\">Leer la transcripción del podcast</a>",
+            "why": {
+              "es": "El texto del enlace debe describir el destino y el audio necesita respaldo.",
+              "en": "Link text must describe the destination, and the audio needs a fallback."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué añade una transcripción que los subtítulos no cubren?",
+              "en": "What does a transcript add that captions do not cover?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "El texto completo para quien no puede ver ni oír.",
+                  "en": "The full text for someone who can neither see nor hear."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Mejor calidad de imagen.",
+                  "en": "Better image quality."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Más volumen.",
+                  "en": "More volume."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "La transcripción es texto independiente del vídeo y del sonido.",
+              "en": "A transcript is text independent of video and sound."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m07-10",
+          "ex-m07-11",
+          "ex-m07-12"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "embedded content",
+            "the audio element",
+            "the video element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,263 @@
+/* ==========================================================================
+   HTML Learning Studio — Design tokens
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-read: Georgia, "Cambria", "Times New Roman", serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+
+  /* Surfaces */
+  --bg: #f5f2ea;
+  --bg-deep: #efeadd;
+  --surface: #fffdf8;
+  --surface-2: #f8f3e9;
+  --surface-3: #eee7d9;
+  --surface-raised: #fffdf8;
+  --surface-sunken: #f0ebe1;
+  --overlay: rgba(24, 23, 19, 0.42);
+
+  /* Ink */
+  --ink: #1d1b16;
+  --ink-2: #3e3a31;
+  --muted: #686256;
+  --faint: #6f685b;
+
+  /* Lines */
+  --line: #e4dccd;
+  --line-strong: #cfc5b2;
+
+  /* Accent — deep teal */
+  --accent: #0f766e;
+  --accent-hover: #0b5d57;
+  --accent-ink: #f3fffd;
+  --accent-soft: #dcf1ec;
+  --accent-line: #a8d8d0;
+
+  /* Secondary accent — ember */
+  --ember: #b74a15;
+  --ember-soft: #fbe8db;
+  --accent-2: #b45309;
+  --accent-2-soft: #fbe9d3;
+  --on-accent: #f3fffd;
+  --on-danger: #ffffff;
+
+  /* States */
+  --success: #15703b;
+  --success-soft: #ddf2e3;
+  --success-line: #a9d9ba;
+  --danger: #a7231c;
+  --danger-soft: #fbe5e1;
+  --danger-line: #efb7ae;
+  --warning: #8f5606;
+  --warning-soft: #faedd3;
+  --warning-line: #e6c98c;
+  --info: #1b5c85;
+  --info-soft: #ddecf6;
+  --info-line: #a9cfe6;
+
+  --ring: #0e7490;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+
+  /* Preview chrome — the learner's document stays browser-white */
+  --preview-bg: #ffffff;
+  --preview-chrome: #f4f4f4;
+  --preview-chrome-ink: #6b6b6b;
+  --preview-chrome-line: #e8e8e8;
+  --preview-lock: #15703b;
+  --dot-red: #f87171;
+  --dot-amber: #fbbf24;
+  --dot-green: #4ade80;
+
+  /* Layout */
+  --topbar-h: 64px;
+  --sidebar-w: 272px;
+  --sidebar-w-collapsed: 84px;
+  --rail-w: 280px;
+  --splitter-w: 9px;
+  --content-max: 1180px;
+  --page-pad: clamp(1.25rem, 3vw, 3rem);
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 9px;
+  --r-md: 13px;
+  --r-lg: 18px;
+  --r-xl: 26px;
+  --r-full: 999px;
+
+  /* Spacing (4px base) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-7: 2rem;
+  --s-8: 2.5rem;
+  --s-9: 3rem;
+  --s-10: 4rem;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(41, 35, 24, 0.06);
+  --shadow-sm: 0 2px 6px rgba(41, 35, 24, 0.06), 0 1px 2px rgba(41, 35, 24, 0.04);
+  --shadow-md: 0 18px 40px -24px rgba(41, 35, 24, 0.35), 0 2px 6px rgba(41, 35, 24, 0.05);
+  --shadow-lg: 0 40px 80px -48px rgba(41, 35, 24, 0.5);
+
+  /* Editor — dark by default in both themes */
+  --editor-bg: #0b1016;
+  --editor-panel: #0f1620;
+  --editor-panel-2: #131c27;
+  --editor-line: #1f2a36;
+  --editor-line-soft: #18222d;
+  --editor-text: #dbe4ee;
+  --editor-muted: #7d8b9d;
+  --editor-tag: #7dd3fc;
+  --editor-attr: #fcd34d;
+  --editor-string: #a7f3d0;
+  --editor-comment: #6b7f96;
+  --editor-meta: #c4b5fd;
+  --editor-punct: #94a3b8;
+  --editor-caret: #5eead4;
+  --editor-selection: rgba(94, 234, 212, 0.22);
+
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 360ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0d1116;
+  --bg-deep: #0a0e12;
+  --surface: #141a21;
+  --surface-2: #181f27;
+  --surface-3: #1e2731;
+  --surface-raised: #19212a;
+  --surface-sunken: #0f151b;
+  --overlay: rgba(2, 4, 7, 0.66);
+
+  --ink: #eeeae1;
+  --ink-2: #cbc7bd;
+  --muted: #a0a29f;
+  --faint: #939aa2;
+
+  --line: #252e38;
+  --line-strong: #37434f;
+
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-ink: #052522;
+  --accent-soft: #10302d;
+  --accent-line: #1e5c56;
+
+  --ember: #fb923c;
+  --ember-soft: #3a2415;
+  --accent-2: #fbbf24;
+  --accent-2-soft: #3a2c11;
+  --on-accent: #052522;
+  --on-danger: #2a0909;
+
+  --success: #4ade80;
+  --success-soft: #123021;
+  --success-line: #1f5a38;
+  --danger: #f87171;
+  --danger-soft: #3a1b1b;
+  --danger-line: #6b2d2d;
+  --warning: #fbbf24;
+  --warning-soft: #332711;
+  --warning-line: #5f4a1a;
+  --info: #7dd3fc;
+  --info-soft: #122b3a;
+  --info-line: #234a61;
+
+  --ring: #67e8f9;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 20px 44px -26px rgba(0, 0, 0, 0.8), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 48px 90px -50px rgba(0, 0, 0, 0.9);
+
+  --editor-bg: #080d13;
+  --editor-panel: #0c131c;
+  --editor-panel-2: #101923;
+}
+
+/* ==========================================================================
+   Editor theme � dark by default, light optional, or follow the app theme
+   ========================================================================== */
+
+.editor-card[data-editor-theme="light"] {
+  color-scheme: light;
+  --editor-bg: #fbf8f1;
+  --editor-panel: #f1ece1;
+  --editor-panel-2: #e9e2d4;
+  --editor-line: #d9cfbd;
+  --editor-line-soft: #e4dbcb;
+  --editor-text: #26231d;
+  --editor-muted: #746b5c;
+  --editor-tag: #0b6685;
+  --editor-attr: #9a5207;
+  --editor-string: #146b39;
+  --editor-comment: #857b6b;
+  --editor-meta: #6b35b8;
+  --editor-punct: #6b655a;
+  --editor-caret: #0f766e;
+  --editor-selection: rgba(15, 118, 110, 0.16);
+}
+
+[data-theme="light"] .editor-card[data-editor-theme="app"] {
+  color-scheme: light;
+  --editor-bg: #fbf8f1;
+  --editor-panel: #f1ece1;
+  --editor-panel-2: #e9e2d4;
+  --editor-line: #d9cfbd;
+  --editor-line-soft: #e4dbcb;
+  --editor-text: #26231d;
+  --editor-muted: #746b5c;
+  --editor-tag: #0b6685;
+  --editor-attr: #9a5207;
+  --editor-string: #146b39;
+  --editor-comment: #857b6b;
+  --editor-meta: #6b35b8;
+  --editor-punct: #6b655a;
+  --editor-caret: #0f766e;
+  --editor-selection: rgba(15, 118, 110, 0.16);
+}
+
+/* Higher contrast preference: strengthen structural lines without changing hue. */
+@media (prefers-contrast: more) {
+  :root {
+    --line: #cfc4b0;
+    --line-strong: #a99c83;
+    --muted: #4f493e;
+    --faint: #625b4e;
+    --editor-line: #718096;
+    --editor-line-soft: #4a5768;
+  }
+
+  [data-theme="dark"] {
+    --line: #3b4754;
+    --line-strong: #566577;
+    --muted: #d0d1cc;
+    --faint: #b4bac1;
+    --editor-line: #4a5768;
+    --editor-line-soft: #35414f;
+  }
+}

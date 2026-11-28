@@ -1,0 +1,15 @@
+{
+  "name": "html-learning-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first HTML learning studio: lessons, simulator, and evaluated exercises.",
+  "scripts": {
+    "start": "node server/serve.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "validate": "node tools/validate-content.mjs",
+    "stats": "node tools/stats.mjs",
+    "coverage": "node tools/coverage.mjs",
+    "offline": "node tools/check-offline.mjs"
+  }
+}

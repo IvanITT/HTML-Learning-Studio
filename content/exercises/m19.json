@@ -1,0 +1,1220 @@
+{
+  "moduleId": "m19",
+  "exercises": [
+    {
+      "id": "ex-m19-01",
+      "moduleId": "m19",
+      "lessonId": "m19-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 3,
+      "estimatedMinutes": 10,
+      "title": {
+        "es": "Portada del sitio",
+        "en": "Site home page"
+      },
+      "brief": {
+        "es": "Construye la portada con navegación relativa a tres páginas y un pie.",
+        "en": "Build the home page with relative navigation to three pages and a footer."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento header",
+          "Incluye: Elemento footer",
+          "Incluye: nav a con href",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: header element",
+          "Include: footer element",
+          "Include: nav a with href",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Portada del sitio</title>\n  </head>\n  <body>\n    <header>\n      <p>Librería El Faro</p>\n      <a href=\"index.html\">Inicio</a>\n    </header>\n    <main>\n      <h1>Librería El Faro</h1>\n      <p>Libros escogidos y recomendaciones del barrio.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "header"
+          },
+          "label": {
+            "es": "Elemento header",
+            "en": "header element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento header.",
+            "en": "Not met: header element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "footer"
+          },
+          "label": {
+            "es": "Elemento footer",
+            "en": "footer element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento footer.",
+            "en": "Not met: footer element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "nav a",
+            "name": "href",
+            "pattern": "\\.html$",
+            "minCount": 3
+          },
+          "label": {
+            "es": "nav a con href",
+            "en": "nav a with href"
+          },
+          "message": {
+            "es": "No se cumple: nav a con href.",
+            "en": "Not met: nav a with href."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La navegación principal agrupa los tres destinos del sitio.",
+          "en": "Main navigation groups the site's three destinations."
+        },
+        {
+          "es": "Usa rutas relativas como `catalogo.html`, sin barras iniciales.",
+          "en": "Use relative paths such as `catalogo.html`, without leading slashes."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Portada del sitio.",
+        "en": "Correct document. You practiced: Site home page."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Librería El Faro</title>\n  </head>\n  <body>\n    <header>\n      <p>Librería El Faro</p>\n      <nav aria-label=\"Principal\">\n        <ul>\n          <li><a href=\"index.html\">Inicio</a></li>\n          <li><a href=\"catalogo.html\">Catálogo</a></li>\n          <li><a href=\"contacto.html\">Contacto</a></li>\n        </ul>\n      </nav>\n    </header>\n    <main>\n      <h1>Librería El Faro</h1>\n      <p>Libros escogidos y recomendaciones del barrio.</p>\n    </main>\n    <footer>\n      <p>Librería El Faro, 2026.</p>\n    </footer>\n  </body>\n</html>",
+      "tags": [
+        "multi-page",
+        "navigation",
+        "build"
+      ],
+      "concepts": [
+        "relative links",
+        "nav",
+        "footer"
+      ]
+    },
+    {
+      "id": "ex-m19-02",
+      "moduleId": "m19",
+      "lessonId": "m19-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 3,
+      "estimatedMinutes": 12,
+      "title": {
+        "es": "Catálogo del sitio",
+        "en": "Site catalog"
+      },
+      "brief": {
+        "es": "Construye la página de catálogo con migas y tres fichas autocontenidas.",
+        "en": "Build the catalog page with breadcrumbs and three self-contained cards."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento nav[aria-label='Migas']",
+          "Incluye: Cantidad de article",
+          "Incluye: Texto en h1",
+          "Incluye: nav a con href"
+        ],
+        "en": [
+          "Include: nav[aria-label='Migas'] element",
+          "Include: Count of article",
+          "Include: Text in h1",
+          "Include: nav a with href"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Catálogo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Catálogo</h1>\n      <div><h2>Cuadernos</h2><p>Papel y costura.</p></div>\n      <div><h2>Libros</h2><p>Selección del mes.</p></div>\n      <div><h2>Regalos</h2><p>Detalles para lectores.</p></div>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "nav[aria-label='Migas']"
+          },
+          "label": {
+            "es": "Elemento nav[aria-label='Migas']",
+            "en": "nav[aria-label='Migas'] element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento nav[aria-label='Migas'].",
+            "en": "Not met: nav[aria-label='Migas'] element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "article",
+            "min": 3,
+            "max": 3
+          },
+          "label": {
+            "es": "Cantidad de article",
+            "en": "Count of article"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de article.",
+            "en": "Not met: Count of article."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en h1",
+            "en": "Text in h1"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h1.",
+            "en": "Not met: Text in h1."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "nav a",
+            "name": "href",
+            "minCount": 1
+          },
+          "label": {
+            "es": "nav a con href",
+            "en": "nav a with href"
+          },
+          "message": {
+            "es": "No se cumple: nav a con href.",
+            "en": "Not met: nav a with href."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Las migas van al principio del `main`, antes del `h1`.",
+          "en": "Breadcrumbs go at the start of `main`, before the `h1`."
+        },
+        {
+          "es": "Cada ficha tiene sentido por sí sola: `article`.",
+          "en": "Each card makes sense on its own: `article`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Catálogo del sitio.",
+        "en": "Correct document. You practiced: Site catalog."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Catálogo de la librería</title>\n  </head>\n  <body>\n    <main>\n      <nav aria-label=\"Migas\">\n        <ol>\n          <li><a href=\"index.html\">Inicio</a></li>\n          <li><span aria-current=\"page\">Catálogo</span></li>\n        </ol>\n      </nav>\n      <h1>Catálogo</h1>\n      <article>\n        <h2>Cuadernos</h2>\n        <p>Papel y costura para el día a día.</p>\n      </article>\n      <article>\n        <h2>Libros</h2>\n        <p>Una selección renovada cada mes.</p>\n      </article>\n      <article>\n        <h2>Regalos</h2>\n        <p>Detalles pensados para lectores.</p>\n      </article>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "multi-page",
+        "catalog",
+        "build"
+      ],
+      "concepts": [
+        "breadcrumbs",
+        "article",
+        "cards"
+      ]
+    },
+    {
+      "id": "ex-m19-03",
+      "moduleId": "m19",
+      "lessonId": "m19-l01",
+      "order": 3,
+      "type": "complete",
+      "difficulty": 3,
+      "estimatedMinutes": 10,
+      "title": {
+        "es": "Contacto del sitio",
+        "en": "Site contact page"
+      },
+      "brief": {
+        "es": "Etiqueta los campos, coloca el contacto en el pie y conserva la navegación del sitio.",
+        "en": "Label the fields, place contact details in the footer, and keep the site navigation."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas de formulario",
+          "Incluye: address dentro de footer",
+          "Incluye: Elemento nav",
+          "Incluye: Texto en h1"
+        ],
+        "en": [
+          "Include: Form labels",
+          "Include: address inside footer",
+          "Include: nav element",
+          "Include: Text in h1"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Contacto del sitio</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"contacto.html\">Contacto</a>\n      </nav>\n    </header>\n    <main>\n      <h1>Contacto</h1>\n      <form>\n        <input type=\"text\" name=\"nombre\" placeholder=\"Nombre\">\n        <input type=\"email\" name=\"correo\" placeholder=\"Correo\">\n        <button type=\"submit\">Enviar</button>\n      </form>\n      <address>Llámanos al 900 000 000.</address>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id` o envoltura.",
+            "en": "Associate a label using for/id or wrapping."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "address",
+            "parentSelector": "footer"
+          },
+          "label": {
+            "es": "address dentro de footer",
+            "en": "address inside footer"
+          },
+          "message": {
+            "es": "No se cumple: address dentro de footer.",
+            "en": "Not met: address inside footer."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "nav"
+          },
+          "label": {
+            "es": "Elemento nav",
+            "en": "nav element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento nav.",
+            "en": "Not met: nav element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en h1",
+            "en": "Text in h1"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h1.",
+            "en": "Not met: Text in h1."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El `placeholder` no es una etiqueta.",
+          "en": "`placeholder` is not a label."
+        },
+        {
+          "es": "El `address` del sitio va en el pie, no dentro del formulario.",
+          "en": "The site `address` goes in the footer, not inside the form."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Contacto del sitio.",
+        "en": "Correct document. You practiced: Site contact page."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Contacto de la librería</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"contacto.html\">Contacto</a>\n      </nav>\n    </header>\n    <main>\n      <h1>Contacto</h1>\n      <form>\n        <label for=\"nombre\">Nombre</label>\n        <input id=\"nombre\" type=\"text\" name=\"nombre\">\n        <label for=\"correo\">Correo electrónico</label>\n        <input id=\"correo\" type=\"email\" name=\"correo\">\n        <button type=\"submit\">Enviar mensaje</button>\n      </form>\n    </main>\n    <footer>\n      <address>Llámanos al 900 000 000.</address>\n    </footer>\n  </body>\n</html>",
+      "tags": [
+        "multi-page",
+        "forms",
+        "contact"
+      ],
+      "concepts": [
+        "labels",
+        "address",
+        "footer"
+      ]
+    },
+    {
+      "id": "ex-m19-04",
+      "moduleId": "m19",
+      "lessonId": "m19-l01",
+      "order": 4,
+      "type": "fix",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Navegación coherente",
+        "en": "Coherent navigation"
+      },
+      "brief": {
+        "es": "La navegación no tiene nombre y uno de sus enlaces está vacío. Repara la barra completa.",
+        "en": "The navigation has no name and one of its links is empty. Repair the whole bar."
+      },
+      "task": {
+        "es": [
+          "Incluye: nav con aria-label",
+          "Incluye: Cantidad de nav a",
+          "Incluye: Enlaces con nombre",
+          "Incluye: nav a con href"
+        ],
+        "en": [
+          "Include: nav with aria-label",
+          "Include: Count of nav a",
+          "Include: Named links",
+          "Include: nav a with href"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Navegación coherente</title>\n  </head>\n  <body>\n    <header>\n      <nav>\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"catalogo.html\">Catálogo</a>\n        <a href=\"contacto.html\"></a>\n      </nav>\n    </header>\n    <main>\n      <h1>Catálogo</h1>\n      <p>Una selección de libros y cuadernos.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "nav",
+            "name": "aria-label",
+            "minCount": 1
+          },
+          "label": {
+            "es": "nav con aria-label",
+            "en": "nav with aria-label"
+          },
+          "message": {
+            "es": "No se cumple: nav con aria-label.",
+            "en": "Not met: nav with aria-label."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "nav a",
+            "min": 3,
+            "max": 3
+          },
+          "label": {
+            "es": "Cantidad de nav a",
+            "en": "Count of nav a"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de nav a.",
+            "en": "Not met: Count of nav a."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "nav a",
+            "name": "href",
+            "pattern": "^[a-z-]+\\.html$",
+            "minCount": 3
+          },
+          "label": {
+            "es": "nav a con href",
+            "en": "nav a with href"
+          },
+          "message": {
+            "es": "No se cumple: nav a con href.",
+            "en": "Not met: nav a with href."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Cada enlace necesita un destino y un texto visible.",
+          "en": "Every link needs a destination and visible text."
+        },
+        {
+          "es": "Los nombres de archivo siguen el patrón `pagina.html`.",
+          "en": "File names follow the pattern `page.html`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Navegación coherente.",
+        "en": "Correct document. You practiced: Coherent navigation."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Navegación coherente</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"catalogo.html\">Catálogo</a>\n        <a href=\"contacto.html\">Contacto</a>\n      </nav>\n    </header>\n    <main>\n      <h1>Catálogo</h1>\n      <p>Una selección de libros y cuadernos.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "multi-page",
+        "navigation",
+        "fix"
+      ],
+      "concepts": [
+        "aria-label",
+        "relative links",
+        "link text"
+      ]
+    },
+    {
+      "id": "ex-m19-05",
+      "moduleId": "m19",
+      "lessonId": "m19-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Página activa",
+        "en": "Current page"
+      },
+      "brief": {
+        "es": "La barra marca Inicio como activa, pero estás en Catálogo. Corrige el estado.",
+        "en": "The bar marks Home as active, but you are on Catalog. Fix the state."
+      },
+      "task": {
+        "es": [
+          "Incluye: a con aria-current",
+          "Incluye: Cantidad de a[aria-current]",
+          "Incluye: Enlaces con nombre",
+          "Incluye: nav con aria-label"
+        ],
+        "en": [
+          "Include: a with aria-current",
+          "Include: Count of a[aria-current]",
+          "Include: Named links",
+          "Include: nav with aria-label"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página activa</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\" aria-current=\"true\">Inicio</a>\n        <a href=\"catalogo.html\">Catálogo</a>\n        <a href=\"contacto.html\">Contacto</a>\n      </nav>\n    </header>\n    <main>\n      <h1>Catálogo</h1>\n      <p>Libros disponibles esta semana.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "a",
+            "name": "aria-current",
+            "equals": "page",
+            "minCount": 1
+          },
+          "label": {
+            "es": "a con aria-current",
+            "en": "a with aria-current"
+          },
+          "message": {
+            "es": "No se cumple: a con aria-current.",
+            "en": "Not met: a with aria-current."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "a[aria-current]",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de a[aria-current]",
+            "en": "Count of a[aria-current]"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de a[aria-current].",
+            "en": "Not met: Count of a[aria-current]."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "nav",
+            "name": "aria-label",
+            "minCount": 1
+          },
+          "label": {
+            "es": "nav con aria-label",
+            "en": "nav with aria-label"
+          },
+          "message": {
+            "es": "No se cumple: nav con aria-label.",
+            "en": "Not met: nav with aria-label."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Quita `aria-current` del enlace equivocado.",
+          "en": "Remove `aria-current` from the wrong link."
+        },
+        {
+          "es": "El valor correcto para la página actual es `page`.",
+          "en": "The correct value for the current page is `page`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Página activa.",
+        "en": "Correct document. You practiced: Current page."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página activa</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"catalogo.html\" aria-current=\"page\">Catálogo</a>\n        <a href=\"contacto.html\">Contacto</a>\n      </nav>\n    </header>\n    <main>\n      <h1>Catálogo</h1>\n      <p>Libros disponibles esta semana.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "multi-page",
+        "aria",
+        "navigation"
+      ],
+      "concepts": [
+        "aria-current",
+        "navigation",
+        "state"
+      ]
+    },
+    {
+      "id": "ex-m19-06",
+      "moduleId": "m19",
+      "lessonId": "m19-l02",
+      "order": 6,
+      "type": "complete",
+      "difficulty": 3,
+      "estimatedMinutes": 9,
+      "title": {
+        "es": "Migas de pan",
+        "en": "Breadcrumbs"
+      },
+      "brief": {
+        "es": "Sustituye el div de migas por una navegación con lista ordenada y página actual.",
+        "en": "Replace the breadcrumb div with a navigation using an ordered list and current page."
+      },
+      "task": {
+        "es": [
+          "Incluye: nav[aria-label='Migas'] con hijos ol",
+          "Incluye: Estructura de lista",
+          "Incluye: [aria-current='page'] con aria-current"
+        ],
+        "en": [
+          "Include: nav[aria-label='Migas'] with ol children",
+          "Include: List structure",
+          "Include: [aria-current='page'] with aria-current"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Migas de pan</title>\n  </head>\n  <body>\n    <main>\n      <div class=\"migas\">\n        <a href=\"index.html\">Inicio</a> / Catálogo / Cuadernos\n      </div>\n      <h1>Cuadernos</h1>\n      <p>Cuadernos cosidos y grapados.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "nav[aria-label='Migas']",
+            "childSelector": "ol"
+          },
+          "label": {
+            "es": "nav[aria-label='Migas'] con hijos ol",
+            "en": "nav[aria-label='Migas'] with ol children"
+          },
+          "message": {
+            "es": "No se cumple: nav[aria-label='Migas'] con hijos ol.",
+            "en": "Not met: nav[aria-label='Migas'] with ol children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "list.structure",
+            "selector": "nav[aria-label='Migas'] ol"
+          },
+          "label": {
+            "es": "Estructura de lista",
+            "en": "List structure"
+          },
+          "message": {
+            "es": "No se cumple: Estructura de lista.",
+            "en": "Not met: List structure."
+          },
+          "why": {
+            "es": "Una lista válida contiene elementos li directos.",
+            "en": "A valid list contains direct li children."
+          },
+          "hint": {
+            "es": "Usa `li` como hijos directos de la lista.",
+            "en": "Use `li` as direct children of the list."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "[aria-current='page']",
+            "name": "aria-current",
+            "equals": "page",
+            "minCount": 1
+          },
+          "label": {
+            "es": "[aria-current='page'] con aria-current",
+            "en": "[aria-current='page'] with aria-current"
+          },
+          "message": {
+            "es": "No se cumple: [aria-current='page'] con aria-current.",
+            "en": "Not met: [aria-current='page'] with aria-current."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Las migas son una navegación: `nav` con nombre.",
+          "en": "Breadcrumbs are navigation: a named `nav`."
+        },
+        {
+          "es": "El orden de la ruta se expresa con `ol` y `li`.",
+          "en": "The path order is expressed with `ol` and `li`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Migas de pan.",
+        "en": "Correct document. You practiced: Breadcrumbs."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Migas de pan</title>\n  </head>\n  <body>\n    <main>\n      <nav aria-label=\"Migas\">\n        <ol>\n          <li><a href=\"index.html\">Inicio</a></li>\n          <li><a href=\"catalogo.html\">Catálogo</a></li>\n          <li><span aria-current=\"page\">Cuadernos</span></li>\n        </ol>\n      </nav>\n      <h1>Cuadernos</h1>\n      <p>Cuadernos cosidos y grapados.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "multi-page",
+        "breadcrumbs",
+        "complete"
+      ],
+      "concepts": [
+        "breadcrumbs",
+        "ol",
+        "aria-current"
+      ]
+    },
+    {
+      "id": "ex-m19-07",
+      "moduleId": "m19",
+      "lessonId": "m19-l02",
+      "order": 7,
+      "type": "review",
+      "difficulty": 3,
+      "estimatedMinutes": 9,
+      "title": {
+        "es": "Lista de control entre páginas",
+        "en": "Cross-page checklist"
+      },
+      "brief": {
+        "es": "La página copiada perdió el doctype, el idioma, el salto al contenido y tiene dos main.",
+        "en": "The copied page lost the doctype, the language, the skip link, and has two mains."
+      },
+      "task": {
+        "es": [
+          "Incluye: Declaración de doctype",
+          "Incluye: Idioma del documento",
+          "Incluye: Cantidad de main",
+          "Incluye: Elemento a[href='#contenido']"
+        ],
+        "en": [
+          "Include: Doctype declaration",
+          "Include: Document language",
+          "Include: Count of main",
+          "Include: a[href='#contenido'] element"
+        ]
+      },
+      "starter": "<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página copiada</title>\n  </head>\n  <body>\n    <main>\n      <h1>Servicios</h1>\n      <p>Asesoría y acompañamiento.</p>\n    </main>\n    <main>\n      <h2>Tarifas</h2>\n      <p>Consulta los precios por proyecto.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          },
+          "message": {
+            "es": "No se cumple: Declaración de doctype.",
+            "en": "Not met: Doctype declaration."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks.",
+            "en": "Without a doctype, the browser may enter quirks mode."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` en la primera línea.",
+            "en": "Add `<!DOCTYPE html>` on the first line."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Declara el idioma en `html`, por ejemplo `lang=\"es\"`.",
+            "en": "Declare the language on `html`, for example `lang=\"es\"`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "main",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de main",
+            "en": "Count of main"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de main.",
+            "en": "Not met: Count of main."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "a[href='#contenido']"
+          },
+          "label": {
+            "es": "Elemento a[href='#contenido']",
+            "en": "a[href='#contenido'] element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento a[href='#contenido'].",
+            "en": "Not met: a[href='#contenido'] element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Una página copiada conserva la plantilla, pero necesita sus propios metadatos.",
+          "en": "A copied page keeps the template but needs its own metadata."
+        },
+        {
+          "es": "El salto apunta al `id` del único `main`.",
+          "en": "The skip link points to the `id` of the single `main`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Lista de control entre páginas.",
+        "en": "Correct document. You practiced: Cross-page checklist."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Servicios del estudio</title>\n  </head>\n  <body>\n    <a href=\"#contenido\">Saltar al contenido</a>\n    <main id=\"contenido\">\n      <h1>Servicios</h1>\n      <p>Asesoría y acompañamiento.</p>\n      <h2>Tarifas</h2>\n      <p>Consulta los precios por proyecto.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "multi-page",
+        "review",
+        "checklist"
+      ],
+      "concepts": [
+        "doctype",
+        "lang",
+        "skip link",
+        "main"
+      ]
+    },
+    {
+      "id": "ex-m19-08",
+      "moduleId": "m19",
+      "lessonId": "m19-l02",
+      "order": 8,
+      "type": "fix",
+      "difficulty": 3,
+      "estimatedMinutes": 7,
+      "title": {
+        "es": "Enlaces relativos del menú",
+        "en": "Relative menu links"
+      },
+      "brief": {
+        "es": "El menú usa marcadores vacíos y un enlace sin texto. Apunta a las páginas reales del sitio.",
+        "en": "The menu uses empty placeholders and one link without text. Point to the site's real pages."
+      },
+      "task": {
+        "es": [
+          "Incluye: nav a con href",
+          "Incluye: Enlaces con nombre",
+          "Incluye: Elemento nav"
+        ],
+        "en": [
+          "Include: nav a with href",
+          "Include: Named links",
+          "Include: nav element"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Enlaces del menú</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"#\">Inicio</a>\n        <a href=\"#\">Catálogo</a>\n        <a href=\"#\"></a>\n      </nav>\n    </header>\n    <main>\n      <h1>Inicio</h1>\n      <p>Bienvenida a la librería.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "nav a",
+            "name": "href",
+            "pattern": "^[a-z-]+\\.html$",
+            "minCount": 3
+          },
+          "label": {
+            "es": "nav a con href",
+            "en": "nav a with href"
+          },
+          "message": {
+            "es": "No se cumple: nav a con href.",
+            "en": "Not met: nav a with href."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "nav"
+          },
+          "label": {
+            "es": "Elemento nav",
+            "en": "nav element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento nav.",
+            "en": "Not met: nav element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`#` no lleva a otra página: es un fragmento vacío.",
+          "en": "`#` does not lead to another page: it is an empty fragment."
+        },
+        {
+          "es": "El tercer enlace necesita destino y texto: `contacto.html`.",
+          "en": "The third link needs a destination and text: `contacto.html`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Enlaces relativos del menú.",
+        "en": "Correct document. You practiced: Relative menu links."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Enlaces del menú</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"catalogo.html\">Catálogo</a>\n        <a href=\"contacto.html\">Contacto</a>\n      </nav>\n    </header>\n    <main>\n      <h1>Inicio</h1>\n      <p>Bienvenida a la librería.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "multi-page",
+        "links",
+        "fix"
+      ],
+      "concepts": [
+        "relative links",
+        "href",
+        "link text"
+      ]
+    }
+  ]
+}

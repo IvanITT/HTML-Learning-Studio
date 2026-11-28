@@ -1,0 +1,1384 @@
+{
+  "moduleId": "m16",
+  "exercises": [
+    {
+      "id": "ex-m16-01",
+      "moduleId": "m16",
+      "lessonId": "m16-l01",
+      "order": 1,
+      "type": "review",
+      "difficulty": 2,
+      "estimatedMinutes": 7,
+      "title": {
+        "es": "Documento implícito",
+        "en": "Implied document"
+      },
+      "brief": {
+        "es": "El parser crea html, head y body, pero no inventa doctype, título ni codificación. Completa lo que falta.",
+        "en": "The parser creates html, head, and body, but it does not invent doctype, title, or encoding. Complete what is missing."
+      },
+      "task": {
+        "es": [
+          "Incluye: Declaración de doctype",
+          "Incluye: Título descriptivo",
+          "Incluye: Codificación UTF-8",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: Doctype declaration",
+          "Include: Descriptive title",
+          "Include: UTF-8 encoding",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<html lang=\"es\">\n  <head>\n\n  </head>\n  <body>\n    <p>Un documento incompleto se completa solo en parte.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          },
+          "message": {
+            "es": "No se cumple: Declaración de doctype.",
+            "en": "Not met: Doctype declaration."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks.",
+            "en": "Without a doctype, the browser may enter quirks mode."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` en la primera línea.",
+            "en": "Add `<!DOCTYPE html>` on the first line."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Escribe un `title` descriptivo dentro de `head`.",
+            "en": "Write a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 20
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`<!DOCTYPE html>` no es opcional si quieres modo estándar.",
+          "en": "`<!DOCTYPE html>` is not optional if you want standards mode."
+        },
+        {
+          "es": "El título y el charset viven en `head` y no se generan solos.",
+          "en": "Title and charset live in `head` and are not generated automatically."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Documento implícito.",
+        "en": "Correct document. You practiced: Implied document."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Documento implícito</title>\n  </head>\n  <body>\n    <main>\n      <h1>Partes implícitas</h1>\n      <p>El parser crea html, head y body, pero no el doctype ni el título.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "parser",
+        "document",
+        "review"
+      ],
+      "concepts": [
+        "implied elements",
+        "doctype",
+        "charset"
+      ]
+    },
+    {
+      "id": "ex-m16-02",
+      "moduleId": "m16",
+      "lessonId": "m16-l01",
+      "order": 2,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Énfasis mal anidado",
+        "en": "Misnested emphasis"
+      },
+      "brief": {
+        "es": "El cierre de strong y el del párrafo están cruzados. Corrige el orden sin perder el texto.",
+        "en": "The strong and paragraph closings are crossed. Fix the order without losing text."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: strong dentro de p",
+          "Incluye: Texto en strong"
+        ],
+        "en": [
+          "Include: Balanced tags",
+          "Include: strong inside p",
+          "Include: Text in strong"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Énfasis mal anidado</title>\n  </head>\n  <body>\n    <main>\n      <h1>Instrucciones</h1>\n      <p><strong>Importante: lee las instrucciones</p></strong>\n      <p>Después pulsa continuar.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "strong",
+            "parentSelector": "p"
+          },
+          "label": {
+            "es": "strong dentro de p",
+            "en": "strong inside p"
+          },
+          "message": {
+            "es": "No se cumple: strong dentro de p.",
+            "en": "Not met: strong inside p."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "strong",
+            "minLength": 4
+          },
+          "label": {
+            "es": "Texto en strong",
+            "en": "Text in strong"
+          },
+          "message": {
+            "es": "No se cumple: Texto en strong.",
+            "en": "Not met: Text in strong."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Lo último abierto se cierra primero.",
+          "en": "The last opened closes first."
+        },
+        {
+          "es": "`strong` debe cerrarse antes que el `p` que lo contiene.",
+          "en": "`strong` must close before the `p` that contains it."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Énfasis mal anidado.",
+        "en": "Correct document. You practiced: Misnested emphasis."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Énfasis mal anidado</title>\n  </head>\n  <body>\n    <main>\n      <h1>Instrucciones</h1>\n      <p><strong>Importante:</strong> lee las instrucciones.</p>\n      <p>Después pulsa continuar.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "parser",
+        "nesting",
+        "fix"
+      ],
+      "concepts": [
+        "nesting",
+        "strong",
+        "tag balance"
+      ]
+    },
+    {
+      "id": "ex-m16-03",
+      "moduleId": "m16",
+      "lessonId": "m16-l01",
+      "order": 3,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 7,
+      "title": {
+        "es": "Elementos de lista envueltos",
+        "en": "Wrapped list items"
+      },
+      "brief": {
+        "es": "La lista envuelve cada li en un div. Deja los li como hijos directos.",
+        "en": "The list wraps each li in a div. Leave the li elements as direct children."
+      },
+      "task": {
+        "es": [
+          "Incluye: Estructura de lista",
+          "Incluye: ul con hijos li",
+          "Incluye: Texto en li"
+        ],
+        "en": [
+          "Include: List structure",
+          "Include: ul with li children",
+          "Include: Text in li"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Lista envuelta</title>\n  </head>\n  <body>\n    <main>\n      <h1>Tareas</h1>\n      <ul>\n        <div><li>Revisar el correo</li></div>\n        <div><li>Actualizar la agenda</li></div>\n      </ul>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "list.structure"
+          },
+          "label": {
+            "es": "Estructura de lista",
+            "en": "List structure"
+          },
+          "message": {
+            "es": "No se cumple: Estructura de lista.",
+            "en": "Not met: List structure."
+          },
+          "why": {
+            "es": "Una lista válida contiene elementos li directos.",
+            "en": "A valid list contains direct li children."
+          },
+          "hint": {
+            "es": "Usa `li` como hijos directos de la lista.",
+            "en": "Use `li` as direct children of the list."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "ul",
+            "childSelector": "li",
+            "minCount": 2
+          },
+          "label": {
+            "es": "ul con hijos li",
+            "en": "ul with li children"
+          },
+          "message": {
+            "es": "No se cumple: ul con hijos li.",
+            "en": "Not met: ul with li children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "li",
+            "minLength": 3
+          },
+          "label": {
+            "es": "Texto en li",
+            "en": "Text in li"
+          },
+          "message": {
+            "es": "No se cumple: Texto en li.",
+            "en": "Not met: Text in li."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Una lista solo admite `li`, `script` y `template` como hijos directos.",
+          "en": "A list only allows `li`, `script`, and `template` as direct children."
+        },
+        {
+          "es": "Mueve el contenido del div al li y elimina el div.",
+          "en": "Move the div content into the li and remove the div."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Elementos de lista envueltos.",
+        "en": "Correct document. You practiced: Wrapped list items."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Lista envuelta</title>\n  </head>\n  <body>\n    <main>\n      <h1>Tareas</h1>\n      <ul>\n        <li>Revisar el correo</li>\n        <li>Actualizar la agenda</li>\n      </ul>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "parser",
+        "lists",
+        "fix"
+      ],
+      "concepts": [
+        "ul",
+        "li",
+        "content model"
+      ]
+    },
+    {
+      "id": "ex-m16-04",
+      "moduleId": "m16",
+      "lessonId": "m16-l01",
+      "order": 4,
+      "type": "build",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Bloque fuera del párrafo",
+        "en": "Block outside the paragraph"
+      },
+      "brief": {
+        "es": "Separa la introducción del bloque de detalle y conviértelo en una sección con su encabezado.",
+        "en": "Separate the introduction from the detail block and turn it into a section with its heading."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento section",
+          "Incluye: section con hijos h2",
+          "Incluye: Texto en section"
+        ],
+        "en": [
+          "Include: section element",
+          "Include: section with h2 children",
+          "Include: Text in section"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Bloque y párrafo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Guía</h1>\n      <p>Introducción al tema.\n      <div>\n        <h2>Detalle</h2>\n        <p>Texto del detalle explicado con calma.</p>\n      </div>\n      </p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "section"
+          },
+          "label": {
+            "es": "Elemento section",
+            "en": "section element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento section.",
+            "en": "Not met: section element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "section",
+            "childSelector": "h2"
+          },
+          "label": {
+            "es": "section con hijos h2",
+            "en": "section with h2 children"
+          },
+          "message": {
+            "es": "No se cumple: section con hijos h2.",
+            "en": "Not met: section with h2 children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "section",
+            "minLength": 20
+          },
+          "label": {
+            "es": "Texto en section",
+            "en": "Text in section"
+          },
+          "message": {
+            "es": "No se cumple: Texto en section.",
+            "en": "Not met: Text in section."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Cierra el párrafo antes de abrir el bloque.",
+          "en": "Close the paragraph before opening the block."
+        },
+        {
+          "es": "Un bloque con título y contenido es una `section` con `h2`.",
+          "en": "A block with a heading and content is a `section` with `h2`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Bloque fuera del párrafo.",
+        "en": "Correct document. You practiced: Block outside the paragraph."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Bloque y párrafo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Guía</h1>\n      <p>Introducción al tema.</p>\n      <section>\n        <h2>Detalle</h2>\n        <p>Texto del detalle explicado con calma.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "parser",
+        "sections",
+        "build"
+      ],
+      "concepts": [
+        "section",
+        "p",
+        "content model"
+      ]
+    },
+    {
+      "id": "ex-m16-05",
+      "moduleId": "m16",
+      "lessonId": "m16-l02",
+      "order": 5,
+      "type": "fix",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "IDs duplicados",
+        "en": "Duplicate IDs"
+      },
+      "brief": {
+        "es": "Dos secciones comparten id y un campo se quedó sin etiqueta. Repara ambas cosas.",
+        "en": "Two sections share an id and one field lost its label. Repair both."
+      },
+      "task": {
+        "es": [
+          "Incluye: IDs únicos",
+          "Incluye: Etiquetas de formulario",
+          "Incluye: Cantidad de input"
+        ],
+        "en": [
+          "Include: Unique IDs",
+          "Include: Form labels",
+          "Include: Count of input"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: IDs duplicados</title>\n  </head>\n  <body>\n    <main>\n      <h1>Contacto</h1>\n      <section id=\"contacto\">\n        <h2>Datos</h2>\n        <form>\n          <label for=\"correo\">Correo</label>\n          <input id=\"correo\" type=\"email\" name=\"correo\">\n          <input id=\"telefono\" type=\"tel\" name=\"telefono\">\n          <button type=\"submit\">Enviar</button>\n        </form>\n      </section>\n      <section id=\"contacto\">\n        <h2>Horario</h2>\n        <p>De lunes a viernes, de 9 a 18.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.uniqueIds"
+          },
+          "label": {
+            "es": "IDs únicos",
+            "en": "Unique IDs"
+          },
+          "message": {
+            "es": "No se cumple: IDs únicos.",
+            "en": "Not met: Unique IDs."
+          },
+          "why": {
+            "es": "Los IDs deben ser únicos para que enlaces y etiquetas funcionen.",
+            "en": "IDs must be unique for links and labels to work."
+          },
+          "hint": {
+            "es": "Haz que cada `id` aparezca una sola vez.",
+            "en": "Make each `id` appear only once."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id` o envoltura.",
+            "en": "Associate a label using for/id or wrapping."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "input",
+            "min": 2,
+            "max": 2
+          },
+          "label": {
+            "es": "Cantidad de input",
+            "en": "Count of input"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de input.",
+            "en": "Not met: Count of input."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Cambia el `id` de la segunda sección por uno que describa su contenido.",
+          "en": "Change the second section's `id` to one describing its content."
+        },
+        {
+          "es": "Cada `input` necesita su propia etiqueta asociada.",
+          "en": "Each `input` needs its own associated label."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: IDs duplicados.",
+        "en": "Correct document. You practiced: Duplicate IDs."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: IDs duplicados</title>\n  </head>\n  <body>\n    <main>\n      <h1>Contacto</h1>\n      <section id=\"contacto\">\n        <h2>Datos</h2>\n        <form>\n          <label for=\"correo\">Correo</label>\n          <input id=\"correo\" type=\"email\" name=\"correo\">\n          <label for=\"telefono\">Teléfono</label>\n          <input id=\"telefono\" type=\"tel\" name=\"telefono\">\n          <button type=\"submit\">Enviar</button>\n        </form>\n      </section>\n      <section id=\"horario\">\n        <h2>Horario</h2>\n        <p>De lunes a viernes, de 9 a 18.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "ids",
+        "forms",
+        "fix"
+      ],
+      "concepts": [
+        "unique ids",
+        "labels",
+        "sections"
+      ]
+    },
+    {
+      "id": "ex-m16-06",
+      "moduleId": "m16",
+      "lessonId": "m16-l02",
+      "order": 6,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Atributos sin comillas",
+        "en": "Unquoted attributes"
+      },
+      "brief": {
+        "es": "El valor de src tiene espacios y se ha partido. Corrige la ruta y conserva el texto alternativo.",
+        "en": "The src value contains spaces and has split. Fix the path and keep the alternative text."
+      },
+      "task": {
+        "es": [
+          "Incluye: img con src",
+          "Incluye: Texto alternativo",
+          "Incluye: img con alt"
+        ],
+        "en": [
+          "Include: img with src",
+          "Include: Alternative text",
+          "Include: img with alt"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Atributos sin comillas</title>\n  </head>\n  <body>\n    <main>\n      <h1>Paisaje</h1>\n      <img src=foto del mar.svg alt=\"Vista del mar\">\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "src",
+            "pattern": "\\.svg$"
+          },
+          "label": {
+            "es": "img con src",
+            "en": "img with src"
+          },
+          "message": {
+            "es": "No se cumple: img con src.",
+            "en": "Not met: img with src."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "alt",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "img con alt",
+            "en": "img with alt"
+          },
+          "message": {
+            "es": "No se cumple: img con alt.",
+            "en": "Not met: img with alt."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Un valor con espacios siempre va entre comillas.",
+          "en": "A value with spaces always goes in quotes."
+        },
+        {
+          "es": "Evita espacios en nombres de archivo: usa guiones.",
+          "en": "Avoid spaces in file names: use hyphens."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Atributos sin comillas.",
+        "en": "Correct document. You practiced: Unquoted attributes."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Atributos sin comillas</title>\n  </head>\n  <body>\n    <main>\n      <h1>Paisaje</h1>\n      <img src=\"foto-del-mar.svg\" alt=\"Vista del mar desde el mirador\">\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "images",
+        "fix"
+      ],
+      "concepts": [
+        "quotes",
+        "src",
+        "alt"
+      ]
+    },
+    {
+      "id": "ex-m16-07",
+      "moduleId": "m16",
+      "lessonId": "m16-l02",
+      "order": 7,
+      "type": "review",
+      "difficulty": 4,
+      "estimatedMinutes": 10,
+      "title": {
+        "es": "Caza de errores",
+        "en": "Error hunt"
+      },
+      "brief": {
+        "es": "Hay cuatro fallos: un cierre sobrante, dos h1, un id repetido y una imagen sin alternativa.",
+        "en": "There are four failures: an extra closing tag, two h1s, a repeated id, and an image without an alternative."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: Cantidad de h1",
+          "Incluye: IDs únicos",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: Balanced tags",
+          "Include: Count of h1",
+          "Include: Unique IDs",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Caza de errores</title>\n  </head>\n  <body>\n    <main id=\"inicio\">\n      <h1>Guía rápida</h1>\n      <h1>Guía rápida</h1>\n      <section id=\"inicio\">\n        <p>Texto de la guía.</p>\n      </section>\n      </section>\n      <img src=\"plano.svg\">\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "h1",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de h1",
+            "en": "Count of h1"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de h1.",
+            "en": "Not met: Count of h1."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.uniqueIds"
+          },
+          "label": {
+            "es": "IDs únicos",
+            "en": "Unique IDs"
+          },
+          "message": {
+            "es": "No se cumple: IDs únicos.",
+            "en": "Not met: Unique IDs."
+          },
+          "why": {
+            "es": "Los IDs deben ser únicos para que enlaces y etiquetas funcionen.",
+            "en": "IDs must be unique for links and labels to work."
+          },
+          "hint": {
+            "es": "Haz que cada `id` aparezca una sola vez.",
+            "en": "Make each `id` appear only once."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Cuenta las aperturas y cierres de `section`.",
+          "en": "Count the `section` openings and closings."
+        },
+        {
+          "es": "Un documento tiene un solo `h1`; el resto son `h2` o inferiores.",
+          "en": "A document has one `h1`; the rest are `h2` or lower."
+        },
+        {
+          "es": "Cada `id` debe ser único y cada imagen necesita `alt`.",
+          "en": "Every `id` must be unique and every image needs `alt`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Caza de errores.",
+        "en": "Correct document. You practiced: Error hunt."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Caza de errores</title>\n  </head>\n  <body>\n    <main id=\"inicio\">\n      <h1>Guía rápida</h1>\n      <section id=\"pasos\">\n        <h2>Pasos</h2>\n        <p>Texto de la guía.</p>\n        <img src=\"plano.svg\" alt=\"Plano de los pasos de la guía\">\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "review",
+        "parser",
+        "audit"
+      ],
+      "concepts": [
+        "tag balance",
+        "h1",
+        "unique ids",
+        "alt"
+      ]
+    },
+    {
+      "id": "ex-m16-08",
+      "moduleId": "m16",
+      "lessonId": "m16-l03",
+      "order": 8,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Cierre sobrante",
+        "en": "Extra closing tag"
+      },
+      "brief": {
+        "es": "El documento tiene un cierre de section de más. Elimínalo y conserva el párrafo.",
+        "en": "The document has one section closing too many. Remove it and keep the paragraph."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: Cantidad de section",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: Balanced tags",
+          "Include: Count of section",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cierre sobrante</title>\n  </head>\n  <body>\n    <main>\n      <h1>Tema</h1>\n      <section>\n        <h2>Desarrollo</h2>\n        <p>El contenido sigue completo tras la reparación.</p>\n      </section>\n      </section>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "section",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de section",
+            "en": "Count of section"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de section.",
+            "en": "Not met: Count of section."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Busca el `</section>` que no tiene apertura correspondiente.",
+          "en": "Find the `</section>` with no matching opening."
+        },
+        {
+          "es": "No borres contenido: solo la etiqueta sobrante.",
+          "en": "Do not delete content: only the extra tag."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Cierre sobrante.",
+        "en": "Correct document. You practiced: Extra closing tag."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cierre sobrante</title>\n  </head>\n  <body>\n    <main>\n      <h1>Tema</h1>\n      <section>\n        <h2>Desarrollo</h2>\n        <p>El contenido sigue completo tras la reparación.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "parser",
+        "balance",
+        "fix"
+      ],
+      "concepts": [
+        "tag balance",
+        "section",
+        "debugging"
+      ]
+    },
+    {
+      "id": "ex-m16-09",
+      "moduleId": "m16",
+      "lessonId": "m16-l03",
+      "order": 9,
+      "type": "complete",
+      "difficulty": 3,
+      "estimatedMinutes": 9,
+      "title": {
+        "es": "Tabla con thead y caption",
+        "en": "Table with thead and caption"
+      },
+      "brief": {
+        "es": "La tabla se ve bien porque el parser inserta tbody, pero le faltan cabecera y título explícitos.",
+        "en": "The table looks fine because the parser inserts tbody, but it lacks an explicit header and title."
+      },
+      "task": {
+        "es": [
+          "Incluye: table con hijos thead",
+          "Incluye: table con hijos caption",
+          "Incluye: Cabeceras de tabla"
+        ],
+        "en": [
+          "Include: table with thead children",
+          "Include: table with caption children",
+          "Include: Table headers"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla explícita</title>\n  </head>\n  <body>\n    <main>\n      <h1>Horario</h1>\n      <table>\n        <caption>Horario de apertura</caption>\n        <tr><th>Día</th><th>Horario</th></tr>\n        <tr><td>Lunes</td><td>9:00–18:00</td></tr>\n      </table>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "thead"
+          },
+          "label": {
+            "es": "table con hijos thead",
+            "en": "table with thead children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos thead.",
+            "en": "Not met: table with thead children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "caption"
+          },
+          "label": {
+            "es": "table con hijos caption",
+            "en": "table with caption children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos caption.",
+            "en": "Not met: table with caption children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "table.headers",
+            "requireScope": true
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y su `scope`.",
+            "en": "Add non-empty `th` cells and their `scope`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El parser no crea `thead`: solo inserta `tbody` cuando falta.",
+          "en": "The parser does not create `thead`: it only inserts `tbody` when missing."
+        },
+        {
+          "es": "Cada `th` necesita `scope=\"col\"`.",
+          "en": "Each `th` needs `scope=\"col\"`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Tabla con thead y caption.",
+        "en": "Correct document. You practiced: Table with thead and caption."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla explícita</title>\n  </head>\n  <body>\n    <main>\n      <h1>Horario</h1>\n      <table>\n        <caption>Horario de apertura</caption>\n        <thead>\n          <tr><th scope=\"col\">Día</th><th scope=\"col\">Horario</th></tr>\n        </thead>\n        <tbody>\n          <tr><td>Lunes</td><td>9:00–18:00</td></tr>\n        </tbody>\n      </table>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "parser",
+        "complete"
+      ],
+      "concepts": [
+        "thead",
+        "caption",
+        "scope"
+      ]
+    },
+    {
+      "id": "ex-m16-10",
+      "moduleId": "m16",
+      "lessonId": "m16-l03",
+      "order": 10,
+      "type": "complete",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Página que valida",
+        "en": "A page that validates"
+      },
+      "brief": {
+        "es": "Completa la página para que tenga doctype, codificación, etiquetas equilibradas y jerarquía correcta.",
+        "en": "Complete the page so it has a doctype, encoding, balanced tags, and the right hierarchy."
+      },
+      "task": {
+        "es": [
+          "Incluye: Declaración de doctype",
+          "Incluye: Codificación UTF-8",
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: Jerarquía de encabezados"
+        ],
+        "en": [
+          "Include: Doctype declaration",
+          "Include: UTF-8 encoding",
+          "Include: Balanced tags",
+          "Include: Heading hierarchy"
+        ]
+      },
+      "starter": "<html lang=\"es\">\n  <head>\n    <title>Práctica: Página que valida</title>\n  </head>\n  <body>\n    <main>\n      <h1>Validación</h1>\n      <h3>Sección</h3>\n      <p>Una página a medio terminar.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          },
+          "message": {
+            "es": "No se cumple: Declaración de doctype.",
+            "en": "Not met: Doctype declaration."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks.",
+            "en": "Without a doctype, the browser may enter quirks mode."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` en la primera línea.",
+            "en": "Add `<!DOCTYPE html>` on the first line."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Añade el doctype en la primera línea y el charset al principio de `head`.",
+          "en": "Add the doctype on the first line and the charset at the start of `head`."
+        },
+        {
+          "es": "El salto de `h1` a `h3` se corrige con `h2`.",
+          "en": "The jump from `h1` to `h3` is fixed with `h2`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Página que valida.",
+        "en": "Correct document. You practiced: A page that validates."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página que valida</title>\n  </head>\n  <body>\n    <main>\n      <h1>Validación</h1>\n      <h2>Sección</h2>\n      <p>Una página completa y equilibrada.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "validation",
+        "document",
+        "complete"
+      ],
+      "concepts": [
+        "doctype",
+        "charset",
+        "heading order"
+      ]
+    }
+  ]
+}

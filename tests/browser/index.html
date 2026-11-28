@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluator harness · HTML Learning Studio</title>
+  <style>
+    :root { color-scheme: light; --ok: #146c3b; --bad: #a7231c; }
+    body { margin: 0; padding: 2rem; font-family: Segoe UI, system-ui, sans-serif; background: #f5f2ea; color: #1d1b16; }
+    main { max-width: 980px; margin: 0 auto; }
+    h1 { font-size: 1.6rem; letter-spacing: -0.02em; }
+    p { color: #5c574c; }
+    .summary { display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap; }
+    .pill { border: 1px solid #ddd4c4; background: #fffdf8; border-radius: 999px; padding: .35rem .8rem; font-weight: 600; }
+    .pill.ok { color: var(--ok); border-color: #a9d9ba; background: #ddf2e3; }
+    .pill.bad { color: var(--bad); border-color: #efb7ae; background: #fbe5e1; }
+    table { width: 100%; border-collapse: collapse; background: #fffdf8; border: 1px solid #e4dccd; border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid #eee7d9; font-size: .85rem; vertical-align: top; }
+    th { background: #f8f3e9; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: #6b675d; }
+    tr:last-child td { border-bottom: 0; }
+    .pass { color: var(--ok); font-weight: 700; }
+    .fail { color: var(--bad); font-weight: 700; }
+    code { font-family: Consolas, monospace; background: #f0ece4; padding: .05em .3em; border-radius: 4px; }
+    #sandbox { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    pre { background: #0b1016; color: #dbe4ee; padding: 1rem; border-radius: 8px; overflow: auto; font-size: .75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Evaluator harness</h1>
+    <p>
+      Verifica las soluciones, los starters, las mutaciones negativas y el aislamiento
+      del preview. Resultados reales de este navegador; no forma parte de la app.
+    </p>
+    <div class="summary" id="summary"><span class="pill">Ejecutando…</span></div>
+    <table>
+      <thead><tr><th>Prueba</th><th>Resultado</th><th>Detalle</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <h2>Resultados JSON</h2>
+    <pre id="json">Pendiente…</pre>
+  </main>
+  <script type="module" src="./harness.js"></script>
+</body>
+</html>

@@ -1,0 +1,1356 @@
+{
+  "moduleId": "m05",
+  "exercises": [
+    {
+      "id": "ex-m05-01",
+      "moduleId": "m05",
+      "lessonId": "m05-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Lista no ordenada",
+        "en": "Unordered list"
+      },
+      "brief": {
+        "es": "Agrupa ingredientes en una lista sin orden.",
+        "en": "Group ingredients in an unordered list."
+      },
+      "task": {
+        "es": [
+          "Incluye: Estructura de lista",
+          "Incluye: ul con hijos li"
+        ],
+        "en": [
+          "Include: List structure",
+          "Include: ul with li children"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "list.structure"
+          },
+          "label": {
+            "es": "Estructura de lista",
+            "en": "List structure"
+          },
+          "message": {
+            "es": "No se cumple: Estructura de lista.",
+            "en": "Not met: List structure."
+          },
+          "why": {
+            "es": "Una lista válida contiene elementos li directos.",
+            "en": "A valid list contains direct li children."
+          },
+          "hint": {
+            "es": "Usa `li` como hijos directos de la lista.",
+            "en": "Use `li` as direct children of the list."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "ul",
+            "childSelector": "li",
+            "minCount": 2
+          },
+          "label": {
+            "es": "ul con hijos li",
+            "en": "ul with li children"
+          },
+          "message": {
+            "es": "No se cumple: ul con hijos li.",
+            "en": "Not met: ul with li children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Estructura de lista.",
+          "en": "Start with: List structure."
+        },
+        {
+          "es": "Después revisa: ul con hijos li.",
+          "en": "Then check: ul with li children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Lista no ordenada.",
+        "en": "Correct document. You practiced: Unordered list."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Lista no ordenada</title>\n  </head>\n  <body>\n    <ul>\n      <li>Harina</li>\n      <li>Agua</li>\n    </ul>\n  </body>\n</html>",
+      "tags": [
+        "lists"
+      ],
+      "concepts": [
+        "ul",
+        "li"
+      ]
+    },
+    {
+      "id": "ex-m05-02",
+      "moduleId": "m05",
+      "lessonId": "m05-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Lista ordenada",
+        "en": "Ordered list"
+      },
+      "brief": {
+        "es": "Convierte los pasos en una secuencia ordenada.",
+        "en": "Turn the steps into an ordered sequence."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento ol",
+          "Incluye: Estructura de lista"
+        ],
+        "en": [
+          "Include: ol element",
+          "Include: List structure"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "ol"
+          },
+          "label": {
+            "es": "Elemento ol",
+            "en": "ol element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento ol.",
+            "en": "Not met: ol element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "list.structure",
+            "selector": "ol"
+          },
+          "label": {
+            "es": "Estructura de lista",
+            "en": "List structure"
+          },
+          "message": {
+            "es": "No se cumple: Estructura de lista.",
+            "en": "Not met: List structure."
+          },
+          "why": {
+            "es": "Una lista válida contiene elementos li directos.",
+            "en": "A valid list contains direct li children."
+          },
+          "hint": {
+            "es": "Usa `li` como hijos directos de la lista.",
+            "en": "Use `li` as direct children of the list."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento ol.",
+          "en": "Start with: ol element."
+        },
+        {
+          "es": "Después revisa: Estructura de lista.",
+          "en": "Then check: List structure."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Lista ordenada.",
+        "en": "Correct document. You practiced: Ordered list."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Lista ordenada</title>\n  </head>\n  <body>\n    <h2>Pasos</h2>\n    <ol>\n      <li>Mezcla</li>\n      <li>Hornea</li>\n    </ol>\n  </body>\n</html>",
+      "tags": [
+        "lists",
+        "order"
+      ],
+      "concepts": [
+        "ol",
+        "li"
+      ]
+    },
+    {
+      "id": "ex-m05-03",
+      "moduleId": "m05",
+      "lessonId": "m05-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Tipo de lista",
+        "en": "List type"
+      },
+      "brief": {
+        "es": "Elige la lista adecuada para una secuencia.",
+        "en": "Choose the right list for a sequence."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento ol",
+          "Incluye: Texto en li"
+        ],
+        "en": [
+          "Include: ol element",
+          "Include: Text in li"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "ol"
+          },
+          "label": {
+            "es": "Elemento ol",
+            "en": "ol element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento ol.",
+            "en": "Not met: ol element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "li",
+            "minLength": 3
+          },
+          "label": {
+            "es": "Texto en li",
+            "en": "Text in li"
+          },
+          "message": {
+            "es": "No se cumple: Texto en li.",
+            "en": "Not met: Text in li."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento ol.",
+          "en": "Start with: ol element."
+        },
+        {
+          "es": "Después revisa: Texto en li.",
+          "en": "Then check: Text in li."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Tipo de lista.",
+        "en": "Correct document. You practiced: List type."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tipo de lista</title>\n  </head>\n  <body>\n    <h2>Receta</h2>\n    <ol>\n      <li>Prepara</li>\n      <li>Cocina</li>\n      <li>Sirve</li>\n    </ol>\n  </body>\n</html>",
+      "tags": [
+        "lists",
+        "semantics"
+      ],
+      "concepts": [
+        "ol",
+        "sequence"
+      ]
+    },
+    {
+      "id": "ex-m05-04",
+      "moduleId": "m05",
+      "lessonId": "m05-l02",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Sublista anidada",
+        "en": "Nested sublist"
+      },
+      "brief": {
+        "es": "Anida una sublista dentro del elemento que la contiene.",
+        "en": "Nest a sublist inside its parent item."
+      },
+      "task": {
+        "es": [
+          "Incluye: Estructura de lista",
+          "Incluye: ul ul dentro de li"
+        ],
+        "en": [
+          "Include: List structure",
+          "Include: ul ul inside li"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "list.structure"
+          },
+          "label": {
+            "es": "Estructura de lista",
+            "en": "List structure"
+          },
+          "message": {
+            "es": "No se cumple: Estructura de lista.",
+            "en": "Not met: List structure."
+          },
+          "why": {
+            "es": "Una lista válida contiene elementos li directos.",
+            "en": "A valid list contains direct li children."
+          },
+          "hint": {
+            "es": "Usa `li` como hijos directos de la lista.",
+            "en": "Use `li` as direct children of the list."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "ul ul",
+            "parentSelector": "li"
+          },
+          "label": {
+            "es": "ul ul dentro de li",
+            "en": "ul ul inside li"
+          },
+          "message": {
+            "es": "No se cumple: ul ul dentro de li.",
+            "en": "Not met: ul ul inside li."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Estructura de lista.",
+          "en": "Start with: List structure."
+        },
+        {
+          "es": "Después revisa: ul ul dentro de li.",
+          "en": "Then check: ul ul inside li."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Sublista anidada.",
+        "en": "Correct document. You practiced: Nested sublist."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Sublista anidada</title>\n  </head>\n  <body>\n    <ul>\n      <li>Frutas\n        <ul>\n          <li>Manzana</li>\n          <li>Pera</li>\n        </ul>\n      </li>\n    </ul>\n  </body>\n</html>",
+      "tags": [
+        "lists",
+        "nesting"
+      ],
+      "concepts": [
+        "nested lists"
+      ]
+    },
+    {
+      "id": "ex-m05-05",
+      "moduleId": "m05",
+      "lessonId": "m05-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Lista de descripción",
+        "en": "Description list"
+      },
+      "brief": {
+        "es": "Crea un par término-definición para un glosario.",
+        "en": "Create a term-definition pair for a glossary."
+      },
+      "task": {
+        "es": [
+          "Incluye: dl con hijos dt",
+          "Incluye: dl con hijos dd"
+        ],
+        "en": [
+          "Include: dl with dt children",
+          "Include: dl with dd children"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "dl",
+            "childSelector": "dt"
+          },
+          "label": {
+            "es": "dl con hijos dt",
+            "en": "dl with dt children"
+          },
+          "message": {
+            "es": "No se cumple: dl con hijos dt.",
+            "en": "Not met: dl with dt children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "dl",
+            "childSelector": "dd"
+          },
+          "label": {
+            "es": "dl con hijos dd",
+            "en": "dl with dd children"
+          },
+          "message": {
+            "es": "No se cumple: dl con hijos dd.",
+            "en": "Not met: dl with dd children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: dl con hijos dt.",
+          "en": "Start with: dl with dt children."
+        },
+        {
+          "es": "Después revisa: dl con hijos dd.",
+          "en": "Then check: dl with dd children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Lista de descripción.",
+        "en": "Correct document. You practiced: Description list."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Lista de descripción</title>\n  </head>\n  <body>\n    <dl>\n      <dt>HTML</dt>\n      <dd>Lenguaje de marcado para la web.</dd>\n    </dl>\n  </body>\n</html>",
+      "tags": [
+        "lists",
+        "definitions"
+      ],
+      "concepts": [
+        "dl",
+        "dt",
+        "dd"
+      ]
+    },
+    {
+      "id": "ex-m05-06",
+      "moduleId": "m05",
+      "lessonId": "m05-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Estructura de definición",
+        "en": "Definition structure"
+      },
+      "brief": {
+        "es": "Relaciona término y descripción dentro de la misma lista.",
+        "en": "Relate term and description inside the same list."
+      },
+      "task": {
+        "es": [
+          "Incluye: dt dentro de dl",
+          "Incluye: dd dentro de dl",
+          "Incluye: Texto en dd"
+        ],
+        "en": [
+          "Include: dt inside dl",
+          "Include: dd inside dl",
+          "Include: Text in dd"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "dt",
+            "parentSelector": "dl"
+          },
+          "label": {
+            "es": "dt dentro de dl",
+            "en": "dt inside dl"
+          },
+          "message": {
+            "es": "No se cumple: dt dentro de dl.",
+            "en": "Not met: dt inside dl."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "dd",
+            "parentSelector": "dl"
+          },
+          "label": {
+            "es": "dd dentro de dl",
+            "en": "dd inside dl"
+          },
+          "message": {
+            "es": "No se cumple: dd dentro de dl.",
+            "en": "Not met: dd inside dl."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "dd",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en dd",
+            "en": "Text in dd"
+          },
+          "message": {
+            "es": "No se cumple: Texto en dd.",
+            "en": "Not met: Text in dd."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: dt dentro de dl.",
+          "en": "Start with: dt inside dl."
+        },
+        {
+          "es": "Después revisa: dd dentro de dl.",
+          "en": "Then check: dd inside dl."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Estructura de definición.",
+        "en": "Correct document. You practiced: Definition structure."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Estructura de definición</title>\n  </head>\n  <body>\n    <dl>\n      <dt>Accesibilidad</dt>\n      <dd>Diseñar para que todas las personas puedan usar la web.</dd>\n    </dl>\n  </body>\n</html>",
+      "tags": [
+        "lists",
+        "definitions"
+      ],
+      "concepts": [
+        "dl",
+        "dt",
+        "dd"
+      ]
+    },
+    {
+      "id": "ex-m05-07",
+      "moduleId": "m05",
+      "lessonId": "m05-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Enlace con destino",
+        "en": "Link with destination"
+      },
+      "brief": {
+        "es": "Crea un enlace local con texto descriptivo.",
+        "en": "Create a local link with descriptive text."
+      },
+      "task": {
+        "es": [
+          "Incluye: a con href",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: a with href",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "a",
+            "name": "href",
+            "equals": "#contacto"
+          },
+          "label": {
+            "es": "a con href",
+            "en": "a with href"
+          },
+          "message": {
+            "es": "No se cumple: a con href.",
+            "en": "Not met: a with href."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: a con href.",
+          "en": "Start with: a with href."
+        },
+        {
+          "es": "Después revisa: Enlaces con nombre.",
+          "en": "Then check: Named links."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Enlace con destino.",
+        "en": "Correct document. You practiced: Link with destination."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Enlace con destino</title>\n  </head>\n  <body>\n    <a href=\"#contacto\">Contacto</a>\n  </body>\n</html>",
+      "tags": [
+        "links"
+      ],
+      "concepts": [
+        "a",
+        "href"
+      ]
+    },
+    {
+      "id": "ex-m05-08",
+      "moduleId": "m05",
+      "lessonId": "m05-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Texto de enlace",
+        "en": "Link text"
+      },
+      "brief": {
+        "es": "Escribe dos enlaces que se entiendan fuera de contexto.",
+        "en": "Write two links that make sense out of context."
+      },
+      "task": {
+        "es": [
+          "Incluye: Enlaces con nombre",
+          "Incluye: Cantidad de a"
+        ],
+        "en": [
+          "Include: Named links",
+          "Include: Count of a"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "a",
+            "min": 2,
+            "max": 2
+          },
+          "label": {
+            "es": "Cantidad de a",
+            "en": "Count of a"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de a.",
+            "en": "Not met: Count of a."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Enlaces con nombre.",
+          "en": "Start with: Named links."
+        },
+        {
+          "es": "Después revisa: Cantidad de a.",
+          "en": "Then check: Count of a."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Texto de enlace.",
+        "en": "Correct document. You practiced: Link text."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Texto de enlace</title>\n  </head>\n  <body>\n    <nav aria-label=\"Principal\">\n      <a href=\"#inicio\">Inicio</a>\n      <a href=\"#contacto\">Contacto</a>\n    </nav>\n  </body>\n</html>",
+      "tags": [
+        "links",
+        "a11y"
+      ],
+      "concepts": [
+        "link text"
+      ]
+    },
+    {
+      "id": "ex-m05-09",
+      "moduleId": "m05",
+      "lessonId": "m05-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Enlaces útiles",
+        "en": "Useful links"
+      },
+      "brief": {
+        "es": "Enlaza una guía con un texto que describa el destino.",
+        "en": "Link a guide with text that describes the destination."
+      },
+      "task": {
+        "es": [
+          "Incluye: Enlaces con nombre",
+          "Incluye: a con href"
+        ],
+        "en": [
+          "Include: Named links",
+          "Include: a with href"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "a",
+            "name": "href",
+            "minCount": 1
+          },
+          "label": {
+            "es": "a con href",
+            "en": "a with href"
+          },
+          "message": {
+            "es": "No se cumple: a con href.",
+            "en": "Not met: a with href."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Enlaces con nombre.",
+          "en": "Start with: Named links."
+        },
+        {
+          "es": "Después revisa: a con href.",
+          "en": "Then check: a with href."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Enlaces útiles.",
+        "en": "Correct document. You practiced: Useful links."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Enlaces útiles</title>\n  </head>\n  <body>\n    <p>Lee la <a href=\"#guia\">guía completa</a> antes de empezar.</p>\n  </body>\n</html>",
+      "tags": [
+        "links",
+        "content"
+      ],
+      "concepts": [
+        "a",
+        "href"
+      ]
+    },
+    {
+      "id": "ex-m05-10",
+      "moduleId": "m05",
+      "lessonId": "m05-l04",
+      "order": 10,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Región de navegación",
+        "en": "Navigation region"
+      },
+      "brief": {
+        "es": "Agrupa los enlaces principales dentro de nav y dale un nombre.",
+        "en": "Group the main links inside nav and give it a name."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento nav",
+          "Incluye: nav con aria-label",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: nav element",
+          "Include: nav with aria-label",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "nav"
+          },
+          "label": {
+            "es": "Elemento nav",
+            "en": "nav element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento nav.",
+            "en": "Not met: nav element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "nav",
+            "name": "aria-label",
+            "minCount": 1
+          },
+          "label": {
+            "es": "nav con aria-label",
+            "en": "nav with aria-label"
+          },
+          "message": {
+            "es": "No se cumple: nav con aria-label.",
+            "en": "Not met: nav with aria-label."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento nav.",
+          "en": "Start with: nav element."
+        },
+        {
+          "es": "Después revisa: nav con aria-label.",
+          "en": "Then check: nav with aria-label."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Región de navegación.",
+        "en": "Correct document. You practiced: Navigation region."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Región de navegación</title>\n  </head>\n  <body>\n    <nav aria-label=\"Principal\">\n      <a href=\"#inicio\">Inicio</a>\n    </nav>\n  </body>\n</html>",
+      "tags": [
+        "navigation",
+        "a11y"
+      ],
+      "concepts": [
+        "nav",
+        "aria-label"
+      ]
+    },
+    {
+      "id": "ex-m05-11",
+      "moduleId": "m05",
+      "lessonId": "m05-l04",
+      "order": 11,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Menú con lista",
+        "en": "Menu with a list"
+      },
+      "brief": {
+        "es": "Construye un menú de navegación con una lista dentro de nav.",
+        "en": "Build a navigation menu with a list inside nav."
+      },
+      "task": {
+        "es": [
+          "Incluye: nav con hijos ul",
+          "Incluye: Estructura de lista",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: nav with ul children",
+          "Include: List structure",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "nav",
+            "childSelector": "ul"
+          },
+          "label": {
+            "es": "nav con hijos ul",
+            "en": "nav with ul children"
+          },
+          "message": {
+            "es": "No se cumple: nav con hijos ul.",
+            "en": "Not met: nav with ul children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "list.structure"
+          },
+          "label": {
+            "es": "Estructura de lista",
+            "en": "List structure"
+          },
+          "message": {
+            "es": "No se cumple: Estructura de lista.",
+            "en": "Not met: List structure."
+          },
+          "why": {
+            "es": "Una lista válida contiene elementos li directos.",
+            "en": "A valid list contains direct li children."
+          },
+          "hint": {
+            "es": "Usa `li` como hijos directos de la lista.",
+            "en": "Use `li` as direct children of the list."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: nav con hijos ul.",
+          "en": "Start with: nav with ul children."
+        },
+        {
+          "es": "Después revisa: Estructura de lista.",
+          "en": "Then check: List structure."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Menú con lista.",
+        "en": "Correct document. You practiced: Menu with a list."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Menú con lista</title>\n  </head>\n  <body>\n    <nav aria-label=\"Principal\">\n      <ul>\n        <li><a href=\"#inicio\">Inicio</a></li>\n        <li><a href=\"#contacto\">Contacto</a></li>\n      </ul>\n    </nav>\n  </body>\n</html>",
+      "tags": [
+        "navigation",
+        "lists"
+      ],
+      "concepts": [
+        "nav",
+        "ul"
+      ]
+    },
+    {
+      "id": "ex-m05-12",
+      "moduleId": "m05",
+      "lessonId": "m05-l04",
+      "order": 12,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Navegación completa",
+        "en": "Complete navigation"
+      },
+      "brief": {
+        "es": "Integra cabecera, navegación y contenido principal.",
+        "en": "Integrate header, navigation, and main content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento nav",
+          "Incluye: nav con aria-label",
+          "Incluye: Elemento main",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: nav element",
+          "Include: nav with aria-label",
+          "Include: main element",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "nav"
+          },
+          "label": {
+            "es": "Elemento nav",
+            "en": "nav element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento nav.",
+            "en": "Not met: nav element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "nav",
+            "name": "aria-label",
+            "minCount": 1
+          },
+          "label": {
+            "es": "nav con aria-label",
+            "en": "nav with aria-label"
+          },
+          "message": {
+            "es": "No se cumple: nav con aria-label.",
+            "en": "Not met: nav with aria-label."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento nav.",
+          "en": "Start with: nav element."
+        },
+        {
+          "es": "Después revisa: nav con aria-label.",
+          "en": "Then check: nav with aria-label."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Navegación completa.",
+        "en": "Correct document. You practiced: Complete navigation."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Navegación completa</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <ul>\n          <li><a href=\"#inicio\">Inicio</a></li>\n          <li><a href=\"#contacto\">Contacto</a></li>\n        </ul>\n      </nav>\n    </header>\n    <main>\n      <h1>Mi sitio</h1>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "navigation",
+        "page"
+      ],
+      "concepts": [
+        "nav",
+        "main"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,860 @@
+{
+  "module": {
+    "id": "m02",
+    "number": 2,
+    "title": {
+      "es": "El documento y sus metadatos",
+      "en": "The document and its metadata"
+    },
+    "summary": {
+      "es": "Cómo se organiza un documento completo y qué información del head conviene declarar desde el principio.",
+      "en": "How a complete document is organized and which head information should be declared from the start."
+    },
+    "lessons": [
+      {
+        "id": "m02-l01",
+        "moduleId": "m02",
+        "order": 1,
+        "title": {
+          "es": "head, title y metadatos que importan",
+          "en": "head, title, and metadata that matter"
+        },
+        "summary": {
+          "es": "Lo que no se ve también conforma la página: título de la pestaña, codificación, viewport y una descripción útil para buscadores y vistas previas.",
+          "en": "What you cannot see also shapes the page: tab title, encoding, viewport, and a useful description for search engines and previews."
+        },
+        "estimatedMinutes": 14,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m01-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Distinguir el title de la pestaña del h1 del contenido.",
+            "en": "Distinguish the tab title from the content h1."
+          },
+          {
+            "es": "Declarar codificación y viewport correctamente.",
+            "en": "Declare encoding and viewport correctly."
+          },
+          {
+            "es": "Escribir una descripción breve y honesta de la página.",
+            "en": "Write a short, honest page description."
+          }
+        ],
+        "sections": [
+          {
+            "id": "parte-invisible",
+            "type": "prose",
+            "title": {
+              "es": "La parte invisible",
+              "en": "The invisible part"
+            },
+            "body": {
+              "es": "`head` contiene metadatos: información sobre el documento que no forma parte del contenido visible. Allí viven la codificación, el título de la pestaña, el viewport, la descripción para buscadores y los enlaces a recursos.\n\nNo es un cajón de sastre. El orden y la corrección importan: una codificación mal declarada rompe acentos; un título ausente deja la pestaña sin nombre; un viewport incorrecto estropea la experiencia móvil.",
+              "en": "`head` contains metadata: information about the document that is not part of the visible content. Encoding, the tab title, viewport, the search description, and resource links live there.\n\nIt is not a junk drawer. Order and correctness matter: a misdeclared encoding breaks accents; a missing title leaves the tab unnamed; an incorrect viewport ruins the mobile experience."
+            }
+          },
+          {
+            "id": "head-completo",
+            "type": "code",
+            "title": {
+              "es": "Un head completo",
+              "en": "A complete head"
+            },
+            "code": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Mi sitio · Artículos sobre HTML</title>\n    <meta name=\"description\" content=\"Artículos breves y prácticos para escribir HTML moderno y accesible.\">\n  </head>\n  <body>\n    <h1>Artículos sobre HTML</h1>\n  </body>\n</html>",
+            "caption": {
+              "es": "Cuatro metadatos básicos: codificación, viewport, título y descripción.",
+              "en": "Four basic pieces of metadata: encoding, viewport, title, and description."
+            }
+          },
+          {
+            "id": "titulo-no-h1",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "El título no es el h1",
+              "en": "The title is not the h1"
+            },
+            "body": {
+              "es": "`<title>` aparece en la pestaña, el historial, los marcadores y los resultados de búsqueda. El `h1` es el encabezado visible dentro de la página. Suelen parecerse, pero cumplen funciones distintas: el título debe funcionar fuera de contexto; el h1 debe encabezar el contenido.",
+              "en": "`<title>` appears in the tab, history, bookmarks, and search results. The `h1` is the visible heading inside the page. They often look alike, but serve different purposes: the title must work out of context; the h1 must lead the content."
+            }
+          },
+          {
+            "id": "codificacion-viewport",
+            "type": "prose",
+            "title": {
+              "es": "Codificación y viewport",
+              "en": "Encoding and viewport"
+            },
+            "body": {
+              "es": "`meta charset=\"utf-8\"` debe aparecer pronto en el documento para que el navegador interprete correctamente acentos, eñes y otros caracteres. Si se declara tarde o con un valor incorrecto, aparecen signos extraños.\n\n`meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"` indica a los navegadores móviles que usen el ancho del dispositivo y una escala inicial normal. Sin él, la página puede mostrarse como una versión de escritorio reducida.\n\nLa descripción no mejora tu posición por sí sola, pero los buscadores y las redes sociales pueden usarla en sus vistas previas. Escribe una frase específica y honesta; no acumules palabras clave.",
+              "en": "`meta charset=\"utf-8\"` should appear early in the document so the browser interprets accents and other characters correctly. If it is declared late or with the wrong value, strange symbols appear.\n\n`meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"` tells mobile browsers to use the device width and a normal initial scale. Without it, the page may appear as a shrunken desktop version.\n\nThe description does not improve ranking by itself, but search engines and social platforms may use it in previews. Write one specific, honest sentence; do not stuff keywords."
+            }
+          },
+          {
+            "id": "comparacion",
+            "type": "compare",
+            "title": {
+              "es": "Dos heads",
+              "en": "Two heads"
+            },
+            "bad": "<head>\n  <title>Inicio</title>\n</head>",
+            "good": "<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Mi sitio · Artículos sobre HTML</title>\n  <meta name=\"description\" content=\"Artículos breves sobre HTML moderno.\">\n</head>",
+            "why": {
+              "es": "El primer head puede funcionar si el servidor envía la codificación por HTTP, pero no lo declara. Tampoco prepara la vista móvil ni aporta una descripción. El segundo es explícito y portable.",
+              "en": "The first head may work if the server sends the encoding via HTTP, but it does not declare it. It also does not prepare the mobile view or provide a description. The second is explicit and portable."
+            }
+          },
+          {
+            "id": "diagrama",
+            "type": "figure",
+            "title": {
+              "es": "Qué lee el navegador en head",
+              "en": "What the browser reads in head"
+            },
+            "height": 210,
+            "caption": {
+              "es": "Cada metadato tiene un consumidor distinto: el parser, el motor de renderizado, la pestaña o los buscadores.",
+              "en": "Each piece of metadata has a different consumer: the parser, the rendering engine, the tab, or search engines."
+            },
+            "html": "<svg viewBox=\"0 0 680 180\" role=\"img\" aria-label=\"Metadatos de head\" style=\"font-family:system-ui,sans-serif;max-width:100%;height:auto\">\n  <rect width=\"680\" height=\"180\" fill=\"#fbf8f1\"/>\n  <text x=\"28\" y=\"32\" font-size=\"14\" font-weight=\"600\" fill=\"#1d1b16\">head</text>\n  <g font-size=\"12\">\n    <rect x=\"28\" y=\"46\" width=\"140\" height=\"38\" rx=\"8\" fill=\"#fffdf8\" stroke=\"#cfc5b2\"/>\n    <text x=\"42\" y=\"70\" fill=\"#0b6685\" font-family=\"monospace\" font-size=\"11\">meta charset</text>\n    <text x=\"28\" y=\"104\" fill=\"#686256\">decodifica acentos</text>\n    <rect x=\"192\" y=\"46\" width=\"140\" height=\"38\" rx=\"8\" fill=\"#fffdf8\" stroke=\"#cfc5b2\"/>\n    <text x=\"206\" y=\"70\" fill=\"#0b6685\" font-family=\"monospace\" font-size=\"11\">viewport</text>\n    <text x=\"192\" y=\"104\" fill=\"#686256\">prepara móvil</text>\n    <rect x=\"356\" y=\"46\" width=\"140\" height=\"38\" rx=\"8\" fill=\"#fffdf8\" stroke=\"#cfc5b2\"/>\n    <text x=\"370\" y=\"70\" fill=\"#0b6685\" font-family=\"monospace\" font-size=\"11\">title</text>\n    <text x=\"356\" y=\"104\" fill=\"#686256\">pestaña e historial</text>\n    <rect x=\"520\" y=\"46\" width=\"132\" height=\"38\" rx=\"8\" fill=\"#fffdf8\" stroke=\"#cfc5b2\"/>\n    <text x=\"534\" y=\"70\" fill=\"#0b6685\" font-family=\"monospace\" font-size=\"11\">description</text>\n    <text x=\"520\" y=\"104\" fill=\"#686256\">vista previa</text>\n    <path d=\"M28 134h624\" stroke=\"#e4dccd\"/>\n    <text x=\"28\" y=\"156\" fill=\"#686256\">El orden recomendado: charset temprano, viewport, título y descripción.</text>\n  </g>\n</svg>"
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El `charset` está declarado en UTF-8 y aparece pronto.",
+                "El `viewport` usa `width=device-width`.",
+                "El `title` describe la página fuera de contexto.",
+                "La descripción es específica, breve y honesta."
+              ],
+              "en": [
+                "`charset` is declared as UTF-8 and appears early.",
+                "`viewport` uses `width=device-width`.",
+                "`title` describes the page out of context.",
+                "The description is specific, short, and honest."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Revisa tu documento",
+              "en": "Review your document"
+            },
+            "body": {
+              "es": "Abre el ejercicio y comprueba que el head incluye título y codificación. Después añade un viewport y una descripción, y vuelve a comprobar el documento.",
+              "en": "Open the exercise and check that the head includes a title and encoding. Then add a viewport and a description, and check the document again."
+            },
+            "exerciseId": "ex-m02-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "head contiene metadatos; body contiene el contenido visible.",
+            "title y h1 no son lo mismo: uno identifica la página, el otro encabeza el contenido.",
+            "charset y viewport deben declararse explícitamente.",
+            "Una descripción útil es breve, específica y no depende de palabras clave acumuladas."
+          ],
+          "en": [
+            "head contains metadata; body contains the visible content.",
+            "title and h1 are not the same: one identifies the page, the other leads the content.",
+            "charset and viewport should be declared explicitly.",
+            "A useful description is short, specific, and not dependent on keyword stuffing."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<body>\n  <title>Mi página</title>\n</body>",
+            "good": "<head>\n  <title>Mi página</title>\n</head>",
+            "why": {
+              "es": "El título pertenece a head. El parser puede moverlo, pero el marcado deja de expresar la intención y el resultado depende de una reparación.",
+              "en": "The title belongs in head. The parser may move it, but the markup no longer expresses intent and the result depends on a repair."
+            }
+          },
+          {
+            "bad": "<meta name=\"viewport\" content=\"width=1024\">",
+            "good": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "why": {
+              "es": "Forzar un ancho de escritorio en móvil obliga a ampliar y desplazar. El ancho del dispositivo es la base de un diseño responsive.",
+              "en": "Forcing a desktop width on mobile forces zooming and panning. Device width is the basis of responsive design."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Dónde debe vivir el título que aparece en la pestaña?",
+              "en": "Where should the title shown in the tab live?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "En `<head>`, dentro de `<title>`.",
+                  "en": "In `<head>`, inside `<title>`."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "En `<body>`, como `<h1>`.",
+                  "en": "In `<body>`, as `<h1>`."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "En un `<div>` con clase titulo.",
+                  "en": "In a `<div>` with class title."
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "es": "En el pie de página.",
+                  "en": "In the footer."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El título del documento es `title` dentro de `head`. El `h1` es el encabezado visible del contenido.",
+              "en": "The document title is `title` inside `head`. The `h1` is the visible content heading."
+            }
+          },
+          {
+            "id": "kc2",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Para qué sirve `meta charset=\"utf-8\"`?",
+              "en": "What is `meta charset=\"utf-8\"` for?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Para declarar cómo interpretar los caracteres.",
+                  "en": "To declare how to interpret characters."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Para cargar una fuente tipográfica.",
+                  "en": "To load a font."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Para definir el idioma del texto.",
+                  "en": "To define the text language."
+                }
+              },
+              {
+                "id": "d",
+                "text": {
+                  "es": "Para crear una tabla.",
+                  "en": "To create a table."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "La codificación indica cómo se convierten bytes a caracteres. El idioma se declara con `lang`.",
+              "en": "Encoding indicates how bytes become characters. Language is declared with `lang`."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m02-01",
+          "ex-m02-02",
+          "ex-m02-03"
+        ],
+        "relatedLessonIds": [
+          "m01-l01",
+          "m01-l03"
+        ],
+        "references": [
+          "head",
+          "title",
+          "meta",
+          "html",
+          "body"
+        ],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document-metadata",
+            "the-title-element",
+            "character-encoding"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m02-l02",
+        "moduleId": "m02",
+        "order": 2,
+        "title": {
+          "es": "El esqueleto: html, head y body",
+          "en": "The skeleton: html, head, and body"
+        },
+        "summary": {
+          "es": "La raíz del documento y sus dos zonas: metadatos y contenido visible.",
+          "en": "The document root and its two zones: metadata and visible content."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m02-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Situar html, head y body en una jerarquía correcta.",
+            "en": "Place html, head, and body in the correct hierarchy."
+          },
+          {
+            "es": "Explicar por qué head va antes que el contenido visible.",
+            "en": "Explain why head comes before visible content."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`html` es la raíz. Dentro viven `head`, con información sobre la página, y `body`, con lo que se muestra. Un documento completo tiene un solo `html`, un solo `head` y un solo `body`.\n\nEl parser puede reparar omisiones, pero no debes depender de ello: el DOM reparado puede no coincidir con tu intención. Escribe la jerarquía de forma explícita.",
+              "en": "`html` is the root. Inside live `head`, with information about the page, and `body`, with what is displayed. A complete document has one `html`, one `head`, and one `body`.\n\nThe parser can repair omissions, but you should not rely on that: the repaired DOM may not match your intent. Write the hierarchy explicitly."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Mi página</title>\n  </head>\n  <body>\n    <h1>Contenido visible</h1>\n  </body>\n</html>",
+            "caption": {
+              "es": "La raíz contiene head y body; head aparece antes.",
+              "en": "The root contains head and body; head comes first."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No pongas contenido visible dentro de `head` ni metadatos dentro de `body`.",
+              "en": "Do not put visible content inside `head` or metadata inside `body`."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Hay un solo `html`, `head` y `body`.",
+                "`head` aparece antes que `body`.",
+                "El contenido visible está dentro de `body`."
+              ],
+              "en": [
+                "There is one `html`, `head`, and `body`.",
+                "`head` appears before `body`.",
+                "Visible content is inside `body`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m02-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`html` es la raíz del documento.",
+            "`head` contiene metadatos; `body`, contenido visible.",
+            "La estructura explícita evita depender de reparaciones."
+          ],
+          "en": [
+            "`html` is the document root.",
+            "`head` holds metadata; `body`, visible content.",
+            "Explicit structure avoids relying on repairs."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<body><title>Mi página</title></body>",
+            "good": "<head><title>Mi página</title></head>",
+            "why": {
+              "es": "El título es un metadato y pertenece a head.",
+              "en": "The title is metadata and belongs in head."
+            }
+          },
+          {
+            "bad": "<html><body><head>...</head>...</body></html>",
+            "good": "<html><head>...</head><body>...</body></html>",
+            "why": {
+              "es": "head debe preceder a body en la estructura del documento.",
+              "en": "head must precede body in the document structure."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Dónde vive el contenido visible?",
+              "en": "Where does visible content live?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "En head",
+                  "en": "In head"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "En body",
+                  "en": "In body"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Fuera de html",
+                  "en": "Outside html"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "body contiene lo que se muestra; head contiene metadatos.",
+              "en": "body holds what is displayed; head holds metadata."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m02-04",
+          "ex-m02-05",
+          "ex-m02-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m02-l03",
+        "moduleId": "m02",
+        "order": 3,
+        "title": {
+          "es": "Doctype, idioma y dirección",
+          "en": "Doctype, language, and direction"
+        },
+        "summary": {
+          "es": "Cómo declarar el modo estándar, el idioma principal y la dirección del texto.",
+          "en": "How to declare standards mode, the main language, and text direction."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m02-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Escribir un doctype correcto y explicar su función.",
+            "en": "Write a correct doctype and explain its role."
+          },
+          {
+            "es": "Usar lang y dir para idioma y dirección.",
+            "en": "Use lang and dir for language and direction."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "La primera línea `<!DOCTYPE html>` activa el modo estándar. No es una etiqueta visible: es una declaración para el parser.\n\n`lang` en `html` declara el idioma principal y ayuda a lectores de pantalla, traducción y búsqueda. `dir` indica la dirección; `ltr` es izquierda a derecha y `rtl` derecha a izquierda. Puedes cambiar el idioma de un fragmento con `lang` en un elemento interior.",
+              "en": "The first line `<!DOCTYPE html>` activates standards mode. It is not a visible tag: it is a declaration for the parser.\n\n`lang` on `html` declares the main language and helps screen readers, translation, and search. `dir` indicates direction; `ltr` is left-to-right and `rtl` right-to-left. You can change the language of a fragment with `lang` on an inner element."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<!DOCTYPE html>\n<html lang=\"es\" dir=\"ltr\">\n  <head><meta charset=\"utf-8\"><title>Idioma</title></head>\n  <body>\n    <p>Texto principal en español.</p>\n    <p lang=\"en\">This sentence is in English.</p>\n  </body>\n</html>",
+            "caption": {
+              "es": "El doctype no es una etiqueta; lang y dir sí son atributos.",
+              "en": "The doctype is not a tag; lang and dir are attributes."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "El idioma del contenido no es lo mismo que el idioma de la interfaz.",
+              "en": "The content language is not the same as the interface language."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El doctype está en la primera línea.",
+                "`html` declara un `lang` válido.",
+                "`dir` se usa solo cuando aporta información."
+              ],
+              "en": [
+                "The doctype is on the first line.",
+                "`html` declares a valid `lang`.",
+                "`dir` is used only when it adds information."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m02-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El doctype activa el modo estándar.",
+            "lang describe el idioma del contenido.",
+            "dir describe la dirección del texto."
+          ],
+          "en": [
+            "The doctype activates standards mode.",
+            "lang describes the content language.",
+            "dir describes text direction."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<!DOCTYPE HTML5>",
+            "good": "<!DOCTYPE html>",
+            "why": {
+              "es": "La forma correcta y portable es `<!DOCTYPE html>`.",
+              "en": "The correct, portable form is `<!DOCTYPE html>`."
+            }
+          },
+          {
+            "bad": "<html lang=\"español\">",
+            "good": "<html lang=\"es\">",
+            "why": {
+              "es": "lang usa etiquetas de idioma, no el nombre del idioma.",
+              "en": "lang uses language tags, not the language name."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo declara el idioma principal?",
+              "en": "Which attribute declares the main language?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "dir",
+                  "en": "dir"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "lang",
+                  "en": "lang"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "charset",
+                  "en": "charset"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "lang declara el idioma; dir declara la dirección.",
+              "en": "lang declares language; dir declares direction."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m02-07",
+          "ex-m02-08",
+          "ex-m02-09"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m02-l04",
+        "moduleId": "m02",
+        "order": 4,
+        "title": {
+          "es": "Viewport, descripción y recursos",
+          "en": "Viewport, description, and resources"
+        },
+        "summary": {
+          "es": "Metadatos que preparan la vista móvil, la vista previa y los recursos locales.",
+          "en": "Metadata that prepares the mobile view, previews, and local resources."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m02-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Configurar viewport y descripción con intención.",
+            "en": "Configure viewport and description intentionally."
+          },
+          {
+            "es": "Reconocer metadatos que no deben usarse como decoración.",
+            "en": "Recognize metadata that should not be used as decoration."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "El viewport indica al navegador móvil cómo escalar la página. `width=device-width` usa el ancho del dispositivo y evita una versión de escritorio encogida.\n\nLa descripción (`meta name=\"description\"`) puede aparecer en resultados de búsqueda y vistas previas. Debe resumir la página de forma específica. Los recursos locales se enlazan desde head, pero el simulador no carga recursos externos.",
+              "en": "The viewport tells the mobile browser how to scale the page. `width=device-width` uses the device width and avoids a shrunken desktop version.\n\nThe description (`meta name=\"description\"`) may appear in search results and previews. It should summarize the page specifically. Local resources are linked from head, but the simulator does not load external resources."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Mi página</title>\n  <meta name=\"description\" content=\"Una guía breve para escribir HTML claro y accesible.\">\n</head>",
+            "caption": {
+              "es": "Codificación, viewport, título y descripción trabajan juntos.",
+              "en": "Encoding, viewport, title, and description work together."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Una descripción útil no es una lista de palabras clave.",
+              "en": "A useful description is not a list of keywords."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El viewport incluye `width=device-width`.",
+                "La descripción es breve y específica.",
+                "No hay recursos remotos obligatorios."
+              ],
+              "en": [
+                "The viewport includes `width=device-width`.",
+                "The description is short and specific.",
+                "There are no required remote resources."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m02-10"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El viewport prepara la experiencia móvil.",
+            "La descripción se escribe para personas, no para rellenar.",
+            "Los metadatos viven en head."
+          ],
+          "en": [
+            "The viewport prepares the mobile experience.",
+            "The description is written for people, not for stuffing.",
+            "Metadata lives in head."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<meta name=\"viewport\" content=\"width=1024\">",
+            "good": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "why": {
+              "es": "Un ancho fijo no se adapta al dispositivo.",
+              "en": "A fixed width does not adapt to the device."
+            }
+          },
+          {
+            "bad": "<meta name=\"description\" content=\"HTML HTML HTML\">",
+            "good": "<meta name=\"description\" content=\"Ejercicios breves para aprender estructura HTML.\">",
+            "why": {
+              "es": "La repetición no describe la página.",
+              "en": "Repetition does not describe the page."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué valor permite que el viewport use el ancho del dispositivo?",
+              "en": "Which value lets the viewport use the device width?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "width=1024",
+                  "en": "width=1024"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "width=device-width",
+                  "en": "width=device-width"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "width=auto",
+                  "en": "width=auto"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "width=device-width adapta la página al ancho real del dispositivo.",
+              "en": "width=device-width adapts the page to the real device width."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m02-10",
+          "ex-m02-11",
+          "ex-m02-12"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

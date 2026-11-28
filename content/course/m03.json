@@ -1,0 +1,752 @@
+{
+  "module": {
+    "id": "m03",
+    "number": 3,
+    "title": {
+      "es": "Elementos, etiquetas y anidamiento",
+      "en": "Elements, tags, and nesting"
+    },
+    "summary": {
+      "es": "Las piezas del marcado: etiquetas, atributos, contenido y relaciones padre-hijo.",
+      "en": "The pieces of markup: tags, attributes, content, and parent-child relationships."
+    },
+    "lessons": [
+      {
+        "id": "m03-l01",
+        "moduleId": "m03",
+        "order": 1,
+        "title": {
+          "es": "Anatomía de una etiqueta",
+          "en": "Anatomy of a tag"
+        },
+        "summary": {
+          "es": "Apertura, cierre, nombre y atributos: las piezas mínimas del marcado.",
+          "en": "Opening, closing, name, and attributes: the minimal pieces of markup."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m02-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Identificar las partes de una etiqueta.",
+            "en": "Identify the parts of a tag."
+          },
+          {
+            "es": "Escribir apertura y cierre correctamente.",
+            "en": "Write opening and closing tags correctly."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Una etiqueta de apertura empieza con `<`, el nombre del elemento y termina con `>`. La de cierre añade `/` antes del nombre. El contenido vive entre ambas.\n\nLos nombres de elementos no distinguen mayúsculas en HTML, pero la convención es minúsculas. Un error de cierre puede cambiar todo el árbol.",
+              "en": "An opening tag starts with `<`, the element name, and ends with `>`. The closing tag adds `/` before the name. Content lives between them.\n\nElement names are case-insensitive in HTML, but the convention is lowercase. A closing mistake can change the whole tree."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<p class=\"nota\">Texto dentro del párrafo.</p>",
+            "caption": {
+              "es": "Apertura, atributo, contenido y cierre.",
+              "en": "Opening, attribute, content, and closing."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Una etiqueta no es lo mismo que un elemento: el elemento incluye apertura, contenido y cierre.",
+              "en": "A tag is not the same as an element: the element includes opening, content, and closing."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El nombre está en minúsculas.",
+                "La apertura y el cierre coinciden.",
+                "El contenido está dentro."
+              ],
+              "en": [
+                "The name is lowercase.",
+                "Opening and closing match.",
+                "Content is inside."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m03-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Las etiquetas delimitan elementos.",
+            "El cierre debe coincidir.",
+            "La convención es minúsculas."
+          ],
+          "en": [
+            "Tags delimit elements.",
+            "Closing must match.",
+            "The convention is lowercase."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<p>Hola</P>",
+            "good": "<p>Hola</p>",
+            "why": {
+              "es": "Aunque HTML tolere mayúsculas, la convención y la legibilidad piden minúsculas.",
+              "en": "Although HTML tolerates uppercase, convention and readability call for lowercase."
+            }
+          },
+          {
+            "bad": "<p>Hola",
+            "good": "<p>Hola</p>",
+            "why": {
+              "es": "Sin cierre, el parser debe reparar el marcado.",
+              "en": "Without a closing tag, the parser must repair the markup."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué etiqueta cierra un párrafo?",
+              "en": "Which tag closes a paragraph?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "<p>",
+                  "en": "<p>"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "</p>",
+                  "en": "</p>"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "<\\p>",
+                  "en": "<\\p>"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "La barra inicial indica cierre.",
+              "en": "The leading slash indicates closing."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m03-01",
+          "ex-m03-02",
+          "ex-m03-03"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m03-l02",
+        "moduleId": "m03",
+        "order": 2,
+        "title": {
+          "es": "Atributos, valores y comillas",
+          "en": "Attributes, values, and quotes"
+        },
+        "summary": {
+          "es": "Cómo añadir información adicional a un elemento sin romper su sintaxis.",
+          "en": "How to add extra information to an element without breaking its syntax."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m03-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Escribir atributos con nombre y valor.",
+            "en": "Write attributes with name and value."
+          },
+          {
+            "es": "Distinguir atributos booleanos.",
+            "en": "Distinguish boolean attributes."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Un atributo aparece dentro de la etiqueta de apertura con la forma `nombre=\"valor\"`. El nombre no lleva espacios; el valor se cita para evitar ambigüedades.\n\nAlgunos atributos son booleanos: su presencia activa el comportamiento y no necesitan valor. `disabled`, `required` y `checked` son ejemplos.",
+              "en": "An attribute appears inside the opening tag as `name=\"value\"`. The name has no spaces; the value is quoted to avoid ambiguity.\n\nSome attributes are boolean: their presence enables the behavior and they do not need a value. `disabled`, `required`, and `checked` are examples."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<input type=\"text\" name=\"nombre\" required>\n<button type=\"submit\" disabled>Enviar</button>",
+            "caption": {
+              "es": "Atributos con valor y atributos booleanos.",
+              "en": "Valued attributes and boolean attributes."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No inventes atributos: si no existe en el estándar, no funciona.",
+              "en": "Do not invent attributes: if it is not in the standard, it does not work."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Los nombres están en minúsculas.",
+                "Los valores con espacios usan comillas.",
+                "Los booleanos no llevan `=\"true\"` por costumbre."
+              ],
+              "en": [
+                "Names are lowercase.",
+                "Values with spaces use quotes.",
+                "Booleans do not use `=\"true\"` by convention."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m03-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Los atributos viven en la apertura.",
+            "Las comillas evitan ambigüedad.",
+            "Los booleanos se activan por presencia."
+          ],
+          "en": [
+            "Attributes live in the opening tag.",
+            "Quotes avoid ambiguity.",
+            "Booleans activate by presence."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<img src=mi foto.png alt=\"Foto\">",
+            "good": "<img src=\"mi-foto.png\" alt=\"Foto\">",
+            "why": {
+              "es": "Un valor con espacios necesita comillas.",
+              "en": "A value with spaces needs quotes."
+            }
+          },
+          {
+            "bad": "<button disabled=\"false\">",
+            "good": "<button disabled>",
+            "why": {
+              "es": "Un atributo booleano se activa por presencia; `disabled=\"false\"` sigue deshabilitado.",
+              "en": "A boolean attribute activates by presence; `disabled=\"false\"` is still disabled."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Cómo se escribe un atributo booleano activo?",
+              "en": "How do you write an active boolean attribute?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "disabled=\"true\"",
+                  "en": "disabled=\"true\""
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "disabled",
+                  "en": "disabled"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "disabled=false",
+                  "en": "disabled=false"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "La presencia activa el atributo.",
+              "en": "Presence activates the attribute."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m03-04",
+          "ex-m03-05",
+          "ex-m03-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m03-l03",
+        "moduleId": "m03",
+        "order": 3,
+        "title": {
+          "es": "Anidamiento: padre, hijo y contenido",
+          "en": "Nesting: parent, child, and content"
+        },
+        "summary": {
+          "es": "Cómo construir un árbol válido y evitar cruces de etiquetas.",
+          "en": "How to build a valid tree and avoid crossed tags."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m03-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Anidar elementos sin cruzar cierres.",
+            "en": "Nest elements without crossing closings."
+          },
+          {
+            "es": "Elegir un padre semánticamente adecuado.",
+            "en": "Choose a semantically appropriate parent."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "El HTML válido forma un árbol: cada hijo se cierra antes que su padre. Cruzar etiquetas produce un DOM distinto al que escribiste.\n\nEl modelo de contenido importa: un `li` pertenece a una lista; un `td`, a una fila de tabla. El navegador puede reparar, pero la semántica se pierde.",
+              "en": "Valid HTML forms a tree: every child closes before its parent. Crossing tags produces a DOM different from what you wrote.\n\nThe content model matters: an `li` belongs in a list; a `td`, in a table row. The browser can repair errors, but meaning is lost."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<ul>\n  <li>Primero</li>\n  <li>Segundo</li>\n</ul>",
+            "caption": {
+              "es": "Los li son hijos directos de ul.",
+              "en": "The li elements are direct children of ul."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Abre y cierra en orden de pila: lo último abierto se cierra primero.",
+              "en": "Open and close like a stack: the last opened closes first."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "No hay cierres cruzados.",
+                "Cada hijo tiene un padre válido.",
+                "El orden refleja el contenido."
+              ],
+              "en": [
+                "There are no crossed closings.",
+                "Each child has a valid parent.",
+                "Order reflects the content."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m03-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El marcado válido forma un árbol.",
+            "El cierre respeta la pila.",
+            "El padre debe ser válido para el hijo."
+          ],
+          "en": [
+            "Valid markup forms a tree.",
+            "Closing follows the stack.",
+            "The parent must be valid for the child."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<p><strong>Hola</p></strong>",
+            "good": "<p><strong>Hola</strong></p>",
+            "why": {
+              "es": "El cierre de strong debe ocurrir antes del de p.",
+              "en": "strong must close before p."
+            }
+          },
+          {
+            "bad": "<ul><div>Elemento</div></ul>",
+            "good": "<ul><li>Elemento</li></ul>",
+            "why": {
+              "es": "Una lista contiene elementos de lista, no divs.",
+              "en": "A list contains list items, not divs."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento debe ser hijo directo de ul?",
+              "en": "Which element should be a direct child of ul?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "div",
+                  "en": "div"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "li",
+                  "en": "li"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "p",
+                  "en": "p"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "ul agrupa elementos li.",
+              "en": "ul groups li elements."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m03-07",
+          "ex-m03-08",
+          "ex-m03-09"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m03-l04",
+        "moduleId": "m03",
+        "order": 4,
+        "title": {
+          "es": "Elementos vacíos y errores comunes",
+          "en": "Void elements and common errors"
+        },
+        "summary": {
+          "es": "Qué elementos no tienen cierre y cómo reconocer marcado roto.",
+          "en": "Which elements have no closing tag and how to spot broken markup."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m03-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Reconocer elementos vacíos.",
+            "en": "Recognize void elements."
+          },
+          {
+            "es": "Corregir errores de anidamiento y cierres.",
+            "en": "Fix nesting and closing errors."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Elementos como `img`, `br`, `hr`, `input`, `meta`, `link` y `source` son vacíos: no tienen contenido ni etiqueta de cierre. En HTML moderno se escriben `<img>` o `<img />`; la barra no es necesaria.\n\nLos errores de cierre suelen pasar desapercibidos porque el navegador repara. Usa el panel de avisos y comprueba el DOM para detectarlos.",
+              "en": "Elements such as `img`, `br`, `hr`, `input`, `meta`, `link`, and `source` are void: they have no content or closing tag. In modern HTML write `<img>` or `<img />`; the slash is optional.\n\nClosing errors often go unnoticed because the browser repairs them. Use the warnings panel and inspect the DOM to catch them."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<img src=\"foto.svg\" alt=\"Una flor\">\n<br>\n<hr>\n<input type=\"text\" name=\"nombre\">",
+            "caption": {
+              "es": "Los elementos vacíos no llevan contenido.",
+              "en": "Void elements have no content."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No cierres un elemento vacío con `</img>`: no existe.",
+              "en": "Do not close a void element with `</img>`: it does not exist."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Los vacíos no tienen cierre.",
+                "Los no vacíos sí lo tienen.",
+                "No hay etiquetas obsoletas."
+              ],
+              "en": [
+                "Void elements have no closing tag.",
+                "Non-void elements do have one.",
+                "No obsolete tags are used."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m03-10"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Los vacíos no tienen contenido.",
+            "La barra final es opcional.",
+            "La reparación del parser no sustituye la corrección."
+          ],
+          "en": [
+            "Void elements have no content.",
+            "The trailing slash is optional.",
+            "Parser repair is no substitute for correctness."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<img src=\"x\" alt=\"x\"></img>",
+            "good": "<img src=\"x\" alt=\"x\">",
+            "why": {
+              "es": "img es vacío y no tiene cierre.",
+              "en": "img is void and has no closing tag."
+            }
+          },
+          {
+            "bad": "<div><p>Texto</div>",
+            "good": "<div><p>Texto</p></div>",
+            "why": {
+              "es": "El párrafo debe cerrarse antes del div.",
+              "en": "The paragraph must close before the div."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Cuál es un elemento vacío?",
+              "en": "Which is a void element?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "img",
+                  "en": "img"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "p",
+                  "en": "p"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "section",
+                  "en": "section"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "img no tiene contenido ni cierre.",
+              "en": "img has no content or closing tag."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m03-10",
+          "ex-m03-11",
+          "ex-m03-12"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

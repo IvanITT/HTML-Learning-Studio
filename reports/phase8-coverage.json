@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-11-27T09:10:03.919Z",
+  "contentVersion": "0.8.0-phase8",
+  "phase": 8,
+  "totals": {
+    "modules": 20,
+    "lessons": 69,
+    "exercises": 214,
+    "requirements": 638,
+    "reference": 190
+  },
+  "byModule": {
+    "m01": {
+      "title": "Primeros pasos",
+      "lessons": 3,
+      "exercises": 10
+    },
+    "m02": {
+      "title": "El documento y sus metadatos",
+      "lessons": 4,
+      "exercises": 12
+    },
+    "m03": {
+      "title": "Elementos, etiquetas y anidamiento",
+      "lessons": 4,
+      "exercises": 12
+    },
+    "m04": {
+      "title": "Texto, encabezados y citas",
+      "lessons": 5,
+      "exercises": 14
+    },
+    "m05": {
+      "title": "Listas y enlaces",
+      "lessons": 4,
+      "exercises": 12
+    },
+    "m06": {
+      "title": "Imágenes y texto alternativo",
+      "lessons": 3,
+      "exercises": 10
+    },
+    "m07": {
+      "title": "Audio, vídeo y contenido incrustado",
+      "lessons": 4,
+      "exercises": 12
+    },
+    "m08": {
+      "title": "Estructura semántica y landmarks",
+      "lessons": 4,
+      "exercises": 12
+    },
+    "m09": {
+      "title": "Tablas de datos",
+      "lessons": 4,
+      "exercises": 12
+    },
+    "m10": {
+      "title": "Formularios y controles",
+      "lessons": 6,
+      "exercises": 16
+    },
+    "m11": {
+      "title": "Validación y etiquetas accesibles",
+      "lessons": 3,
+      "exercises": 10
+    },
+    "m12": {
+      "title": "Metadatos, título y presencia en buscadores",
+      "lessons": 3,
+      "exercises": 10
+    },
+    "m13": {
+      "title": "Atributos globales",
+      "lessons": 3,
+      "exercises": 10
+    },
+    "m14": {
+      "title": "Elementos interactivos",
+      "lessons": 4,
+      "exercises": 10
+    },
+    "m15": {
+      "title": "Fundamentos de accesibilidad",
+      "lessons": 4,
+      "exercises": 12
+    },
+    "m16": {
+      "title": "Análisis y errores del HTML",
+      "lessons": 3,
+      "exercises": 10
+    },
+    "m17": {
+      "title": "Elementos obsoletos y reemplazos",
+      "lessons": 2,
+      "exercises": 8
+    },
+    "m18": {
+      "title": "Construir páginas completas",
+      "lessons": 3,
+      "exercises": 10
+    },
+    "m19": {
+      "title": "Mini-proyectos de varias páginas",
+      "lessons": 2,
+      "exercises": 8
+    },
+    "m20": {
+      "title": "Proyecto final",
+      "lessons": 1,
+      "exercises": 4
+    }
+  },
+  "byType": {
+    "build": 164,
+    "fix": 29,
+    "complete": 13,
+    "review": 8
+  },
+  "byDifficulty": {
+    "1": 153,
+    "2": 24,
+    "3": 30,
+    "4": 7
+  },
+  "gate": {
+    "exercisesTarget": 214,
+    "exercisesAuthored": 214,
+    "passes200Plus": true,
+    "reaches214": true
+  }
+}

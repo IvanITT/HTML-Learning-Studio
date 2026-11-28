@@ -1,0 +1,1362 @@
+{
+  "moduleId": "m01",
+  "exercises": [
+    {
+      "id": "ex-m01-01",
+      "moduleId": "m01",
+      "lessonId": "m01-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Tu primera página: una mini biografía",
+        "en": "Your first page: a mini bio"
+      },
+      "brief": {
+        "es": "Convierte estas notas sueltas en un documento HTML completo, válido y comprensible. Es tu primera página real.",
+        "en": "Turn these loose notes into a complete, valid, understandable HTML document. You can keep the Spanish sample or write the bio in English and update lang accordingly."
+      },
+      "task": {
+        "es": [
+          "Añade la declaración `<!DOCTYPE html>` y el atributo `lang` en `<html>`.",
+          "Completa `<head>` con un `title` descriptivo y `<meta charset=\"utf-8\">`.",
+          "Deja un solo `h1` con el nombre y un párrafo de al menos 25 caracteres.",
+          "Marca énfasis con `<strong>` y `<em>` dentro del párrafo.",
+          "No uses etiquetas obsoletas como `font`, `center` o `marquee`."
+        ],
+        "en": [
+          "Add the `<!DOCTYPE html>` declaration and a `lang` attribute on `<html>`.",
+          "Complete `<head>` with a descriptive `title` and `<meta charset=\"utf-8\">`.",
+          "Keep a single `h1` with the name and a paragraph of at least 25 characters.",
+          "Add emphasis with `<strong>` and `<em>` inside the paragraph.",
+          "Do not use obsolete tags such as `font`, `center`, or `marquee`."
+        ]
+      },
+      "starter": "<html>\n  <head>\n    <meta charset=\"utf-8\">\n  </head>\n  <body>\n    <h1>Ada Lovelace</h1>\n    <p>Escribió el primer algoritmo pensado para una máquina.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "message": {
+            "es": "Falta la declaración `<!DOCTYPE html>` al inicio del documento.",
+            "en": "The `<!DOCTYPE html>` declaration is missing at the start of the document."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks y aplicar reglas de diseño antiguas.",
+            "en": "Without a doctype, the browser may trigger quirks mode and apply old layout rules."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` como primera línea, antes de `<html>`.",
+            "en": "Add `<!DOCTYPE html>` as the first line, before `<html>`."
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "html",
+            "name": "lang",
+            "minCount": 1,
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9-]+)*$"
+          },
+          "message": {
+            "es": "El elemento `<html>` no declara un idioma válido con `lang`.",
+            "en": "The `<html>` element does not declare a valid language with `lang`."
+          },
+          "why": {
+            "es": "`lang` ayuda a los lectores de pantalla a pronunciar el texto y permite ofrecer traducción.",
+            "en": "`lang` helps screen readers pronounce the text and enables translation features."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `<html>` (o el idioma que uses).",
+            "en": "Add `lang=\"es\"` to the `<html>` element (or the language you use)."
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 5
+          },
+          "message": {
+            "es": "Falta un `<title>` descriptivo en `<head>`.",
+            "en": "A descriptive `<title>` is missing inside `<head>`."
+          },
+          "why": {
+            "es": "El título identifica la página en la pestaña, el historial y los resultados de búsqueda.",
+            "en": "The title identifies the page in the tab, history, and search results."
+          },
+          "hint": {
+            "es": "Añade `<title>Ada Lovelace · Mini biografía</title>` dentro de `<head>`.",
+            "en": "Add `<title>Ada Lovelace · Mini bio</title>` inside `<head>`."
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[charset]",
+            "name": "charset",
+            "equals": "utf-8",
+            "ignoreCase": true,
+            "minCount": 1
+          },
+          "message": {
+            "es": "Falta `<meta charset=\"utf-8\">` o su valor no es UTF-8.",
+            "en": "`<meta charset=\"utf-8\">` is missing or its value is not UTF-8."
+          },
+          "why": {
+            "es": "La codificación correcta garantiza que acentos, eñes y otros caracteres se muestren bien.",
+            "en": "The correct encoding ensures accents and other characters render properly."
+          },
+          "hint": {
+            "es": "Dentro de `<head>`, añade `<meta charset=\"utf-8\">`.",
+            "en": "Inside `<head>`, add `<meta charset=\"utf-8\">`."
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          }
+        },
+        {
+          "id": "r5",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "h1",
+            "min": 1,
+            "max": 1
+          },
+          "message": {
+            "es": "Debe haber exactamente un `<h1>` que encabece la página.",
+            "en": "There must be exactly one `<h1>` heading the page."
+          },
+          "why": {
+            "es": "Un único encabezado principal da a la página una estructura clara para todos.",
+            "en": "A single main heading gives the page a clear structure for everyone."
+          },
+          "hint": {
+            "es": "Deja un solo `<h1>` con el nombre de la persona.",
+            "en": "Keep a single `<h1>` with the person's name."
+          },
+          "label": {
+            "es": "Un único h1",
+            "en": "Single h1"
+          }
+        },
+        {
+          "id": "r6",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 2
+          },
+          "message": {
+            "es": "El `<h1>` está vacío o no contiene un nombre legible.",
+            "en": "The `<h1>` is empty or does not contain a readable name."
+          },
+          "why": {
+            "es": "Un encabezado sin texto no comunica nada y dificulta la navegación.",
+            "en": "A heading with no text communicates nothing and makes navigation harder."
+          },
+          "hint": {
+            "es": "Escribe el nombre dentro de `<h1>…</h1>`.",
+            "en": "Write the name inside `<h1>…</h1>`."
+          },
+          "label": {
+            "es": "h1 con texto",
+            "en": "h1 with text"
+          }
+        },
+        {
+          "id": "r7",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 25
+          },
+          "message": {
+            "es": "El párrafo no contiene al menos 25 caracteres de texto.",
+            "en": "The paragraph does not contain at least 25 characters of text."
+          },
+          "why": {
+            "es": "Un párrafo real permite explicar quién es la persona y por qué importa.",
+            "en": "A real paragraph lets you explain who the person is and why they matter."
+          },
+          "hint": {
+            "es": "Amplía el párrafo con una frase completa sobre la persona.",
+            "en": "Expand the paragraph with a complete sentence about the person."
+          },
+          "label": {
+            "es": "Párrafo con contenido",
+            "en": "Paragraph with content"
+          }
+        },
+        {
+          "id": "r8",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "strong",
+            "minLength": 1
+          },
+          "message": {
+            "es": "Falta al menos un `<strong>` con texto para marcar énfasis importante.",
+            "en": "At least one `<strong>` with text is missing for important emphasis."
+          },
+          "why": {
+            "es": "`strong` aporta importancia semántica, no solo negrita. Los lectores de pantalla pueden anunciarlo.",
+            "en": "`strong` conveys semantic importance, not just bold text. Screen readers can announce it."
+          },
+          "hint": {
+            "es": "Envuelve una expresión clave del párrafo en `<strong>…</strong>`.",
+            "en": "Wrap a key phrase in the paragraph with `<strong>…</strong>`."
+          },
+          "label": {
+            "es": "Énfasis con strong",
+            "en": "Strong emphasis"
+          }
+        },
+        {
+          "id": "r9",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "em",
+            "minLength": 1
+          },
+          "message": {
+            "es": "Falta al menos un `<em>` con texto para marcar énfasis.",
+            "en": "At least one `<em>` with text is missing for emphasis."
+          },
+          "why": {
+            "es": "`em` cambia el énfasis del significado; no es solo cursiva decorativa.",
+            "en": "`em` changes the emphasis of meaning; it is not just decorative italics."
+          },
+          "hint": {
+            "es": "Marca una palabra con `<em>…</em>` dentro del párrafo.",
+            "en": "Mark a word with `<em>…</em>` inside the paragraph."
+          },
+          "label": {
+            "es": "Énfasis con em",
+            "en": "Emphasis with em"
+          }
+        },
+        {
+          "id": "r10",
+          "required": true,
+          "check": {
+            "type": "element.absent",
+            "selector": "font, center, marquee, big, strike, tt"
+          },
+          "message": {
+            "es": "Se han usado etiquetas obsoletas (`font`, `center`, `marquee`…).",
+            "en": "Obsolete tags were used (`font`, `center`, `marquee`, and similar)."
+          },
+          "why": {
+            "es": "Esas etiquetas ya no describen significado y tienen reemplazos modernos con HTML y CSS.",
+            "en": "Those tags no longer describe meaning and have modern HTML and CSS replacements."
+          },
+          "hint": {
+            "es": "Elimina esas etiquetas y usa elementos semánticos como `h1`, `p`, `strong` y `em`.",
+            "en": "Remove those tags and use semantic elements such as `h1`, `p`, `strong`, and `em`."
+          },
+          "label": {
+            "es": "Sin etiquetas obsoletas",
+            "en": "No obsolete tags"
+          }
+        },
+        {
+          "id": "r11",
+          "required": false,
+          "check": {
+            "type": "element.uniqueIds"
+          },
+          "message": {
+            "es": "Hay valores de `id` repetidos en el documento.",
+            "en": "The document contains duplicate `id` values."
+          },
+          "why": {
+            "es": "Los `id` deben ser únicos: enlaces, etiquetas y scripts dependen de ello.",
+            "en": "`id` values must be unique: links, labels, and scripts depend on it."
+          },
+          "hint": {
+            "es": "Revisa que cada `id` aparezca una sola vez.",
+            "en": "Make sure each `id` appears only once."
+          },
+          "label": {
+            "es": "IDs únicos",
+            "en": "Unique ids"
+          }
+        },
+        {
+          "id": "r12",
+          "required": false,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "message": {
+            "es": "Hay etiquetas que parecen no cerrarse correctamente.",
+            "en": "Some tags appear not to close correctly."
+          },
+          "why": {
+            "es": "Aunque el navegador repara errores, un marcado equilibrado produce un DOM predecible.",
+            "en": "Even though browsers repair errors, balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Comprueba que cada etiqueta no vacía tenga su cierre correspondiente.",
+            "en": "Check that every non-void tag has its matching closing tag."
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Mira la primera línea y el elemento raíz: faltan dos datos estructurales.",
+          "en": "Look at the first line and the root element: two structural pieces are missing."
+        },
+        {
+          "es": "Dentro de `<head>` deben estar `meta charset` y un `title`. El título aparece en la pestaña, no en el contenido.",
+          "en": "Inside `<head>` you need `meta charset` and a `title`. The title appears in the tab, not in the content."
+        },
+        {
+          "es": "Añade `<strong>` y `<em>` dentro del párrafo para marcar énfasis semántico, no solo visual.",
+          "en": "Add `<strong>` and `<em>` inside the paragraph to mark semantic emphasis, not just visual emphasis."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento válido y completo. Ya tienes la base de todas las páginas que vas a construir.",
+        "en": "A valid, complete document. You now have the foundation for every page you will build."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Ada Lovelace · Mini biografía</title>\n  </head>\n  <body>\n    <h1>Ada Lovelace</h1>\n    <p>Matemática británica, escribió el <strong>primer algoritmo</strong> pensado para una máquina y soñó con ordenadores que compusieran <em>música</em>.</p>\n  </body>\n</html>",
+      "tags": [
+        "document-structure",
+        "doctype",
+        "lang",
+        "title",
+        "semantics"
+      ],
+      "concepts": [
+        "doctype",
+        "html",
+        "head",
+        "body",
+        "title",
+        "strong",
+        "em"
+      ]
+    },
+    {
+      "id": "ex-m01-02",
+      "moduleId": "m01",
+      "lessonId": "m01-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Doctype e idioma",
+        "en": "Doctype and language"
+      },
+      "brief": {
+        "es": "Empieza un documento válido con las dos declaraciones que el navegador necesita antes de leer el contenido.",
+        "en": "Start a valid document with the two declarations the browser needs before reading content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Declaración de doctype",
+          "Incluye: Idioma del documento"
+        ],
+        "en": [
+          "Include: Doctype declaration",
+          "Include: Document language"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          },
+          "message": {
+            "es": "No se cumple: Declaración de doctype.",
+            "en": "Not met: Doctype declaration."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks.",
+            "en": "Without a doctype, the browser may enter quirks mode."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` en la primera línea.",
+            "en": "Add `<!DOCTYPE html>` on the first line."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.lang",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9-]+)*$"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Declaración de doctype.",
+          "en": "Start with: Doctype declaration."
+        },
+        {
+          "es": "Después revisa: Idioma del documento.",
+          "en": "Then check: Document language."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Doctype e idioma.",
+        "en": "Correct document. You practiced: Doctype and language."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Doctype e idioma</title>\n  </head>\n  <body>\n    <main>\n      <h1>Mi página</h1>\n      <p>Una página válida empieza con intención.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "document-structure",
+        "doctype"
+      ],
+      "concepts": [
+        "doctype",
+        "lang"
+      ]
+    },
+    {
+      "id": "ex-m01-03",
+      "moduleId": "m01",
+      "lessonId": "m01-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Título y codificación",
+        "en": "Title and encoding"
+      },
+      "brief": {
+        "es": "Completa el head para que la pestaña tenga nombre y los acentos se muestren correctamente.",
+        "en": "Complete the head so the tab has a name and accents render correctly."
+      },
+      "task": {
+        "es": [
+          "Incluye: Codificación UTF-8",
+          "Incluye: Título descriptivo"
+        ],
+        "en": [
+          "Include: UTF-8 encoding",
+          "Include: Descriptive title"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Codificación UTF-8.",
+          "en": "Start with: UTF-8 encoding."
+        },
+        {
+          "es": "Después revisa: Título descriptivo.",
+          "en": "Then check: Descriptive title."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Título y codificación.",
+        "en": "Correct document. You practiced: Title and encoding."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Título y codificación</title>\n  </head>\n  <body>\n    <main>\n      <h1>Hola</h1>\n      <p>Una página pequeña pero completa.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "head",
+        "metadata"
+      ],
+      "concepts": [
+        "title",
+        "charset"
+      ]
+    },
+    {
+      "id": "ex-m01-04",
+      "moduleId": "m01",
+      "lessonId": "m01-l02",
+      "order": 4,
+      "type": "fix",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Un DOM predecible",
+        "en": "A predictable DOM"
+      },
+      "brief": {
+        "es": "Corrige el marcado para que el navegador no tenga que adivinar dónde termina cada bloque.",
+        "en": "Fix the markup so the browser does not have to guess where each block ends."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: Elemento main"
+        ],
+        "en": [
+          "Include: Balanced tags",
+          "Include: main element"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <div><p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas equilibradas.",
+          "en": "Start with: Balanced tags."
+        },
+        {
+          "es": "Después revisa: Elemento main.",
+          "en": "Then check: main element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Un DOM predecible.",
+        "en": "Correct document. You practiced: A predictable DOM."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Un DOM predecible</title>\n  </head>\n  <body>\n    <main>\n      <h1>DOM predecible</h1>\n      <p>Las etiquetas se abren y se cierran en orden.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "parser",
+        "nesting"
+      ],
+      "concepts": [
+        "dom",
+        "tagBalance"
+      ]
+    },
+    {
+      "id": "ex-m01-05",
+      "moduleId": "m01",
+      "lessonId": "m01-l02",
+      "order": 5,
+      "type": "fix",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Etiquetas equilibradas",
+        "en": "Balanced tags"
+      },
+      "brief": {
+        "es": "Repara el cierre que falta y conserva el párrafo dentro de su sección.",
+        "en": "Repair the missing closing tag and keep the paragraph inside its section."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: p dentro de section"
+        ],
+        "en": [
+          "Include: Balanced tags",
+          "Include: p inside section"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <div><p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "p",
+            "parentSelector": "section"
+          },
+          "label": {
+            "es": "p dentro de section",
+            "en": "p inside section"
+          },
+          "message": {
+            "es": "No se cumple: p dentro de section.",
+            "en": "Not met: p inside section."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas equilibradas.",
+          "en": "Start with: Balanced tags."
+        },
+        {
+          "es": "Después revisa: p dentro de section.",
+          "en": "Then check: p inside section."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Etiquetas equilibradas.",
+        "en": "Correct document. You practiced: Balanced tags."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Etiquetas equilibradas</title>\n  </head>\n  <body>\n    <section>\n      <h2>Sección</h2>\n      <p>Texto dentro de la sección.</p>\n    </section>\n  </body>\n</html>",
+      "tags": [
+        "parser",
+        "nesting"
+      ],
+      "concepts": [
+        "section",
+        "balance"
+      ]
+    },
+    {
+      "id": "ex-m01-06",
+      "moduleId": "m01",
+      "lessonId": "m01-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Estructura del encabezado",
+        "en": "Heading structure"
+      },
+      "brief": {
+        "es": "Da a la página un título principal y una sección clara sin romper la jerarquía.",
+        "en": "Give the page a main title and a clear section without breaking the hierarchy."
+      },
+      "task": {
+        "es": [
+          "Incluye: Jerarquía de encabezados",
+          "Incluye: Cantidad de h1"
+        ],
+        "en": [
+          "Include: Heading hierarchy",
+          "Include: Count of h1"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "h1",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de h1",
+            "en": "Count of h1"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de h1.",
+            "en": "Not met: Count of h1."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Jerarquía de encabezados.",
+          "en": "Start with: Heading hierarchy."
+        },
+        {
+          "es": "Después revisa: Cantidad de h1.",
+          "en": "Then check: Count of h1."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Estructura del encabezado.",
+        "en": "Correct document. You practiced: Heading structure."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Estructura del encabezado</title>\n  </head>\n  <body>\n    <main>\n      <h1>Guía</h1>\n      <h2>Primera sección</h2>\n      <p>Contenido de la sección.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "headings",
+        "outline"
+      ],
+      "concepts": [
+        "h1",
+        "h2"
+      ]
+    },
+    {
+      "id": "ex-m01-07",
+      "moduleId": "m01",
+      "lessonId": "m01-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Semántica de página",
+        "en": "Page semantics"
+      },
+      "brief": {
+        "es": "Organiza la página con cabecera, contenido principal y pie en lugar de divs genéricos.",
+        "en": "Organize the page with a header, main content, and footer instead of generic divs."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento header",
+          "Incluye: Elemento main",
+          "Incluye: Elemento footer"
+        ],
+        "en": [
+          "Include: header element",
+          "Include: main element",
+          "Include: footer element"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "header"
+          },
+          "label": {
+            "es": "Elemento header",
+            "en": "header element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento header.",
+            "en": "Not met: header element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "footer"
+          },
+          "label": {
+            "es": "Elemento footer",
+            "en": "footer element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento footer.",
+            "en": "Not met: footer element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento header.",
+          "en": "Start with: header element."
+        },
+        {
+          "es": "Después revisa: Elemento main.",
+          "en": "Then check: main element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Semántica de página.",
+        "en": "Correct document. You practiced: Page semantics."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Semántica de página</title>\n  </head>\n  <body>\n    <header>\n      <h1>Mi sitio</h1>\n    </header>\n    <main>\n      <p>Contenido principal.</p>\n    </main>\n    <footer>\n      <p>Pie de página.</p>\n    </footer>\n  </body>\n</html>",
+      "tags": [
+        "semantics",
+        "landmarks"
+      ],
+      "concepts": [
+        "header",
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "id": "ex-m01-08",
+      "moduleId": "m01",
+      "lessonId": "m01-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Un solo h1",
+        "en": "A single h1"
+      },
+      "brief": {
+        "es": "Deja un único encabezado principal con texto legible.",
+        "en": "Keep a single main heading with readable text."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de h1",
+          "Incluye: Texto en h1"
+        ],
+        "en": [
+          "Include: Count of h1",
+          "Include: Text in h1"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "h1",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de h1",
+            "en": "Count of h1"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de h1.",
+            "en": "Not met: Count of h1."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 2
+          },
+          "label": {
+            "es": "Texto en h1",
+            "en": "Text in h1"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h1.",
+            "en": "Not met: Text in h1."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cantidad de h1.",
+          "en": "Start with: Count of h1."
+        },
+        {
+          "es": "Después revisa: Texto en h1.",
+          "en": "Then check: Text in h1."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Un solo h1.",
+        "en": "Correct document. You practiced: A single h1."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Un solo h1</title>\n  </head>\n  <body>\n    <main>\n      <h1>Ada Lovelace</h1>\n      <p>Una página con un encabezado claro.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "headings"
+      ],
+      "concepts": [
+        "h1",
+        "headings"
+      ]
+    },
+    {
+      "id": "ex-m01-09",
+      "moduleId": "m01",
+      "lessonId": "m01-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Énfasis semántico",
+        "en": "Semantic emphasis"
+      },
+      "brief": {
+        "es": "Marca una idea importante y un matiz de significado dentro de un párrafo.",
+        "en": "Mark an important idea and a nuance of meaning inside a paragraph."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto en strong",
+          "Incluye: Texto en em"
+        ],
+        "en": [
+          "Include: Text in strong",
+          "Include: Text in em"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "strong",
+            "minLength": 1
+          },
+          "label": {
+            "es": "Texto en strong",
+            "en": "Text in strong"
+          },
+          "message": {
+            "es": "No se cumple: Texto en strong.",
+            "en": "Not met: Text in strong."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "em",
+            "minLength": 1
+          },
+          "label": {
+            "es": "Texto en em",
+            "en": "Text in em"
+          },
+          "message": {
+            "es": "No se cumple: Texto en em.",
+            "en": "Not met: Text in em."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto en strong.",
+          "en": "Start with: Text in strong."
+        },
+        {
+          "es": "Después revisa: Texto en em.",
+          "en": "Then check: Text in em."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Énfasis semántico.",
+        "en": "Correct document. You practiced: Semantic emphasis."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Énfasis semántico</title>\n  </head>\n  <body>\n    <p>El <strong>primer algoritmo</strong> fue un hito y cambió <em>para siempre</em> la historia.</p>\n  </body>\n</html>",
+      "tags": [
+        "text",
+        "semantics"
+      ],
+      "concepts": [
+        "strong",
+        "em"
+      ]
+    },
+    {
+      "id": "ex-m01-10",
+      "moduleId": "m01",
+      "lessonId": "m01-l03",
+      "order": 10,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Página base completa",
+        "en": "Complete base page"
+      },
+      "brief": {
+        "es": "Reúne doctype, idioma, título, codificación y contenido en un documento coherente.",
+        "en": "Combine doctype, language, title, encoding, and content in a coherent document."
+      },
+      "task": {
+        "es": [
+          "Incluye: Declaración de doctype",
+          "Incluye: Idioma del documento",
+          "Incluye: Título descriptivo",
+          "Incluye: Codificación UTF-8"
+        ],
+        "en": [
+          "Include: Doctype declaration",
+          "Include: Document language",
+          "Include: Descriptive title",
+          "Include: UTF-8 encoding"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          },
+          "message": {
+            "es": "No se cumple: Declaración de doctype.",
+            "en": "Not met: Doctype declaration."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks.",
+            "en": "Without a doctype, the browser may enter quirks mode."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` en la primera línea.",
+            "en": "Add `<!DOCTYPE html>` on the first line."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Declaración de doctype.",
+          "en": "Start with: Doctype declaration."
+        },
+        {
+          "es": "Después revisa: Idioma del documento.",
+          "en": "Then check: Document language."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Página base completa.",
+        "en": "Correct document. You practiced: Complete base page."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página base completa</title>\n  </head>\n  <body>\n    <main>\n      <h1>Mi primera página</h1>\n      <p>El documento ya está completo.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "document-structure"
+      ],
+      "concepts": [
+        "doctype",
+        "html",
+        "head",
+        "body"
+      ]
+    }
+  ]
+}

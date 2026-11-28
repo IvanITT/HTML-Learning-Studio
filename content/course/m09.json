@@ -1,0 +1,752 @@
+{
+  "module": {
+    "id": "m09",
+    "number": 9,
+    "title": {
+      "es": "Tablas de datos",
+      "en": "Data tables"
+    },
+    "summary": {
+      "es": "Construye tablas con caption, filas, celdas y cabeceras que relacionan cada dato con su significado.",
+      "en": "Build tables with caption, rows, cells, and headers that relate each datum to its meaning."
+    },
+    "lessons": [
+      {
+        "id": "m09-l01",
+        "moduleId": "m09",
+        "order": 1,
+        "title": {
+          "es": "Tabla, filas y celdas",
+          "en": "Table, rows, and cells"
+        },
+        "summary": {
+          "es": "El modelo básico de table, tr, td y caption, y por qué no sirve para maquetar.",
+          "en": "The basic table, tr, td, and caption model, and why it is not for layout."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m08-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Construir una tabla con caption y filas.",
+            "en": "Build a table with a caption and rows."
+          },
+          {
+            "es": "Reconocer cuándo una tabla no es la herramienta.",
+            "en": "Recognize when a table is the wrong tool."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Una tabla relaciona datos en dos dimensiones. `table` contiene filas (`tr`); cada fila contiene celdas (`td`). `caption` es el título de la tabla y debe ser el primer hijo.\n\nLa tabla es para datos, no para colocar bloques. Usar tablas para maquetar produce un orden de lectura extraño y dificulta el diseño adaptable. Si no hay relaciones entre filas y columnas, no es una tabla.",
+              "en": "A table relates data in two dimensions. `table` contains rows (`tr`); each row contains cells (`td`). `caption` is the table's title and must be the first child.\n\nTables are for data, not for placing blocks. Using tables for layout produces a strange reading order and makes responsive design harder. If there are no relationships between rows and columns, it is not a table."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<table>\n  <caption>Horario semanal</caption>\n  <tr>\n    <td>Lunes</td>\n    <td>Matemáticas</td>\n  </tr>\n  <tr>\n    <td>Martes</td>\n    <td>Lengua</td>\n  </tr>\n</table>",
+            "caption": {
+              "es": "Un título y dos filas con dos celdas cada una.",
+              "en": "One title and two rows with two cells each."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "`caption` no es un `h1` disfrazado: describe la tabla y se anuncia con ella.",
+              "en": "`caption` is not a disguised `h1`: it describes the table and is announced with it."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "La tabla tiene `caption`.",
+                "Cada fila usa `tr`.",
+                "Las celdas de datos usan `td`."
+              ],
+              "en": [
+                "The table has a `caption`.",
+                "Each row uses `tr`.",
+                "Data cells use `td`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m09-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`table` agrupa filas y celdas.",
+            "`caption` identifica la tabla.",
+            "Las tablas son para datos."
+          ],
+          "en": [
+            "`table` groups rows and cells.",
+            "`caption` identifies the table.",
+            "Tables are for data."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<table><tr><p>Texto</p></tr></table>",
+            "good": "<table><tr><td>Texto</td></tr></table>",
+            "why": {
+              "es": "Una fila contiene celdas, no párrafos.",
+              "en": "A row contains cells, not paragraphs."
+            }
+          },
+          {
+            "bad": "<table><tr><td>Menú</td><td>Contenido</td></tr></table>",
+            "good": "<main><h1>Contenido</h1><p>Texto.</p></main>",
+            "why": {
+              "es": "Una tabla de maquetación falsea las relaciones entre bloques.",
+              "en": "A layout table fakes relationships between blocks."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento da título a una tabla?",
+              "en": "Which element gives a table its title?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "caption",
+                  "en": "caption"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "title",
+                  "en": "title"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "th",
+                  "en": "th"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`caption` describe la tabla y se anuncia con ella.",
+              "en": "`caption` describes the table and is announced with it."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m09-01",
+          "ex-m09-02",
+          "ex-m09-03"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "tables",
+            "table model",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m09-l02",
+        "moduleId": "m09",
+        "order": 2,
+        "title": {
+          "es": "Cabeceras y scope",
+          "en": "Headers and scope"
+        },
+        "summary": {
+          "es": "th y scope convierten una cuadrícula en una tabla comprensible.",
+          "en": "th and scope turn a grid into an understandable table."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m09-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Marcar cabeceras de columna y de fila.",
+            "en": "Mark column and row headers."
+          },
+          {
+            "es": "Declarar scope en cada th.",
+            "en": "Declare scope on every th."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`th` marca una celda de cabecera; `td`, una celda de datos. La diferencia no es visual: el lector de pantalla anuncia la cabecera junto con cada dato.\n\n`scope=\"col\"` indica que la cabecera describe su columna; `scope=\"row\"`, que describe su fila. En una tabla simple, cada `th` debe tener un scope explícito. Sin él, algunas tecnologías tienen que adivinar la relación.",
+              "en": "`th` marks a header cell; `td`, a data cell. The difference is not visual: screen readers announce the header together with each datum.\n\n`scope=\"col\"` means the header describes its column; `scope=\"row\"`, its row. In a simple table, every `th` should have an explicit scope. Without it, some technologies have to guess the relationship."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<table>\n  <caption>Notas finales</caption>\n  <tr>\n    <th scope=\"col\">Nombre</th>\n    <th scope=\"col\">Nota</th>\n  </tr>\n  <tr>\n    <td>Ada</td>\n    <td>9</td>\n  </tr>\n</table>",
+            "caption": {
+              "es": "Cabeceras de columna con scope y una fila de datos.",
+              "en": "Column headers with scope and one data row."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Una cabecera vacía no relaciona nada: escribe el nombre real de la columna o fila.",
+              "en": "An empty header relates nothing: write the real column or row name."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Las cabeceras usan `th`.",
+                "Cada `th` declara `scope`.",
+                "Ninguna cabecera está vacía."
+              ],
+              "en": [
+                "Headers use `th`.",
+                "Every `th` declares `scope`.",
+                "No header is empty."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m09-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`th` aporta significado, no solo estilo.",
+            "`scope=\"col\"` describe columnas.",
+            "`scope=\"row\"` describe filas."
+          ],
+          "en": [
+            "`th` adds meaning, not just style.",
+            "`scope=\"col\"` describes columns.",
+            "`scope=\"row\"` describes rows."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<tr><td><strong>Nombre</strong></td><td><strong>Nota</strong></td></tr>",
+            "good": "<tr><th scope=\"col\">Nombre</th><th scope=\"col\">Nota</th></tr>",
+            "why": {
+              "es": "La negrita no crea una cabecera semántica.",
+              "en": "Bold does not create a semantic header."
+            }
+          },
+          {
+            "bad": "<th>Nombre</th>",
+            "good": "<th scope=\"col\">Nombre</th>",
+            "why": {
+              "es": "Sin scope, la relación con la columna queda implícita.",
+              "en": "Without scope, the relationship to the column is implicit."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué scope describe una cabecera de columna?",
+              "en": "Which scope describes a column header?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "scope=\"row\"",
+                  "en": "scope=\"row\""
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "scope=\"col\"",
+                  "en": "scope=\"col\""
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "scope=\"table\"",
+                  "en": "scope=\"table\""
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "`scope=\"col\"` relaciona la cabecera con su columna.",
+              "en": "`scope=\"col\"` relates the header to its column."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m09-04",
+          "ex-m09-05",
+          "ex-m09-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "tables",
+            "table model",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m09-l03",
+        "moduleId": "m09",
+        "order": 3,
+        "title": {
+          "es": "Secciones y columnas",
+          "en": "Sections and columns"
+        },
+        "summary": {
+          "es": "thead, tbody, tfoot y colgroup ordenan tablas con muchas filas.",
+          "en": "thead, tbody, tfoot, and colgroup organize tables with many rows."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m09-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Separar cabecera, cuerpo y pie de tabla.",
+            "en": "Separate table head, body, and foot."
+          },
+          {
+            "es": "Agrupar columnas con colgroup y col.",
+            "en": "Group columns with colgroup and col."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`thead`, `tbody` y `tfoot` agrupan filas por función. La cabecera se repite al imprimir tablas largas y el pie resume totales. El orden lógico es cabecera, cuerpo y pie.\n\n`colgroup` y `col` describen columnas completas. Se colocan antes de las filas y sirven para aplicar estilo o indicar agrupaciones; no sustituyen a las cabeceras `th`.",
+              "en": "`thead`, `tbody`, and `tfoot` group rows by role. The head repeats when printing long tables and the foot summarizes totals. The logical order is head, body, foot.\n\n`colgroup` and `col` describe whole columns. They come before the rows and are used for styling or grouping; they do not replace `th` headers."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<table>\n  <caption>Presupuesto del proyecto</caption>\n  <thead>\n    <tr><th scope=\"col\">Concepto</th><th scope=\"col\">Importe</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Diseño</td><td>900</td></tr>\n  </tbody>\n  <tfoot>\n    <tr><td>Total</td><td>900</td></tr>\n  </tfoot>\n</table>",
+            "caption": {
+              "es": "Cabecera, cuerpo y pie separados dentro de la misma tabla.",
+              "en": "Head, body, and foot separated inside the same table."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "`colgroup` no aporta nombres accesibles: las cabeceras siguen siendo `th`.",
+              "en": "`colgroup` does not provide accessible names: headers are still `th`."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "`thead` contiene las cabeceras.",
+                "`tbody` contiene los datos.",
+                "`colgroup` va antes de las filas."
+              ],
+              "en": [
+                "`thead` contains the headers.",
+                "`tbody` contains the data.",
+                "`colgroup` comes before the rows."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m09-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Las secciones de tabla organizan filas.",
+            "`tfoot` resume totales.",
+            "`col` describe columnas completas."
+          ],
+          "en": [
+            "Table sections organize rows.",
+            "`tfoot` summarizes totals.",
+            "`col` describes whole columns."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<tfoot>...</tfoot><thead>...</thead>",
+            "good": "<thead>...</thead><tbody>...</tbody><tfoot>...</tfoot>",
+            "why": {
+              "es": "El orden de las secciones debe seguir la lectura de la tabla.",
+              "en": "Section order should follow how the table is read."
+            }
+          },
+          {
+            "bad": "<colgroup><col></colgroup><caption>Totales</caption>",
+            "good": "<caption>Totales</caption><colgroup><col></colgroup>",
+            "why": {
+              "es": "caption es el primer hijo de table.",
+              "en": "caption is the first child of table."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Dónde va `colgroup`?",
+              "en": "Where does `colgroup` go?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Antes de las filas, después de caption.",
+                  "en": "Before the rows, after caption."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Dentro de tbody.",
+                  "en": "Inside tbody."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Después de tfoot.",
+                  "en": "After tfoot."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`colgroup` describe columnas y se declara antes de las filas.",
+              "en": "`colgroup` describes columns and is declared before the rows."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m09-07",
+          "ex-m09-08",
+          "ex-m09-09"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "tables",
+            "table model",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m09-l04",
+        "moduleId": "m09",
+        "order": 4,
+        "title": {
+          "es": "Tablas complejas y revisión",
+          "en": "Complex tables and review"
+        },
+        "summary": {
+          "es": "Combinar celdas con colspan y rowspan sin perder las relaciones, y revisar la tabla completa.",
+          "en": "Merge cells with colspan and rowspan without losing relationships, and review the whole table."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m09-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Usar colspan y rowspan con cabeceras coherentes.",
+            "en": "Use colspan and rowspan with coherent headers."
+          },
+          {
+            "es": "Sustituir tablas de maquetación por estructura semántica.",
+            "en": "Replace layout tables with semantic structure."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`colspan` y `rowspan` hacen que una celda ocupe varias columnas o filas. Cada celda combinada sigue necesitando una cabecera que la explique; si la tabla se vuelve imposible de describir, probablemente deba dividirse.\n\nLas tablas anidadas para maquetar son un antipatrón: mezclan presentación con datos y rompen el orden de lectura. Revisa siempre que cada `th` tenga texto y scope, y que `caption` describa el conjunto.",
+              "en": "`colspan` and `rowspan` make a cell span several columns or rows. Every merged cell still needs a header that explains it; if the table becomes impossible to describe, it probably should be split.\n\nNested tables used for layout are an anti-pattern: they mix presentation with data and break reading order. Always review that every `th` has text and scope, and that `caption` describes the whole."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<table>\n  <caption>Gastos del primer semestre</caption>\n  <tr><th scope=\"col\" colspan=\"2\">Primer semestre</th></tr>\n  <tr><th scope=\"col\">Mes</th><th scope=\"col\">Importe</th></tr>\n  <tr><td>Enero</td><td>300</td></tr>\n</table>",
+            "caption": {
+              "es": "Una cabecera que abarca dos columnas y sigue teniendo scope.",
+              "en": "A header spanning two columns that still has scope."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Si necesitas una tabla dentro de otra tabla para maquetar, necesitas CSS.",
+              "en": "If you need a table inside another table for layout, you need CSS."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada celda combinada tiene contexto.",
+                "Las cabeceras conservan texto y scope.",
+                "No hay tablas anidadas para maquetar."
+              ],
+              "en": [
+                "Every merged cell has context.",
+                "Headers keep text and scope.",
+                "There are no nested layout tables."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m09-10"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`colspan` y `rowspan` combinan celdas.",
+            "Combinar no elimina la necesidad de cabeceras.",
+            "Las tablas de maquetación son un antipatrón."
+          ],
+          "en": [
+            "`colspan` and `rowspan` merge cells.",
+            "Merging does not remove the need for headers.",
+            "Layout tables are an anti-pattern."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<table><tr><td colspan=\"2\">Resumen</td></tr></table>",
+            "good": "<table><caption>Resumen</caption><tr><th scope=\"col\" colspan=\"2\">Resumen</th></tr></table>",
+            "why": {
+              "es": "Una celda que abarca columnas sigue siendo una cabecera si describe datos.",
+              "en": "A cell spanning columns is still a header if it describes data."
+            }
+          },
+          {
+            "bad": "<table><tr><td><table><tr><td>Menú</td></tr></table></td></tr></table>",
+            "good": "<nav aria-label=\"Principal\"><a href=\"#cursos\">Cursos</a></nav>",
+            "why": {
+              "es": "La maquetación con tablas mezcla datos y presentación.",
+              "en": "Table layout mixes data and presentation."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo hace que una celda ocupe dos columnas?",
+              "en": "Which attribute makes a cell span two columns?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "rowspan",
+                  "en": "rowspan"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "colspan",
+                  "en": "colspan"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "scope",
+                  "en": "scope"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "`colspan` combina columnas; `rowspan`, filas.",
+              "en": "`colspan` merges columns; `rowspan` merges rows."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m09-10",
+          "ex-m09-11",
+          "ex-m09-12"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "tables",
+            "table model",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

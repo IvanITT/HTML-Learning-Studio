@@ -1,0 +1,424 @@
+{
+  "module": {
+    "id": "m17",
+    "number": 17,
+    "title": {
+      "es": "Elementos obsoletos y reemplazos",
+      "en": "Obsolete elements and replacements"
+    },
+    "summary": {
+      "es": "Reconoce el HTML heredado y modernízalo sin perder significado ni accesibilidad.",
+      "en": "Recognize legacy HTML and modernize it without losing meaning or accessibility."
+    },
+    "lessons": [
+      {
+        "id": "m17-l01",
+        "moduleId": "m17",
+        "order": 1,
+        "title": {
+          "es": "Elementos obsoletos",
+          "en": "Obsolete elements"
+        },
+        "summary": {
+          "es": "center, font, big, strike, marquee y compañía: qué los sustituye y por qué siguen funcionando.",
+          "en": "center, font, big, strike, marquee, and friends: what replaces them and why they still work."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m16-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Distinguir obsoleto de actual y elegir el reemplazo correcto.",
+            "en": "Distinguish obsolete from current and choose the right replacement."
+          },
+          {
+            "es": "Sustituir elementos presentacionales por HTML semántico y CSS.",
+            "en": "Replace presentational elements with semantic HTML and CSS."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Un elemento obsoleto es aquel que el estándar ya no permite en documentos nuevos. El navegador puede seguir dibujándolo por compatibilidad, pero no debes usarlo: no hay garantía de comportamiento y las tecnologías de asistencia reciben una estructura pobre.\n\n`center`, `font`, `big`, `tt`, `strike`, `marquee`, `blink`, `frame`, `frameset`, `noframes`, `applet` y `acronym` son los casos clásicos. La mayoría existía para dar estilo; hoy el estilo pertenece a CSS.",
+              "en": "An obsolete element is one the standard no longer allows in new documents. The browser may still render it for compatibility, but you should not use it: there is no behavior guarantee and assistive technology receives poor structure.\n\n`center`, `font`, `big`, `tt`, `strike`, `marquee`, `blink`, `frame`, `frameset`, `noframes`, `applet`, and `acronym` are the classic cases. Most existed to apply style; today style belongs to CSS."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "El reemplazo depende del significado. `center` y `font` se sustituyen por CSS, no por otro elemento. `big` suele ser CSS; si el texto es importante, `strong`. `tt` se sustituye por `code` cuando es código. `strike` se sustituye por `s` si el dato ya no es válido o por `del` si se ha eliminado en una edición. `acronym` se sustituye por `abbr`.\n\nCuidado con la trampa inversa: `b`, `i`, `s`, `u` y `small` no son obsoletos. Tienen significados concretos y siguen en el estándar.",
+              "en": "The replacement depends on meaning. `center` and `font` are replaced by CSS, not by another element. `big` is usually CSS; if the text is important, `strong`. `tt` is replaced by `code` when it is code. `strike` is replaced by `s` if the fact is no longer accurate or by `del` if it was removed in an edit. `acronym` is replaced by `abbr`.\n\nBeware the reverse trap: `b`, `i`, `s`, `u`, and `small` are not obsolete. They have specific meanings and remain in the standard."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<!-- Antes -->\n<center><font color=\"red\" size=\"6\">Oferta</font></center>\n<p><strike>Precio anterior: 20 €</strike></p>\n<p><acronym title=\"HyperText Markup Language\">HTML</acronym></p>\n\n<!-- Después -->\n<p class=\"oferta\">Oferta</p>\n<p><del>Precio anterior: 20 €</del> Precio actual: 15 €.</p>\n<p><abbr title=\"HyperText Markup Language\">HTML</abbr></p>",
+            "caption": {
+              "es": "El estilo pasa a CSS; el significado se conserva con elementos actuales.",
+              "en": "Style moves to CSS; meaning is preserved with current elements."
+            }
+          },
+          {
+            "id": "compara",
+            "type": "compare",
+            "title": {
+              "es": "Compara",
+              "en": "Compare"
+            },
+            "bad": "<p><font color=\"red\">No se puede guardar</font></p>",
+            "good": "<p><strong>No se puede guardar</strong></p>",
+            "why": {
+              "es": "El color no comunica urgencia a quien no lo ve; strong sí aporta importancia.",
+              "en": "Color does not communicate urgency to someone who cannot see it; strong adds importance."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "warning",
+            "title": {
+              "es": "Cuidado",
+              "en": "Watch out"
+            },
+            "body": {
+              "es": "Que un elemento obsoleto se vea en tu navegador no significa que sea válido ni que funcione igual en todos.",
+              "en": "An obsolete element rendering in your browser does not mean it is valid or behaves the same everywhere."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "No uso elementos puramente presentacionales.",
+                "El reemplazo conserva el significado, no solo el aspecto.",
+                "No confundo elementos actuales con obsoletos."
+              ],
+              "en": [
+                "I do not use purely presentational elements.",
+                "The replacement preserves meaning, not just appearance.",
+                "I do not confuse current elements with obsolete ones."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Sustituye un bloque centrado con font por estructura semántica.",
+              "en": "Replace a centered font block with semantic structure."
+            },
+            "exerciseId": "ex-m17-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Obsoleto significa no conforme, aunque el navegador lo dibuje.",
+            "El estilo va a CSS; el significado, al elemento adecuado.",
+            "`s`, `u`, `b`, `i` y `small` no son obsoletos."
+          ],
+          "en": [
+            "Obsolete means non-conforming, even if the browser renders it.",
+            "Style goes to CSS; meaning goes to the right element.",
+            "`s`, `u`, `b`, `i`, and `small` are not obsolete."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<p><font color=\"red\">Error</font></p>",
+            "good": "<p><strong>Error</strong></p>",
+            "why": {
+              "es": "El color es presentación; la importancia necesita un elemento semántico.",
+              "en": "Color is presentation; importance needs a semantic element."
+            }
+          },
+          {
+            "bad": "<p><big>Precio</big></p>",
+            "good": "<p class=\"precio\">Precio</p>",
+            "why": {
+              "es": "`big` solo cambia el tamaño; el tamaño pertenece a CSS.",
+              "en": "`big` only changes size; size belongs to CSS."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento sustituye a `acronym`?",
+              "en": "Which element replaces `acronym`?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "abbr",
+                  "en": "abbr"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "code",
+                  "en": "code"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "strong",
+                  "en": "strong"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`abbr` representa abreviaturas y acrónimos con su expansión en `title`.",
+              "en": "`abbr` represents abbreviations and acronyms with their expansion in `title`."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m17-01",
+          "ex-m17-02",
+          "ex-m17-03",
+          "ex-m17-04"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "obsolete features",
+            "presentational hints",
+            "conformance requirements"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m17-l02",
+        "moduleId": "m17",
+        "order": 2,
+        "title": {
+          "es": "Atributos y maquetas obsoletas",
+          "en": "Obsolete attributes and layouts"
+        },
+        "summary": {
+          "es": "align, bgcolor, border, cadenas de br y GIFs espaciadores: cómo reconocer la maqueta antigua.",
+          "en": "align, bgcolor, border, br chains, and spacer GIFs: how to recognize legacy layout."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m17-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Reconocer atributos presentacionales obsoletos.",
+            "en": "Recognize obsolete presentational attributes."
+          },
+          {
+            "es": "Sustituir trucos de maquetación por estructura y CSS.",
+            "en": "Replace layout hacks with structure and CSS."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Los atributos presentacionales hacían el trabajo de CSS cuando CSS no existía: `align`, `bgcolor`, `border`, `cellpadding`, `cellspacing`, `vspace`, `hspace`, `background`, `text`, `link`. Hoy son obsoletos en la mayoría de elementos y el navegador los trata como pistas de presentación.\n\nTambién son obsoletos `name` en `a` e `img`, `language` en `script`, `frameborder` y `scrolling` en `iframe`. En cambio, `width` y `height` en `img` siguen siendo actuales y útiles para reservar espacio.",
+              "en": "Presentational attributes did CSS's job when CSS did not exist: `align`, `bgcolor`, `border`, `cellpadding`, `cellspacing`, `vspace`, `hspace`, `background`, `text`, `link`. Today they are obsolete on most elements and the browser treats them as presentation hints.\n\n`name` on `a` and `img`, `language` on `script`, and `frameborder` and `scrolling` on `iframe` are also obsolete. By contrast, `width` and `height` on `img` are still current and useful for reserving space."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Las maquetas antiguas usaban tablas para colocar columnas, cadenas de `<br>` para separar bloques, imágenes transparentes de 1×1 para crear espacio y `<div>` vacíos con altura. Todo eso se sustituye por flujo normal, `margin`, `padding`, grid o flexbox en CSS.\n\nOtro residuo es la barra de XHTML en elementos no vacíos: `<div />` no cierra el div en HTML; el parser la ignora y el div sigue abierto. La barra solo es inocua en elementos vacíos como `img` o `br`.",
+              "en": "Legacy layouts used tables for columns, `<br>` chains to separate blocks, transparent 1×1 images to create space, and empty `<div>`s with height. All of that is replaced by normal flow, `margin`, `padding`, grid, or flexbox in CSS.\n\nAnother leftover is the XHTML slash on non-void elements: `<div />` does not close the div in HTML; the parser ignores the slash and the div stays open. The slash is only harmless on void elements such as `img` or `br`."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<!-- Antes -->\n<table border=\"1\" cellpadding=\"8\" bgcolor=\"#eeeeee\">\n  <tr><td>Contenido</td></tr>\n</table>\n<p>Bloque uno</p>\n<br><br>\n<p>Bloque dos</p>\n\n<!-- Después -->\n<section>\n  <p>Contenido</p>\n</section>\n<p>Bloque uno</p>\n<p>Bloque dos</p>",
+            "caption": {
+              "es": "La tabla deja de maquetar y los párrafos se separan solos.",
+              "en": "The table stops doing layout and paragraphs separate themselves."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un atributo obsoleto no se sustituye por otro atributo: se elimina y el efecto se consigue con CSS.",
+              "en": "An obsolete attribute is not replaced by another attribute: it is removed and the effect is achieved with CSS."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "No uso atributos de color, alineación ni bordes en el HTML.",
+                "No uso tablas ni cadenas de `br` para maquetar.",
+                "No cierro elementos no vacíos con `/>`."
+              ],
+              "en": [
+                "I do not use color, alignment, or border attributes in HTML.",
+                "I do not use tables or br chains for layout.",
+                "I do not close non-void elements with `/>`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Quita los atributos de presentación de una tabla y deja solo su estructura.",
+              "en": "Remove presentation attributes from a table and leave only its structure."
+            },
+            "exerciseId": "ex-m17-05"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Los atributos presentacionales son obsoletos.",
+            "Las tablas no son una herramienta de maquetación.",
+            "`width` y `height` en imágenes siguen siendo válidos."
+          ],
+          "en": [
+            "Presentational attributes are obsolete.",
+            "Tables are not a layout tool.",
+            "`width` and `height` on images are still valid."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<table border=\"1\" cellpadding=\"8\">",
+            "good": "<table class=\"datos\">",
+            "why": {
+              "es": "Bordes y relleno son presentación y pertenecen a CSS.",
+              "en": "Borders and padding are presentation and belong to CSS."
+            }
+          },
+          {
+            "bad": "<p>Uno</p><br><br><p>Dos</p>",
+            "good": "<p>Uno</p><p>Dos</p>",
+            "why": {
+              "es": "Dos párrafos no necesitan saltos: el flujo y el margen los separan.",
+              "en": "Two paragraphs need no breaks: flow and margin separate them."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo de imagen sigue siendo actual?",
+              "en": "Which image attribute is still current?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "border",
+                  "en": "border"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "width",
+                  "en": "width"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "align",
+                  "en": "align"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "`width` y `height` reservan espacio y siguen en el estándar.",
+              "en": "`width` and `height` reserve space and remain in the standard."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m17-05",
+          "ex-m17-06",
+          "ex-m17-07",
+          "ex-m17-08"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "obsolete features",
+            "presentational hints",
+            "conformance requirements"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

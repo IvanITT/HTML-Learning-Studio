@@ -1,0 +1,1436 @@
+{
+  "moduleId": "m04",
+  "exercises": [
+    {
+      "id": "ex-m04-01",
+      "moduleId": "m04",
+      "lessonId": "m04-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Un h1 por página",
+        "en": "One h1 per page"
+      },
+      "brief": {
+        "es": "Escribe un encabezado principal único y con texto claro.",
+        "en": "Write a unique main heading with clear text."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de h1",
+          "Incluye: Texto en h1"
+        ],
+        "en": [
+          "Include: Count of h1",
+          "Include: Text in h1"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "h1",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de h1",
+            "en": "Count of h1"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de h1.",
+            "en": "Not met: Count of h1."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en h1",
+            "en": "Text in h1"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h1.",
+            "en": "Not met: Text in h1."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cantidad de h1.",
+          "en": "Start with: Count of h1."
+        },
+        {
+          "es": "Después revisa: Texto en h1.",
+          "en": "Then check: Text in h1."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Un h1 por página.",
+        "en": "Correct document. You practiced: One h1 per page."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Un h1 por página</title>\n  </head>\n  <body>\n    <main>\n      <h1>Guía de HTML</h1>\n      <p>Una introducción breve.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "headings"
+      ],
+      "concepts": [
+        "h1"
+      ]
+    },
+    {
+      "id": "ex-m04-02",
+      "moduleId": "m04",
+      "lessonId": "m04-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Jerarquía sin saltos",
+        "en": "Hierarchy without gaps"
+      },
+      "brief": {
+        "es": "Ordena h1, h2 y h3 sin saltarte niveles.",
+        "en": "Order h1, h2, and h3 without skipping levels."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento h1",
+          "Incluye: Jerarquía de encabezados"
+        ],
+        "en": [
+          "Include: h1 element",
+          "Include: Heading hierarchy"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "h1"
+          },
+          "label": {
+            "es": "Elemento h1",
+            "en": "h1 element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento h1.",
+            "en": "Not met: h1 element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento h1.",
+          "en": "Start with: h1 element."
+        },
+        {
+          "es": "Después revisa: Jerarquía de encabezados.",
+          "en": "Then check: Heading hierarchy."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Jerarquía sin saltos.",
+        "en": "Correct document. You practiced: Hierarchy without gaps."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Jerarquía sin saltos</title>\n  </head>\n  <body>\n    <main>\n      <h1>Guía</h1>\n      <h2>Sección</h2>\n      <h3>Detalle</h3>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "headings",
+        "outline"
+      ],
+      "concepts": [
+        "h1",
+        "h2",
+        "h3"
+      ]
+    },
+    {
+      "id": "ex-m04-03",
+      "moduleId": "m04",
+      "lessonId": "m04-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Encabezados descriptivos",
+        "en": "Descriptive headings"
+      },
+      "brief": {
+        "es": "Haz que los encabezados expliquen el contenido de cada sección.",
+        "en": "Make headings explain each section's content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto en h1",
+          "Incluye: Texto en h2"
+        ],
+        "en": [
+          "Include: Text in h1",
+          "Include: Text in h2"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en h1",
+            "en": "Text in h1"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h1.",
+            "en": "Not met: Text in h1."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h2",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en h2",
+            "en": "Text in h2"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h2.",
+            "en": "Not met: Text in h2."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto en h1.",
+          "en": "Start with: Text in h1."
+        },
+        {
+          "es": "Después revisa: Texto en h2.",
+          "en": "Then check: Text in h2."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Encabezados descriptivos.",
+        "en": "Correct document. You practiced: Descriptive headings."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Encabezados descriptivos</title>\n  </head>\n  <body>\n    <article>\n      <h1>Guía de estructura</h1>\n      <h2>El documento</h2>\n      <p>Contenido de la sección.</p>\n    </article>\n  </body>\n</html>",
+      "tags": [
+        "headings",
+        "text"
+      ],
+      "concepts": [
+        "h1",
+        "h2"
+      ]
+    },
+    {
+      "id": "ex-m04-04",
+      "moduleId": "m04",
+      "lessonId": "m04-l02",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Párrafos separados",
+        "en": "Separate paragraphs"
+      },
+      "brief": {
+        "es": "Divide dos ideas en dos párrafos, no en una cadena de saltos.",
+        "en": "Split two ideas into two paragraphs, not a chain of breaks."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de p",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: Count of p",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "p",
+            "min": 2,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de p",
+            "en": "Count of p"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de p.",
+            "en": "Not met: Count of p."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cantidad de p.",
+          "en": "Start with: Count of p."
+        },
+        {
+          "es": "Después revisa: Texto en p.",
+          "en": "Then check: Text in p."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Párrafos separados.",
+        "en": "Correct document. You practiced: Separate paragraphs."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Párrafos separados</title>\n  </head>\n  <body>\n    <p>La primera idea tiene su propio párrafo.</p>\n    <p>La segunda idea también.</p>\n  </body>\n</html>",
+      "tags": [
+        "text",
+        "paragraphs"
+      ],
+      "concepts": [
+        "p"
+      ]
+    },
+    {
+      "id": "ex-m04-05",
+      "moduleId": "m04",
+      "lessonId": "m04-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Un salto de línea",
+        "en": "One line break"
+      },
+      "brief": {
+        "es": "Usa un salto intencional dentro de un mismo párrafo.",
+        "en": "Use one intentional break inside a paragraph."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento br",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: br element",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "br"
+          },
+          "label": {
+            "es": "Elemento br",
+            "en": "br element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento br.",
+            "en": "Not met: br element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento br.",
+          "en": "Start with: br element."
+        },
+        {
+          "es": "Después revisa: Texto en p.",
+          "en": "Then check: Text in p."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Un salto de línea.",
+        "en": "Correct document. You practiced: One line break."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Un salto de línea</title>\n  </head>\n  <body>\n    <p>Línea uno<br>Línea dos</p>\n  </body>\n</html>",
+      "tags": [
+        "text",
+        "br"
+      ],
+      "concepts": [
+        "br",
+        "p"
+      ]
+    },
+    {
+      "id": "ex-m04-06",
+      "moduleId": "m04",
+      "lessonId": "m04-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Texto legible",
+        "en": "Readable text"
+      },
+      "brief": {
+        "es": "Escribe un párrafo completo y comprensible.",
+        "en": "Write a complete, understandable paragraph."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 40
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto en p.",
+          "en": "Start with: Text in p."
+        },
+        {
+          "es": "Comprueba el documento completo y vuelve a intentarlo.",
+          "en": "Check the whole document and try again."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Texto legible.",
+        "en": "Correct document. You practiced: Readable text."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Texto legible</title>\n  </head>\n  <body>\n    <p>Un párrafo completo explica una idea con suficiente contexto para ser comprendido.</p>\n  </body>\n</html>",
+      "tags": [
+        "text",
+        "writing"
+      ],
+      "concepts": [
+        "p",
+        "readability"
+      ]
+    },
+    {
+      "id": "ex-m04-07",
+      "moduleId": "m04",
+      "lessonId": "m04-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Importancia",
+        "en": "Importance"
+      },
+      "brief": {
+        "es": "Marca una palabra importante con strong, no solo con negrita.",
+        "en": "Mark an important word with strong, not just bold."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto en strong",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: Text in strong",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "strong",
+            "minLength": 1
+          },
+          "label": {
+            "es": "Texto en strong",
+            "en": "Text in strong"
+          },
+          "message": {
+            "es": "No se cumple: Texto en strong.",
+            "en": "Not met: Text in strong."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto en strong.",
+          "en": "Start with: Text in strong."
+        },
+        {
+          "es": "Después revisa: Texto en p.",
+          "en": "Then check: Text in p."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Importancia.",
+        "en": "Correct document. You practiced: Importance."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Importancia</title>\n  </head>\n  <body>\n    <p>El <strong>plazo</strong> termina el viernes.</p>\n  </body>\n</html>",
+      "tags": [
+        "emphasis",
+        "semantics"
+      ],
+      "concepts": [
+        "strong"
+      ]
+    },
+    {
+      "id": "ex-m04-08",
+      "moduleId": "m04",
+      "lessonId": "m04-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Énfasis",
+        "en": "Emphasis"
+      },
+      "brief": {
+        "es": "Marca un matiz de significado con em.",
+        "en": "Mark a nuance of meaning with em."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto en em"
+        ],
+        "en": [
+          "Include: Text in em"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "em",
+            "minLength": 1
+          },
+          "label": {
+            "es": "Texto en em",
+            "en": "Text in em"
+          },
+          "message": {
+            "es": "No se cumple: Texto en em.",
+            "en": "Not met: Text in em."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto en em.",
+          "en": "Start with: Text in em."
+        },
+        {
+          "es": "Comprueba el documento completo y vuelve a intentarlo.",
+          "en": "Check the whole document and try again."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Énfasis.",
+        "en": "Correct document. You practiced: Emphasis."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Énfasis</title>\n  </head>\n  <body>\n    <p>No <em>siempre</em> es necesario añadir más etiquetas.</p>\n  </body>\n</html>",
+      "tags": [
+        "emphasis",
+        "semantics"
+      ],
+      "concepts": [
+        "em"
+      ]
+    },
+    {
+      "id": "ex-m04-09",
+      "moduleId": "m04",
+      "lessonId": "m04-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Sin abuso de énfasis",
+        "en": "No emphasis overload"
+      },
+      "brief": {
+        "es": "Usa un strong y un em, sin llenar el párrafo de etiquetas.",
+        "en": "Use one strong and one em without filling the paragraph with tags."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de strong",
+          "Incluye: Cantidad de em"
+        ],
+        "en": [
+          "Include: Count of strong",
+          "Include: Count of em"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "strong",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de strong",
+            "en": "Count of strong"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de strong.",
+            "en": "Not met: Count of strong."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "em",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de em",
+            "en": "Count of em"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de em.",
+            "en": "Not met: Count of em."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cantidad de strong.",
+          "en": "Start with: Count of strong."
+        },
+        {
+          "es": "Después revisa: Cantidad de em.",
+          "en": "Then check: Count of em."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Sin abuso de énfasis.",
+        "en": "Correct document. You practiced: No emphasis overload."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Sin abuso de énfasis</title>\n  </head>\n  <body>\n    <p>El <strong>plazo</strong> importa, pero el <em>contexto</em> también.</p>\n  </body>\n</html>",
+      "tags": [
+        "emphasis",
+        "count"
+      ],
+      "concepts": [
+        "strong",
+        "em"
+      ]
+    },
+    {
+      "id": "ex-m04-10",
+      "moduleId": "m04",
+      "lessonId": "m04-l04",
+      "order": 10,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Cita en bloque",
+        "en": "Block quotation"
+      },
+      "brief": {
+        "es": "Construye una cita en bloque con su fuente.",
+        "en": "Build a block quotation with its source."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento blockquote",
+          "Incluye: Texto en cite"
+        ],
+        "en": [
+          "Include: blockquote element",
+          "Include: Text in cite"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "blockquote"
+          },
+          "label": {
+            "es": "Elemento blockquote",
+            "en": "blockquote element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento blockquote.",
+            "en": "Not met: blockquote element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "cite",
+            "minLength": 3
+          },
+          "label": {
+            "es": "Texto en cite",
+            "en": "Text in cite"
+          },
+          "message": {
+            "es": "No se cumple: Texto en cite.",
+            "en": "Not met: Text in cite."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento blockquote.",
+          "en": "Start with: blockquote element."
+        },
+        {
+          "es": "Después revisa: Texto en cite.",
+          "en": "Then check: Text in cite."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Cita en bloque.",
+        "en": "Correct document. You practiced: Block quotation."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cita en bloque</title>\n  </head>\n  <body>\n    <blockquote>\n      <p>La simplicidad es la máxima sofisticación.</p>\n      <footer>— <cite>Leonardo da Vinci</cite></footer>\n    </blockquote>\n  </body>\n</html>",
+      "tags": [
+        "text",
+        "quotations"
+      ],
+      "concepts": [
+        "blockquote",
+        "cite"
+      ]
+    },
+    {
+      "id": "ex-m04-11",
+      "moduleId": "m04",
+      "lessonId": "m04-l04",
+      "order": 11,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Código en línea",
+        "en": "Inline code"
+      },
+      "brief": {
+        "es": "Marca un fragmento de código dentro de una frase.",
+        "en": "Mark a code fragment inside a sentence."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto en code",
+          "Incluye: code dentro de p"
+        ],
+        "en": [
+          "Include: Text in code",
+          "Include: code inside p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "code",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en code",
+            "en": "Text in code"
+          },
+          "message": {
+            "es": "No se cumple: Texto en code.",
+            "en": "Not met: Text in code."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "code",
+            "parentSelector": "p"
+          },
+          "label": {
+            "es": "code dentro de p",
+            "en": "code inside p"
+          },
+          "message": {
+            "es": "No se cumple: code dentro de p.",
+            "en": "Not met: code inside p."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto en code.",
+          "en": "Start with: Text in code."
+        },
+        {
+          "es": "Después revisa: code dentro de p.",
+          "en": "Then check: code inside p."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Código en línea.",
+        "en": "Correct document. You practiced: Inline code."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Código en línea</title>\n  </head>\n  <body>\n    <p>Usa <code>&lt;code&gt;</code> para código en línea.</p>\n  </body>\n</html>",
+      "tags": [
+        "text",
+        "code"
+      ],
+      "concepts": [
+        "code"
+      ]
+    },
+    {
+      "id": "ex-m04-12",
+      "moduleId": "m04",
+      "lessonId": "m04-l04",
+      "order": 12,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Texto preformateado",
+        "en": "Preformatted text"
+      },
+      "brief": {
+        "es": "Conserva espacios y saltos dentro de pre.",
+        "en": "Preserve spaces and breaks inside pre."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento pre",
+          "Incluye: code dentro de pre"
+        ],
+        "en": [
+          "Include: pre element",
+          "Include: code inside pre"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "pre"
+          },
+          "label": {
+            "es": "Elemento pre",
+            "en": "pre element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento pre.",
+            "en": "Not met: pre element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "code",
+            "parentSelector": "pre"
+          },
+          "label": {
+            "es": "code dentro de pre",
+            "en": "code inside pre"
+          },
+          "message": {
+            "es": "No se cumple: code dentro de pre.",
+            "en": "Not met: code inside pre."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento pre.",
+          "en": "Start with: pre element."
+        },
+        {
+          "es": "Después revisa: code dentro de pre.",
+          "en": "Then check: code inside pre."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Texto preformateado.",
+        "en": "Correct document. You practiced: Preformatted text."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Texto preformateado</title>\n  </head>\n  <body>\n    <pre><code>  const x = 1;\n      console.log(x);</code></pre>\n  </body>\n</html>",
+      "tags": [
+        "text",
+        "pre"
+      ],
+      "concepts": [
+        "pre",
+        "code"
+      ]
+    },
+    {
+      "id": "ex-m04-13",
+      "moduleId": "m04",
+      "lessonId": "m04-l05",
+      "order": 13,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Artículo estructurado",
+        "en": "Structured article"
+      },
+      "brief": {
+        "es": "Organiza un artículo con h1, secciones y párrafos.",
+        "en": "Organize an article with h1, sections, and paragraphs."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de h1",
+          "Incluye: Jerarquía de encabezados",
+          "Incluye: Cantidad de p"
+        ],
+        "en": [
+          "Include: Count of h1",
+          "Include: Heading hierarchy",
+          "Include: Count of p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "h1",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de h1",
+            "en": "Count of h1"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de h1.",
+            "en": "Not met: Count of h1."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "p",
+            "min": 2,
+            "max": 5
+          },
+          "label": {
+            "es": "Cantidad de p",
+            "en": "Count of p"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de p.",
+            "en": "Not met: Count of p."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cantidad de h1.",
+          "en": "Start with: Count of h1."
+        },
+        {
+          "es": "Después revisa: Jerarquía de encabezados.",
+          "en": "Then check: Heading hierarchy."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Artículo estructurado.",
+        "en": "Correct document. You practiced: Structured article."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Artículo estructurado</title>\n  </head>\n  <body>\n    <article>\n      <h1>Guía de HTML</h1>\n      <p>Una introducción al documento.</p>\n      <h2>Estructura</h2>\n      <p>Los encabezados organizan el contenido.</p>\n    </article>\n  </body>\n</html>",
+      "tags": [
+        "article",
+        "structure"
+      ],
+      "concepts": [
+        "article",
+        "headings"
+      ]
+    },
+    {
+      "id": "ex-m04-14",
+      "moduleId": "m04",
+      "lessonId": "m04-l05",
+      "order": 14,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Página de texto completa",
+        "en": "Complete text page"
+      },
+      "brief": {
+        "es": "Reúne un artículo completo con estructura y contenido suficiente.",
+        "en": "Combine a complete article with structure and enough content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento article",
+          "Incluye: Elemento main",
+          "Incluye: Jerarquía de encabezados"
+        ],
+        "en": [
+          "Include: article element",
+          "Include: main element",
+          "Include: Heading hierarchy"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "article"
+          },
+          "label": {
+            "es": "Elemento article",
+            "en": "article element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento article.",
+            "en": "Not met: article element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento article.",
+          "en": "Start with: article element."
+        },
+        {
+          "es": "Después revisa: Elemento main.",
+          "en": "Then check: main element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Página de texto completa.",
+        "en": "Correct document. You practiced: Complete text page."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página de texto completa</title>\n  </head>\n  <body>\n    <main>\n      <article>\n        <h1>Texto completo</h1>\n        <p>Una introducción clara.</p>\n        <h2>Desarrollo</h2>\n        <p>Un párrafo con contexto y detalle.</p>\n      </article>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "article",
+        "page"
+      ],
+      "concepts": [
+        "main",
+        "article"
+      ]
+    }
+  ]
+}

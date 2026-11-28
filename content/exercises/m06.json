@@ -1,0 +1,1186 @@
+{
+  "moduleId": "m06",
+  "exercises": [
+    {
+      "id": "ex-m06-01",
+      "moduleId": "m06",
+      "lessonId": "m06-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Imagen informativa",
+        "en": "Informative image"
+      },
+      "brief": {
+        "es": "Añade una imagen que comunique un dato y descríbela.",
+        "en": "Add an image that communicates a fact and describe it."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto alternativo",
+          "Incluye: img con src"
+        ],
+        "en": [
+          "Include: Alternative text",
+          "Include: img with src"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "src",
+            "minCount": 1
+          },
+          "label": {
+            "es": "img con src",
+            "en": "img with src"
+          },
+          "message": {
+            "es": "No se cumple: img con src.",
+            "en": "Not met: img with src."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto alternativo.",
+          "en": "Start with: Alternative text."
+        },
+        {
+          "es": "Después revisa: img con src.",
+          "en": "Then check: img with src."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Imagen informativa.",
+        "en": "Correct document. You practiced: Informative image."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Imagen informativa</title>\n  </head>\n  <body>\n    <img src=\"grafico.svg\" alt=\"Las ventas crecieron un 20 %\">\n  </body>\n</html>",
+      "tags": [
+        "images",
+        "a11y"
+      ],
+      "concepts": [
+        "img",
+        "alt",
+        "src"
+      ]
+    },
+    {
+      "id": "ex-m06-02",
+      "moduleId": "m06",
+      "lessonId": "m06-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Imagen decorativa",
+        "en": "Decorative image"
+      },
+      "brief": {
+        "es": "Marca una imagen puramente decorativa para que no se anuncie.",
+        "en": "Mark a purely decorative image so it is not announced."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto alternativo",
+          "Incluye: img con alt"
+        ],
+        "en": [
+          "Include: Alternative text",
+          "Include: img with alt"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "alt",
+            "equals": ""
+          },
+          "label": {
+            "es": "img con alt",
+            "en": "img with alt"
+          },
+          "message": {
+            "es": "No se cumple: img con alt.",
+            "en": "Not met: img with alt."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto alternativo.",
+          "en": "Start with: Alternative text."
+        },
+        {
+          "es": "Después revisa: img con alt.",
+          "en": "Then check: img with alt."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Imagen decorativa.",
+        "en": "Correct document. You practiced: Decorative image."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Imagen decorativa</title>\n  </head>\n  <body>\n    <img src=\"adorno.svg\" alt=\"\">\n  </body>\n</html>",
+      "tags": [
+        "images",
+        "a11y"
+      ],
+      "concepts": [
+        "alt",
+        "decorative"
+      ]
+    },
+    {
+      "id": "ex-m06-03",
+      "moduleId": "m06",
+      "lessonId": "m06-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Texto alternativo útil",
+        "en": "Useful alternative text"
+      },
+      "brief": {
+        "es": "Describe el retrato sin repetir el nombre del archivo.",
+        "en": "Describe the portrait without repeating the file name."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto alternativo",
+          "Incluye: img con alt"
+        ],
+        "en": [
+          "Include: Alternative text",
+          "Include: img with alt"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "alt",
+            "pattern": "\\S",
+            "minCount": 1
+          },
+          "label": {
+            "es": "img con alt",
+            "en": "img with alt"
+          },
+          "message": {
+            "es": "No se cumple: img con alt.",
+            "en": "Not met: img with alt."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto alternativo.",
+          "en": "Start with: Alternative text."
+        },
+        {
+          "es": "Después revisa: img con alt.",
+          "en": "Then check: img with alt."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Texto alternativo útil.",
+        "en": "Correct document. You practiced: Useful alternative text."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Texto alternativo útil</title>\n  </head>\n  <body>\n    <figure>\n      <img src=\"retrato.svg\" alt=\"Retrato de Ada Lovelace\">\n    </figure>\n  </body>\n</html>",
+      "tags": [
+        "images",
+        "a11y"
+      ],
+      "concepts": [
+        "alt",
+        "context"
+      ]
+    },
+    {
+      "id": "ex-m06-04",
+      "moduleId": "m06",
+      "lessonId": "m06-l01",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Imagen con enlace",
+        "en": "Linked image"
+      },
+      "brief": {
+        "es": "Haz que una imagen enlace a un detalle y conserve un nombre accesible.",
+        "en": "Make an image link to details and keep an accessible name."
+      },
+      "task": {
+        "es": [
+          "Incluye: Enlaces con nombre",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: Named links",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Enlaces con nombre.",
+          "en": "Start with: Named links."
+        },
+        {
+          "es": "Después revisa: Texto alternativo.",
+          "en": "Then check: Alternative text."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Imagen con enlace.",
+        "en": "Correct document. You practiced: Linked image."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Imagen con enlace</title>\n  </head>\n  <body>\n    <a href=\"#detalle\"><img src=\"foto.svg\" alt=\"Abrir detalle de la foto\"></a>\n  </body>\n</html>",
+      "tags": [
+        "images",
+        "links"
+      ],
+      "concepts": [
+        "a",
+        "img",
+        "alt"
+      ]
+    },
+    {
+      "id": "ex-m06-05",
+      "moduleId": "m06",
+      "lessonId": "m06-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Figura y leyenda",
+        "en": "Figure and caption"
+      },
+      "brief": {
+        "es": "Relaciona una imagen con una leyenda que aporte contexto.",
+        "en": "Relate an image to a caption that adds context."
+      },
+      "task": {
+        "es": [
+          "Incluye: figcaption dentro de figure",
+          "Incluye: Texto en figcaption",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: figcaption inside figure",
+          "Include: Text in figcaption",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "figcaption",
+            "parentSelector": "figure"
+          },
+          "label": {
+            "es": "figcaption dentro de figure",
+            "en": "figcaption inside figure"
+          },
+          "message": {
+            "es": "No se cumple: figcaption dentro de figure.",
+            "en": "Not met: figcaption inside figure."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "figcaption",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en figcaption",
+            "en": "Text in figcaption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en figcaption.",
+            "en": "Not met: Text in figcaption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: figcaption dentro de figure.",
+          "en": "Start with: figcaption inside figure."
+        },
+        {
+          "es": "Después revisa: Texto en figcaption.",
+          "en": "Then check: Text in figcaption."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Figura y leyenda.",
+        "en": "Correct document. You practiced: Figure and caption."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Figura y leyenda</title>\n  </head>\n  <body>\n    <figure>\n      <img src=\"mapa.svg\" alt=\"Mapa del centro de la ciudad\">\n      <figcaption>Centro histórico, 2026.</figcaption>\n    </figure>\n  </body>\n</html>",
+      "tags": [
+        "figures",
+        "images"
+      ],
+      "concepts": [
+        "figure",
+        "figcaption"
+      ]
+    },
+    {
+      "id": "ex-m06-06",
+      "moduleId": "m06",
+      "lessonId": "m06-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Fuentes alternativas",
+        "en": "Alternative sources"
+      },
+      "brief": {
+        "es": "Prepara picture con una fuente y una imagen de respaldo.",
+        "en": "Prepare picture with a source and a fallback image."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento picture",
+          "Incluye: Elemento source",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: picture element",
+          "Include: source element",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "picture"
+          },
+          "label": {
+            "es": "Elemento picture",
+            "en": "picture element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento picture.",
+            "en": "Not met: picture element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "source"
+          },
+          "label": {
+            "es": "Elemento source",
+            "en": "source element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento source.",
+            "en": "Not met: source element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento picture.",
+          "en": "Start with: picture element."
+        },
+        {
+          "es": "Después revisa: Elemento source.",
+          "en": "Then check: source element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Fuentes alternativas.",
+        "en": "Correct document. You practiced: Alternative sources."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Fuentes alternativas</title>\n  </head>\n  <body>\n    <picture>\n      <source srcset=\"paisaje.svg\">\n      <img src=\"paisaje.svg\" alt=\"Paisaje de montaña\">\n    </picture>\n  </body>\n</html>",
+      "tags": [
+        "images",
+        "picture"
+      ],
+      "concepts": [
+        "picture",
+        "source"
+      ]
+    },
+    {
+      "id": "ex-m06-07",
+      "moduleId": "m06",
+      "lessonId": "m06-l02",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Leyenda descriptiva",
+        "en": "Descriptive caption"
+      },
+      "brief": {
+        "es": "Añade una figura con imagen y una leyenda suficientemente descriptiva.",
+        "en": "Add a figure with an image and a descriptive caption."
+      },
+      "task": {
+        "es": [
+          "Incluye: figure con hijos figcaption",
+          "Incluye: Texto en figcaption",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: figure with figcaption children",
+          "Include: Text in figcaption",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "figure",
+            "childSelector": "figcaption"
+          },
+          "label": {
+            "es": "figure con hijos figcaption",
+            "en": "figure with figcaption children"
+          },
+          "message": {
+            "es": "No se cumple: figure con hijos figcaption.",
+            "en": "Not met: figure with figcaption children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "figcaption",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en figcaption",
+            "en": "Text in figcaption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en figcaption.",
+            "en": "Not met: Text in figcaption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: figure con hijos figcaption.",
+          "en": "Start with: figure with figcaption children."
+        },
+        {
+          "es": "Después revisa: Texto en figcaption.",
+          "en": "Then check: Text in figcaption."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Leyenda descriptiva.",
+        "en": "Correct document. You practiced: Descriptive caption."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Leyenda descriptiva</title>\n  </head>\n  <body>\n    <figure>\n      <img src=\"plano.svg\" alt=\"Plano de la planta baja\">\n      <figcaption>Plano de la planta baja con salidas de emergencia.</figcaption>\n    </figure>\n  </body>\n</html>",
+      "tags": [
+        "figures",
+        "context"
+      ],
+      "concepts": [
+        "figure",
+        "figcaption"
+      ]
+    },
+    {
+      "id": "ex-m06-08",
+      "moduleId": "m06",
+      "lessonId": "m06-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Dimensiones",
+        "en": "Dimensions"
+      },
+      "brief": {
+        "es": "Reserva el espacio de una imagen con dimensiones intrínsecas.",
+        "en": "Reserve image space with intrinsic dimensions."
+      },
+      "task": {
+        "es": [
+          "Incluye: img con width",
+          "Incluye: img con height",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: img with width",
+          "Include: img with height",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "width",
+            "equals": "640"
+          },
+          "label": {
+            "es": "img con width",
+            "en": "img with width"
+          },
+          "message": {
+            "es": "No se cumple: img con width.",
+            "en": "Not met: img with width."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "height",
+            "equals": "420"
+          },
+          "label": {
+            "es": "img con height",
+            "en": "img with height"
+          },
+          "message": {
+            "es": "No se cumple: img con height.",
+            "en": "Not met: img with height."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: img con width.",
+          "en": "Start with: img with width."
+        },
+        {
+          "es": "Después revisa: img con height.",
+          "en": "Then check: img with height."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Dimensiones.",
+        "en": "Correct document. You practiced: Dimensions."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dimensiones</title>\n  </head>\n  <body>\n    <img src=\"foto.svg\" alt=\"Fachada del museo\" width=\"640\" height=\"420\">\n  </body>\n</html>",
+      "tags": [
+        "images",
+        "layout"
+      ],
+      "concepts": [
+        "width",
+        "height"
+      ]
+    },
+    {
+      "id": "ex-m06-09",
+      "moduleId": "m06",
+      "lessonId": "m06-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Carga diferida",
+        "en": "Lazy loading"
+      },
+      "brief": {
+        "es": "Aplica carga diferida a una imagen secundaria.",
+        "en": "Apply lazy loading to a secondary image."
+      },
+      "task": {
+        "es": [
+          "Incluye: img con loading",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: img with loading",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "img",
+            "name": "loading",
+            "equals": "lazy"
+          },
+          "label": {
+            "es": "img con loading",
+            "en": "img with loading"
+          },
+          "message": {
+            "es": "No se cumple: img con loading.",
+            "en": "Not met: img with loading."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: img con loading.",
+          "en": "Start with: img with loading."
+        },
+        {
+          "es": "Después revisa: Texto alternativo.",
+          "en": "Then check: Alternative text."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Carga diferida.",
+        "en": "Correct document. You practiced: Lazy loading."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Carga diferida</title>\n  </head>\n  <body>\n    <img src=\"foto.svg\" alt=\"Detalle del jardín\" loading=\"lazy\">\n  </body>\n</html>",
+      "tags": [
+        "images",
+        "performance"
+      ],
+      "concepts": [
+        "loading",
+        "lazy"
+      ]
+    },
+    {
+      "id": "ex-m06-10",
+      "moduleId": "m06",
+      "lessonId": "m06-l03",
+      "order": 10,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Galería accesible",
+        "en": "Accessible gallery"
+      },
+      "brief": {
+        "es": "Construye una galería con figuras, leyendas y texto alternativo.",
+        "en": "Build a gallery with figures, captions, and alternative text."
+      },
+      "task": {
+        "es": [
+          "Incluye: section con aria-label",
+          "Incluye: Cantidad de figure",
+          "Incluye: Texto alternativo",
+          "Incluye: Texto en figcaption"
+        ],
+        "en": [
+          "Include: section with aria-label",
+          "Include: Count of figure",
+          "Include: Alternative text",
+          "Include: Text in figcaption"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "section",
+            "name": "aria-label",
+            "minCount": 1
+          },
+          "label": {
+            "es": "section con aria-label",
+            "en": "section with aria-label"
+          },
+          "message": {
+            "es": "No se cumple: section con aria-label.",
+            "en": "Not met: section with aria-label."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "figure",
+            "min": 2,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de figure",
+            "en": "Count of figure"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de figure.",
+            "en": "Not met: Count of figure."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "figcaption",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en figcaption",
+            "en": "Text in figcaption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en figcaption.",
+            "en": "Not met: Text in figcaption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: section con aria-label.",
+          "en": "Start with: section with aria-label."
+        },
+        {
+          "es": "Después revisa: Cantidad de figure.",
+          "en": "Then check: Count of figure."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Galería accesible.",
+        "en": "Correct document. You practiced: Accessible gallery."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Galería accesible</title>\n  </head>\n  <body>\n    <section aria-label=\"Galería\">\n      <figure>\n        <img src=\"uno.svg\" alt=\"Primera obra de la galería\">\n        <figcaption>Primera obra.</figcaption>\n      </figure>\n      <figure>\n        <img src=\"dos.svg\" alt=\"Segunda obra de la galería\">\n        <figcaption>Segunda obra.</figcaption>\n      </figure>\n    </section>\n  </body>\n</html>",
+      "tags": [
+        "images",
+        "gallery",
+        "a11y"
+      ],
+      "concepts": [
+        "figure",
+        "alt",
+        "gallery"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1354 @@
+{
+  "moduleId": "m12",
+  "exercises": [
+    {
+      "id": "ex-m12-01",
+      "moduleId": "m12",
+      "lessonId": "m12-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Título específico",
+        "en": "Specific title"
+      },
+      "brief": {
+        "es": "Escribe un título que identifique la página y un h1 que lo acompañe.",
+        "en": "Write a title that identifies the page and an h1 that matches it."
+      },
+      "task": {
+        "es": [
+          "Incluye: Título entre 15 y 60 caracteres",
+          "Incluye: h1 con texto"
+        ],
+        "en": [
+          "Include: Title between 15 and 60 characters",
+          "Include: h1 with text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Título específico</title>\n  </head>\n  <body>\n    <main>\n      <h1>Guía</h1>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 15,
+            "maxLength": 60
+          },
+          "label": {
+            "es": "Título entre 15 y 60 caracteres",
+            "en": "Title between 15 and 60 characters"
+          },
+          "message": {
+            "es": "No se cumple: Título entre 15 y 60 caracteres.",
+            "en": "Not met: Title between 15 and 60 characters."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 5
+          },
+          "label": {
+            "es": "h1 con texto",
+            "en": "h1 with text"
+          },
+          "message": {
+            "es": "No se cumple: h1 con texto.",
+            "en": "Not met: h1 with text."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Título entre 15 y 60 caracteres.",
+          "en": "Start with: Title between 15 and 60 characters."
+        },
+        {
+          "es": "Después revisa: h1 con texto.",
+          "en": "Then check: h1 with text."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Título específico.",
+        "en": "Correct document. You practiced: Specific title."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Guía de HTML accesible para principiantes</title>\n  </head>\n  <body>\n    <main>\n      <h1>Guía de HTML accesible</h1>\n      <p>Una introducción práctica al marcado semántico.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "title"
+      ],
+      "concepts": [
+        "title",
+        "h1"
+      ]
+    },
+    {
+      "id": "ex-m12-02",
+      "moduleId": "m12",
+      "lessonId": "m12-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Codificación y viewport",
+        "en": "Encoding and viewport"
+      },
+      "brief": {
+        "es": "Prepara el head para acentos y pantallas pequeñas.",
+        "en": "Prepare the head for accents and small screens."
+      },
+      "task": {
+        "es": [
+          "Incluye: Codificación UTF-8",
+          "Incluye: Viewport con width=device-width",
+          "Incluye: Título de al menos 10 caracteres"
+        ],
+        "en": [
+          "Include: UTF-8 encoding",
+          "Include: Viewport with width=device-width",
+          "Include: Title of at least 10 characters"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Codificación y viewport</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.viewport"
+          },
+          "label": {
+            "es": "Viewport con width=device-width",
+            "en": "Viewport with width=device-width"
+          },
+          "message": {
+            "es": "No se cumple: Viewport con width=device-width.",
+            "en": "Not met: Viewport with width=device-width."
+          },
+          "why": {
+            "es": "El viewport prepara la página para pantallas pequeñas.",
+            "en": "The viewport prepares the page for small screens."
+          },
+          "hint": {
+            "es": "Añade el meta viewport con `width=device-width`.",
+            "en": "Add the viewport meta with `width=device-width`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Título de al menos 10 caracteres",
+            "en": "Title of at least 10 characters"
+          },
+          "message": {
+            "es": "No se cumple: Título de al menos 10 caracteres.",
+            "en": "Not met: Title of at least 10 characters."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Codificación UTF-8.",
+          "en": "Start with: UTF-8 encoding."
+        },
+        {
+          "es": "Después revisa: Viewport con width=device-width.",
+          "en": "Then check: Viewport with width=device-width."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Codificación y viewport.",
+        "en": "Correct document. You practiced: Encoding and viewport."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Práctica: Codificación y viewport</title>\n  </head>\n  <body>\n    <main>\n      <h1>Página adaptable</h1>\n      <p>Texto con acentos: mañana, acción, diseño.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "viewport"
+      ],
+      "concepts": [
+        "charset",
+        "viewport"
+      ]
+    },
+    {
+      "id": "ex-m12-03",
+      "moduleId": "m12",
+      "lessonId": "m12-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Descripción de la página",
+        "en": "Page description"
+      },
+      "brief": {
+        "es": "Añade una descripción que resuma el contenido real.",
+        "en": "Add a description that summarizes the real content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Meta description con contenido",
+          "Incluye: Título de al menos 10 caracteres",
+          "Incluye: h1 con texto"
+        ],
+        "en": [
+          "Include: Meta description with content",
+          "Include: Title of at least 10 characters",
+          "Include: h1 with text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Descripción de la página</title>\n  </head>\n  <body>\n    <main>\n      <h1>Estructura HTML</h1>\n      <p>Contenido sin descripción.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[name=\"description\"]",
+            "name": "content",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "Meta description con contenido",
+            "en": "Meta description with content"
+          },
+          "message": {
+            "es": "No se cumple: Meta description con contenido.",
+            "en": "Not met: Meta description with content."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Título de al menos 10 caracteres",
+            "en": "Title of at least 10 characters"
+          },
+          "message": {
+            "es": "No se cumple: Título de al menos 10 caracteres.",
+            "en": "Not met: Title of at least 10 characters."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 5
+          },
+          "label": {
+            "es": "h1 con texto",
+            "en": "h1 with text"
+          },
+          "message": {
+            "es": "No se cumple: h1 con texto.",
+            "en": "Not met: h1 with text."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Meta description con contenido.",
+          "en": "Start with: Meta description with content."
+        },
+        {
+          "es": "Después revisa: Título de al menos 10 caracteres.",
+          "en": "Then check: Title of at least 10 characters."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Descripción de la página.",
+        "en": "Correct document. You practiced: Page description."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"description\" content=\"Aprende a estructurar páginas HTML con ejemplos breves y accesibles.\">\n    <title>Práctica: Descripción de la página</title>\n  </head>\n  <body>\n    <main>\n      <h1>Estructura HTML</h1>\n      <p>Aprende a ordenar una página con landmarks y encabezados.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "description"
+      ],
+      "concepts": [
+        "description",
+        "meta"
+      ]
+    },
+    {
+      "id": "ex-m12-04",
+      "moduleId": "m12",
+      "lessonId": "m12-l01",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Orden del head",
+        "en": "Head order"
+      },
+      "brief": {
+        "es": "Coloca la codificación antes del título y conserva ambos.",
+        "en": "Place the encoding before the title and keep both."
+      },
+      "task": {
+        "es": [
+          "Incluye: charset antes de title",
+          "Incluye: Codificación UTF-8",
+          "Incluye: Título de al menos 10 caracteres"
+        ],
+        "en": [
+          "Include: charset before title",
+          "Include: UTF-8 encoding",
+          "Include: Title of at least 10 characters"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.order",
+            "before": "meta[charset]",
+            "after": "title"
+          },
+          "label": {
+            "es": "charset antes de title",
+            "en": "charset before title"
+          },
+          "message": {
+            "es": "No se cumple: charset antes de title.",
+            "en": "Not met: charset before title."
+          },
+          "why": {
+            "es": "El orden del documento cambia cómo se interpreta y se navega.",
+            "en": "Document order changes how it is interpreted and navigated."
+          },
+          "hint": {
+            "es": "Reordena los bloques para que aparezcan como se leen.",
+            "en": "Reorder the blocks to match reading order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Título de al menos 10 caracteres",
+            "en": "Title of at least 10 characters"
+          },
+          "message": {
+            "es": "No se cumple: Título de al menos 10 caracteres.",
+            "en": "Not met: Title of at least 10 characters."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: charset antes de title.",
+          "en": "Start with: charset before title."
+        },
+        {
+          "es": "Después revisa: Codificación UTF-8.",
+          "en": "Then check: UTF-8 encoding."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Orden del head.",
+        "en": "Correct document. You practiced: Head order."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Orden del head</title>\n  </head>\n  <body>\n    <main>\n      <h1>Orden correcto</h1>\n      <p>El navegador lee la codificación antes que el texto.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "order"
+      ],
+      "concepts": [
+        "charset",
+        "title",
+        "head"
+      ]
+    },
+    {
+      "id": "ex-m12-05",
+      "moduleId": "m12",
+      "lessonId": "m12-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Rastreo permitido",
+        "en": "Crawling allowed"
+      },
+      "brief": {
+        "es": "Declara que la página puede indexarse y seguir enlaces.",
+        "en": "Declare that the page may be indexed and follow links."
+      },
+      "task": {
+        "es": [
+          "Incluye: Meta robots con index",
+          "Incluye: Título de al menos 10 caracteres",
+          "Incluye: Elemento main"
+        ],
+        "en": [
+          "Include: Meta robots with index",
+          "Include: Title of at least 10 characters",
+          "Include: main element"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Rastreo permitido</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[name=\"robots\"]",
+            "name": "content",
+            "pattern": "index"
+          },
+          "label": {
+            "es": "Meta robots con index",
+            "en": "Meta robots with index"
+          },
+          "message": {
+            "es": "No se cumple: Meta robots con index.",
+            "en": "Not met: Meta robots with index."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Título de al menos 10 caracteres",
+            "en": "Title of at least 10 characters"
+          },
+          "message": {
+            "es": "No se cumple: Título de al menos 10 caracteres.",
+            "en": "Not met: Title of at least 10 characters."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Meta robots con index.",
+          "en": "Start with: Meta robots with index."
+        },
+        {
+          "es": "Después revisa: Título de al menos 10 caracteres.",
+          "en": "Then check: Title of at least 10 characters."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Rastreo permitido.",
+        "en": "Correct document. You practiced: Crawling allowed."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"robots\" content=\"index, follow\">\n    <title>Práctica: Página pública</title>\n  </head>\n  <body>\n    <main>\n      <h1>Página pública</h1>\n      <p>Contenido pensado para aparecer en resultados de búsqueda.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "robots"
+      ],
+      "concepts": [
+        "robots",
+        "index"
+      ]
+    },
+    {
+      "id": "ex-m12-06",
+      "moduleId": "m12",
+      "lessonId": "m12-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Icono y estilos",
+        "en": "Icon and styles"
+      },
+      "brief": {
+        "es": "Enlaza un icono local y una hoja de estilos desde head.",
+        "en": "Link a local icon and a stylesheet from head."
+      },
+      "task": {
+        "es": [
+          "Incluye: link rel=icon con href",
+          "Incluye: Hoja de estilos enlazada",
+          "Incluye: Título de al menos 10 caracteres"
+        ],
+        "en": [
+          "Include: link rel=icon with href",
+          "Include: Stylesheet linked",
+          "Include: Title of at least 10 characters"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Icono y estilos</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "link[rel=\"icon\"]",
+            "name": "href",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "link rel=icon con href",
+            "en": "link rel=icon with href"
+          },
+          "message": {
+            "es": "No se cumple: link rel=icon con href.",
+            "en": "Not met: link rel=icon with href."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "link[rel=\"stylesheet\"]"
+          },
+          "label": {
+            "es": "Hoja de estilos enlazada",
+            "en": "Stylesheet linked"
+          },
+          "message": {
+            "es": "No se cumple: Hoja de estilos enlazada.",
+            "en": "Not met: Stylesheet linked."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Título de al menos 10 caracteres",
+            "en": "Title of at least 10 characters"
+          },
+          "message": {
+            "es": "No se cumple: Título de al menos 10 caracteres.",
+            "en": "Not met: Title of at least 10 characters."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: link rel=icon con href.",
+          "en": "Start with: link rel=icon with href."
+        },
+        {
+          "es": "Después revisa: Hoja de estilos enlazada.",
+          "en": "Then check: Stylesheet linked."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Icono y estilos.",
+        "en": "Correct document. You practiced: Icon and styles."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <link rel=\"icon\" href=\"favicon.svg\">\n    <link rel=\"stylesheet\" href=\"estilos.css\">\n    <title>Práctica: Icono y estilos</title>\n  </head>\n  <body>\n    <main>\n      <h1>Recursos enlazados</h1>\n      <p>El icono y los estilos viven en el head.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "links"
+      ],
+      "concepts": [
+        "link",
+        "icon",
+        "stylesheet"
+      ]
+    },
+    {
+      "id": "ex-m12-07",
+      "moduleId": "m12",
+      "lessonId": "m12-l02",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Vista previa social",
+        "en": "Social preview"
+      },
+      "brief": {
+        "es": "Prepara un título y una descripción coherentes para compartir.",
+        "en": "Prepare a coherent title and description for sharing."
+      },
+      "task": {
+        "es": [
+          "Incluye: og:title con contenido",
+          "Incluye: Meta description con contenido",
+          "Incluye: Título de al menos 10 caracteres"
+        ],
+        "en": [
+          "Include: og:title with content",
+          "Include: Meta description with content",
+          "Include: Title of at least 10 characters"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Vista previa social</title>\n  </head>\n  <body>\n    <main>\n      <h1>Curso de HTML</h1>\n      <p>Sin metadatos sociales.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[property=\"og:title\"]",
+            "name": "content",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "og:title con contenido",
+            "en": "og:title with content"
+          },
+          "message": {
+            "es": "No se cumple: og:title con contenido.",
+            "en": "Not met: og:title with content."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[name=\"description\"]",
+            "name": "content",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "Meta description con contenido",
+            "en": "Meta description with content"
+          },
+          "message": {
+            "es": "No se cumple: Meta description con contenido.",
+            "en": "Not met: Meta description with content."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Título de al menos 10 caracteres",
+            "en": "Title of at least 10 characters"
+          },
+          "message": {
+            "es": "No se cumple: Título de al menos 10 caracteres.",
+            "en": "Not met: Title of at least 10 characters."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: og:title con contenido.",
+          "en": "Start with: og:title with content."
+        },
+        {
+          "es": "Después revisa: Meta description con contenido.",
+          "en": "Then check: Meta description with content."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Vista previa social.",
+        "en": "Correct document. You practiced: Social preview."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta property=\"og:title\" content=\"Curso de HTML accesible\">\n    <meta name=\"description\" content=\"Un curso breve para aprender HTML con ejemplos accesibles.\">\n    <title>Práctica: Vista previa social</title>\n  </head>\n  <body>\n    <main>\n      <h1>Curso de HTML</h1>\n      <p>Un curso breve, práctico y accesible.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "social"
+      ],
+      "concepts": [
+        "og:title",
+        "description"
+      ]
+    },
+    {
+      "id": "ex-m12-08",
+      "moduleId": "m12",
+      "lessonId": "m12-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Head completo",
+        "en": "Complete head"
+      },
+      "brief": {
+        "es": "Reúne título, descripción y un único h1 coherentes.",
+        "en": "Combine title, description, and a single coherent h1."
+      },
+      "task": {
+        "es": [
+          "Incluye: Título entre 15 y 60 caracteres",
+          "Incluye: Meta description con contenido",
+          "Incluye: Un solo h1",
+          "Incluye: Idioma del documento"
+        ],
+        "en": [
+          "Include: Title between 15 and 60 characters",
+          "Include: Meta description with content",
+          "Include: A single h1",
+          "Include: Document language"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Head completo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Tablas</h1>\n      <h1>Otra tabla</h1>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 15,
+            "maxLength": 60
+          },
+          "label": {
+            "es": "Título entre 15 y 60 caracteres",
+            "en": "Title between 15 and 60 characters"
+          },
+          "message": {
+            "es": "No se cumple: Título entre 15 y 60 caracteres.",
+            "en": "Not met: Title between 15 and 60 characters."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[name=\"description\"]",
+            "name": "content",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "Meta description con contenido",
+            "en": "Meta description with content"
+          },
+          "message": {
+            "es": "No se cumple: Meta description con contenido.",
+            "en": "Not met: Meta description with content."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "h1",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Un solo h1",
+            "en": "A single h1"
+          },
+          "message": {
+            "es": "No se cumple: Un solo h1.",
+            "en": "Not met: A single h1."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Título entre 15 y 60 caracteres.",
+          "en": "Start with: Title between 15 and 60 characters."
+        },
+        {
+          "es": "Después revisa: Meta description con contenido.",
+          "en": "Then check: Meta description with content."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Head completo.",
+        "en": "Correct document. You practiced: Complete head."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"description\" content=\"Cómo usar caption, th y scope para que una tabla se entienda.\">\n    <title>Tablas accesibles: guía práctica</title>\n  </head>\n  <body>\n    <main>\n      <article>\n        <h1>Tablas accesibles</h1>\n        <p>Cómo usar caption, th y scope para que una tabla se entienda.</p>\n      </article>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "review"
+      ],
+      "concepts": [
+        "title",
+        "description",
+        "h1"
+      ]
+    },
+    {
+      "id": "ex-m12-09",
+      "moduleId": "m12",
+      "lessonId": "m12-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Contenido indexable",
+        "en": "Indexable content"
+      },
+      "brief": {
+        "es": "Estructura un artículo con un solo título principal y secciones claras.",
+        "en": "Structure an article with a single main title and clear sections."
+      },
+      "task": {
+        "es": [
+          "Incluye: Un solo h1",
+          "Incluye: Jerarquía de encabezados",
+          "Incluye: Meta description con contenido",
+          "Incluye: Cantidad de article"
+        ],
+        "en": [
+          "Include: A single h1",
+          "Include: Heading hierarchy",
+          "Include: Meta description with content",
+          "Include: Count of article"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Contenido indexable</title>\n  </head>\n  <body>\n    <main>\n      <h1>Formularios</h1>\n      <h4>Etiquetas</h4>\n      <p>Sin descripción ni orden.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "h1",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Un solo h1",
+            "en": "A single h1"
+          },
+          "message": {
+            "es": "No se cumple: Un solo h1.",
+            "en": "Not met: A single h1."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[name=\"description\"]",
+            "name": "content",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "Meta description con contenido",
+            "en": "Meta description with content"
+          },
+          "message": {
+            "es": "No se cumple: Meta description con contenido.",
+            "en": "Not met: Meta description with content."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "article",
+            "min": 1,
+            "max": 2
+          },
+          "label": {
+            "es": "Cantidad de article",
+            "en": "Count of article"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de article.",
+            "en": "Not met: Count of article."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Un solo h1.",
+          "en": "Start with: A single h1."
+        },
+        {
+          "es": "Después revisa: Jerarquía de encabezados.",
+          "en": "Then check: Heading hierarchy."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Contenido indexable.",
+        "en": "Correct document. You practiced: Indexable content."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"description\" content=\"Cómo nombrar controles y explicar errores en formularios HTML.\">\n    <title>Formularios accesibles: guía práctica</title>\n  </head>\n  <body>\n    <main>\n      <article>\n        <h1>Formularios accesibles</h1>\n        <p>Una guía para nombrar y validar controles.</p>\n        <h2>Etiquetas</h2>\n        <p>Cada control necesita un nombre accesible.</p>\n        <h2>Errores</h2>\n        <p>Los mensajes explican qué corregir.</p>\n      </article>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "headings"
+      ],
+      "concepts": [
+        "h1",
+        "description",
+        "outline"
+      ]
+    },
+    {
+      "id": "ex-m12-10",
+      "moduleId": "m12",
+      "lessonId": "m12-l03",
+      "order": 10,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Repara los metadatos",
+        "en": "Fix the metadata"
+      },
+      "brief": {
+        "es": "Añade una descripción y un título útil sin romper el orden del head.",
+        "en": "Add a description and a useful title without breaking head order."
+      },
+      "task": {
+        "es": [
+          "Incluye: Codificación UTF-8",
+          "Incluye: Meta description con contenido",
+          "Incluye: Título de al menos 10 caracteres",
+          "Incluye: charset antes de title"
+        ],
+        "en": [
+          "Include: UTF-8 encoding",
+          "Include: Meta description with content",
+          "Include: Title of at least 10 characters",
+          "Include: charset before title"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Repara los metadatos</title>\n  </head>\n  <body>\n    <main>\n      <h1>Guía de metadatos</h1>\n      <p>Head incompleto.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[name=\"description\"]",
+            "name": "content",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "Meta description con contenido",
+            "en": "Meta description with content"
+          },
+          "message": {
+            "es": "No se cumple: Meta description con contenido.",
+            "en": "Not met: Meta description with content."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Título de al menos 10 caracteres",
+            "en": "Title of at least 10 characters"
+          },
+          "message": {
+            "es": "No se cumple: Título de al menos 10 caracteres.",
+            "en": "Not met: Title of at least 10 characters."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.order",
+            "before": "meta[charset]",
+            "after": "title"
+          },
+          "label": {
+            "es": "charset antes de title",
+            "en": "charset before title"
+          },
+          "message": {
+            "es": "No se cumple: charset antes de title.",
+            "en": "Not met: charset before title."
+          },
+          "why": {
+            "es": "El orden del documento cambia cómo se interpreta y se navega.",
+            "en": "Document order changes how it is interpreted and navigated."
+          },
+          "hint": {
+            "es": "Reordena los bloques para que aparezcan como se leen.",
+            "en": "Reorder the blocks to match reading order."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Codificación UTF-8.",
+          "en": "Start with: UTF-8 encoding."
+        },
+        {
+          "es": "Después revisa: Meta description con contenido.",
+          "en": "Then check: Meta description with content."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Repara los metadatos.",
+        "en": "Correct document. You practiced: Fix the metadata."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"description\" content=\"Cómo escribir título y descripción para una página HTML.\">\n    <title>Práctica: Metadatos completos</title>\n  </head>\n  <body>\n    <main>\n      <h1>Guía de metadatos</h1>\n      <p>Un head honesto describe la página que existe.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "fix"
+      ],
+      "concepts": [
+        "title",
+        "description",
+        "charset"
+      ]
+    }
+  ]
+}

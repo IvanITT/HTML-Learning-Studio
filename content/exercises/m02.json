@@ -1,0 +1,1327 @@
+{
+  "moduleId": "m02",
+  "exercises": [
+    {
+      "id": "ex-m02-01",
+      "moduleId": "m02",
+      "lessonId": "m02-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Documento completo",
+        "en": "Complete document"
+      },
+      "brief": {
+        "es": "Comprueba que el documento declara doctype, idioma, título y codificación.",
+        "en": "Check that the document declares doctype, language, title, and encoding."
+      },
+      "task": {
+        "es": [
+          "Incluye: Declaración de doctype",
+          "Incluye: Idioma del documento",
+          "Incluye: Título descriptivo",
+          "Incluye: Codificación UTF-8"
+        ],
+        "en": [
+          "Include: Doctype declaration",
+          "Include: Document language",
+          "Include: Descriptive title",
+          "Include: UTF-8 encoding"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          },
+          "message": {
+            "es": "No se cumple: Declaración de doctype.",
+            "en": "Not met: Doctype declaration."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks.",
+            "en": "Without a doctype, the browser may enter quirks mode."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` en la primera línea.",
+            "en": "Add `<!DOCTYPE html>` on the first line."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Declaración de doctype.",
+          "en": "Start with: Doctype declaration."
+        },
+        {
+          "es": "Después revisa: Idioma del documento.",
+          "en": "Then check: Document language."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Documento completo.",
+        "en": "Correct document. You practiced: Complete document."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Documento completo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Documento</h1>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "document",
+        "metadata"
+      ],
+      "concepts": [
+        "doctype",
+        "lang",
+        "title",
+        "charset"
+      ]
+    },
+    {
+      "id": "ex-m02-02",
+      "moduleId": "m02",
+      "lessonId": "m02-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Codificación correcta",
+        "en": "Correct encoding"
+      },
+      "brief": {
+        "es": "Asegura que el navegador interpreta los acentos con UTF-8.",
+        "en": "Make sure the browser interprets accents with UTF-8."
+      },
+      "task": {
+        "es": [
+          "Incluye: Codificación UTF-8",
+          "Incluye: Título descriptivo"
+        ],
+        "en": [
+          "Include: UTF-8 encoding",
+          "Include: Descriptive title"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Codificación UTF-8.",
+          "en": "Start with: UTF-8 encoding."
+        },
+        {
+          "es": "Después revisa: Título descriptivo.",
+          "en": "Then check: Descriptive title."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Codificación correcta.",
+        "en": "Correct document. You practiced: Correct encoding."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Codificación correcta</title>\n  </head>\n  <body>\n    <p>Mañana, mañana.</p>\n  </body>\n</html>",
+      "tags": [
+        "head",
+        "encoding"
+      ],
+      "concepts": [
+        "charset",
+        "utf-8"
+      ]
+    },
+    {
+      "id": "ex-m02-03",
+      "moduleId": "m02",
+      "lessonId": "m02-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Título descriptivo",
+        "en": "Descriptive title"
+      },
+      "brief": {
+        "es": "Escribe un título que identifique la página fuera de contexto.",
+        "en": "Write a title that identifies the page out of context."
+      },
+      "task": {
+        "es": [
+          "Incluye: Título descriptivo",
+          "Incluye: Texto en h1"
+        ],
+        "en": [
+          "Include: Descriptive title",
+          "Include: Text in h1"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 3
+          },
+          "label": {
+            "es": "Texto en h1",
+            "en": "Text in h1"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h1.",
+            "en": "Not met: Text in h1."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Título descriptivo.",
+          "en": "Start with: Descriptive title."
+        },
+        {
+          "es": "Después revisa: Texto en h1.",
+          "en": "Then check: Text in h1."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Título descriptivo.",
+        "en": "Correct document. You practiced: Descriptive title."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Título descriptivo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Recetas</h1>\n      <p>Recetas sencillas para cada día.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "head",
+        "title"
+      ],
+      "concepts": [
+        "title",
+        "h1"
+      ]
+    },
+    {
+      "id": "ex-m02-04",
+      "moduleId": "m02",
+      "lessonId": "m02-l02",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Esqueleto explícito",
+        "en": "Explicit skeleton"
+      },
+      "brief": {
+        "es": "Comprueba la raíz, el head y el título como partes del mismo árbol.",
+        "en": "Check the root, head, and title as parts of one tree."
+      },
+      "task": {
+        "es": [
+          "Incluye: Declaración de doctype",
+          "Incluye: head con hijos title"
+        ],
+        "en": [
+          "Include: Doctype declaration",
+          "Include: head with title children"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          },
+          "message": {
+            "es": "No se cumple: Declaración de doctype.",
+            "en": "Not met: Doctype declaration."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks.",
+            "en": "Without a doctype, the browser may enter quirks mode."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` en la primera línea.",
+            "en": "Add `<!DOCTYPE html>` on the first line."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "head",
+            "childSelector": "title"
+          },
+          "label": {
+            "es": "head con hijos title",
+            "en": "head with title children"
+          },
+          "message": {
+            "es": "No se cumple: head con hijos title.",
+            "en": "Not met: head with title children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Declaración de doctype.",
+          "en": "Start with: Doctype declaration."
+        },
+        {
+          "es": "Después revisa: head con hijos title.",
+          "en": "Then check: head with title children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Esqueleto explícito.",
+        "en": "Correct document. You practiced: Explicit skeleton."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Esqueleto explícito</title>\n  </head>\n  <body>\n    <main>\n      <h1>Esqueleto</h1>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "structure",
+        "head"
+      ],
+      "concepts": [
+        "html",
+        "head",
+        "title"
+      ]
+    },
+    {
+      "id": "ex-m02-05",
+      "moduleId": "m02",
+      "lessonId": "m02-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "head antes de body",
+        "en": "head before body"
+      },
+      "brief": {
+        "es": "Revisa el orden del documento y el nombre de la pestaña.",
+        "en": "Review document order and the tab title."
+      },
+      "task": {
+        "es": [
+          "Incluye: head antes de body",
+          "Incluye: Título descriptivo"
+        ],
+        "en": [
+          "Include: head before body",
+          "Include: Descriptive title"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.order",
+            "before": "head",
+            "after": "body"
+          },
+          "label": {
+            "es": "head antes de body",
+            "en": "head before body"
+          },
+          "message": {
+            "es": "No se cumple: head antes de body.",
+            "en": "Not met: head before body."
+          },
+          "why": {
+            "es": "El orden del documento cambia cómo se interpreta y se navega.",
+            "en": "Document order changes how it is interpreted and navigated."
+          },
+          "hint": {
+            "es": "Reordena los bloques para que aparezcan como se leen.",
+            "en": "Reorder the blocks to match reading order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: head antes de body.",
+          "en": "Start with: head before body."
+        },
+        {
+          "es": "Después revisa: Título descriptivo.",
+          "en": "Then check: Descriptive title."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: head antes de body.",
+        "en": "Correct document. You practiced: head before body."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: head antes de body</title>\n  </head>\n  <body>\n    <main>\n      <h1>Orden</h1>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "structure",
+        "order"
+      ],
+      "concepts": [
+        "head",
+        "body",
+        "order"
+      ]
+    },
+    {
+      "id": "ex-m02-06",
+      "moduleId": "m02",
+      "lessonId": "m02-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Contenido dentro de body",
+        "en": "Content inside body"
+      },
+      "brief": {
+        "es": "Mueve el contenido visible al lugar que le corresponde.",
+        "en": "Move visible content to its proper place."
+      },
+      "task": {
+        "es": [
+          "Incluye: main dentro de body",
+          "Incluye: Elemento h1"
+        ],
+        "en": [
+          "Include: main inside body",
+          "Include: h1 element"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "main",
+            "parentSelector": "body"
+          },
+          "label": {
+            "es": "main dentro de body",
+            "en": "main inside body"
+          },
+          "message": {
+            "es": "No se cumple: main dentro de body.",
+            "en": "Not met: main inside body."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "h1"
+          },
+          "label": {
+            "es": "Elemento h1",
+            "en": "h1 element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento h1.",
+            "en": "Not met: h1 element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: main dentro de body.",
+          "en": "Start with: main inside body."
+        },
+        {
+          "es": "Después revisa: Elemento h1.",
+          "en": "Then check: h1 element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Contenido dentro de body.",
+        "en": "Correct document. You practiced: Content inside body."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Contenido dentro de body</title>\n  </head>\n  <body>\n    <main>\n      <h1>Contenido visible</h1>\n      <p>Todo está dentro de body.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "structure",
+        "body"
+      ],
+      "concepts": [
+        "body",
+        "main"
+      ]
+    },
+    {
+      "id": "ex-m02-07",
+      "moduleId": "m02",
+      "lessonId": "m02-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Idioma principal",
+        "en": "Main language"
+      },
+      "brief": {
+        "es": "Declara el idioma principal en la raíz del documento.",
+        "en": "Declare the main language on the document root."
+      },
+      "task": {
+        "es": [
+          "Incluye: Declaración de doctype",
+          "Incluye: Idioma del documento"
+        ],
+        "en": [
+          "Include: Doctype declaration",
+          "Include: Document language"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          },
+          "message": {
+            "es": "No se cumple: Declaración de doctype.",
+            "en": "Not met: Doctype declaration."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks.",
+            "en": "Without a doctype, the browser may enter quirks mode."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` en la primera línea.",
+            "en": "Add `<!DOCTYPE html>` on the first line."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.lang",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9-]+)*$"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Declaración de doctype.",
+          "en": "Start with: Doctype declaration."
+        },
+        {
+          "es": "Después revisa: Idioma del documento.",
+          "en": "Then check: Document language."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Idioma principal.",
+        "en": "Correct document. You practiced: Main language."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Idioma principal</title>\n  </head>\n  <body>\n    <main>\n      <h1>Idioma</h1>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "lang",
+        "document"
+      ],
+      "concepts": [
+        "lang",
+        "doctype"
+      ]
+    },
+    {
+      "id": "ex-m02-08",
+      "moduleId": "m02",
+      "lessonId": "m02-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Dirección del texto",
+        "en": "Text direction"
+      },
+      "brief": {
+        "es": "Declara la dirección izquierda a derecha de forma explícita.",
+        "en": "Declare left-to-right direction explicitly."
+      },
+      "task": {
+        "es": [
+          "Incluye: html con dir",
+          "Incluye: Idioma del documento"
+        ],
+        "en": [
+          "Include: html with dir",
+          "Include: Document language"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "html",
+            "name": "dir",
+            "equals": "ltr"
+          },
+          "label": {
+            "es": "html con dir",
+            "en": "html with dir"
+          },
+          "message": {
+            "es": "No se cumple: html con dir.",
+            "en": "Not met: html with dir."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: html con dir.",
+          "en": "Start with: html with dir."
+        },
+        {
+          "es": "Después revisa: Idioma del documento.",
+          "en": "Then check: Document language."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Dirección del texto.",
+        "en": "Correct document. You practiced: Text direction."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\" dir=\"ltr\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dirección del texto</title>\n  </head>\n  <body>\n    <p>Texto en español.</p>\n  </body>\n</html>",
+      "tags": [
+        "lang",
+        "direction"
+      ],
+      "concepts": [
+        "dir",
+        "ltr"
+      ]
+    },
+    {
+      "id": "ex-m02-09",
+      "moduleId": "m02",
+      "lessonId": "m02-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Idioma en un fragmento",
+        "en": "Language in a fragment"
+      },
+      "brief": {
+        "es": "Marca un fragmento en otro idioma sin cambiar el idioma principal.",
+        "en": "Mark a fragment in another language without changing the main language."
+      },
+      "task": {
+        "es": [
+          "Incluye: Idioma del documento",
+          "Incluye: p[lang=\"en\"] con lang"
+        ],
+        "en": [
+          "Include: Document language",
+          "Include: p[lang=\"en\"] with lang"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "p[lang=\"en\"]",
+            "name": "lang",
+            "equals": "en"
+          },
+          "label": {
+            "es": "p[lang=\"en\"] con lang",
+            "en": "p[lang=\"en\"] with lang"
+          },
+          "message": {
+            "es": "No se cumple: p[lang=\"en\"] con lang.",
+            "en": "Not met: p[lang=\"en\"] with lang."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Idioma del documento.",
+          "en": "Start with: Document language."
+        },
+        {
+          "es": "Después revisa: p[lang=\"en\"] con lang.",
+          "en": "Then check: p[lang=\"en\"] with lang."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Idioma en un fragmento.",
+        "en": "Correct document. You practiced: Language in a fragment."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Idioma en un fragmento</title>\n  </head>\n  <body>\n    <p>Texto principal.</p>\n    <p lang=\"en\">This is an English fragment.</p>\n  </body>\n</html>",
+      "tags": [
+        "lang",
+        "content"
+      ],
+      "concepts": [
+        "lang",
+        "fragment"
+      ]
+    },
+    {
+      "id": "ex-m02-10",
+      "moduleId": "m02",
+      "lessonId": "m02-l04",
+      "order": 10,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Viewport móvil",
+        "en": "Mobile viewport"
+      },
+      "brief": {
+        "es": "Prepara la página para que los navegadores móviles usen el ancho real.",
+        "en": "Prepare the page so mobile browsers use the real width."
+      },
+      "task": {
+        "es": [
+          "Incluye: Viewport móvil",
+          "Incluye: Título descriptivo"
+        ],
+        "en": [
+          "Include: Mobile viewport",
+          "Include: Descriptive title"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.viewport"
+          },
+          "label": {
+            "es": "Viewport móvil",
+            "en": "Mobile viewport"
+          },
+          "message": {
+            "es": "No se cumple: Viewport móvil.",
+            "en": "Not met: Mobile viewport."
+          },
+          "why": {
+            "es": "El viewport prepara la página para pantallas pequeñas.",
+            "en": "The viewport prepares the page for small screens."
+          },
+          "hint": {
+            "es": "Añade el meta viewport con `width=device-width`.",
+            "en": "Add the viewport meta with `width=device-width`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Viewport móvil.",
+          "en": "Start with: Mobile viewport."
+        },
+        {
+          "es": "Después revisa: Título descriptivo.",
+          "en": "Then check: Descriptive title."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Viewport móvil.",
+        "en": "Correct document. You practiced: Mobile viewport."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Práctica: Viewport móvil</title>\n  </head>\n  <body>\n    <main>\n      <h1>Móvil</h1>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "viewport",
+        "metadata"
+      ],
+      "concepts": [
+        "viewport",
+        "mobile"
+      ]
+    },
+    {
+      "id": "ex-m02-11",
+      "moduleId": "m02",
+      "lessonId": "m02-l04",
+      "order": 11,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Descripción de página",
+        "en": "Page description"
+      },
+      "brief": {
+        "es": "Añade una descripción breve que pueda usarse en una vista previa.",
+        "en": "Add a short description that can be used in a preview."
+      },
+      "task": {
+        "es": [
+          "Incluye: Codificación UTF-8",
+          "Incluye: meta[name=\"description\"] con content"
+        ],
+        "en": [
+          "Include: UTF-8 encoding",
+          "Include: meta[name=\"description\"] with content"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[name=\"description\"]",
+            "name": "content",
+            "minCount": 1
+          },
+          "label": {
+            "es": "meta[name=\"description\"] con content",
+            "en": "meta[name=\"description\"] with content"
+          },
+          "message": {
+            "es": "No se cumple: meta[name=\"description\"] con content.",
+            "en": "Not met: meta[name=\"description\"] with content."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Codificación UTF-8.",
+          "en": "Start with: UTF-8 encoding."
+        },
+        {
+          "es": "Después revisa: meta[name=\"description\"] con content.",
+          "en": "Then check: meta[name=\"description\"] with content."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Descripción de página.",
+        "en": "Correct document. You practiced: Page description."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"description\" content=\"Una página breve sobre estructura HTML.\">\n    <title>Práctica: Descripción de página</title>\n  </head>\n  <body>\n    <main>\n      <h1>Descripción</h1>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "head"
+      ],
+      "concepts": [
+        "description",
+        "meta"
+      ]
+    },
+    {
+      "id": "ex-m02-12",
+      "moduleId": "m02",
+      "lessonId": "m02-l04",
+      "order": 12,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Head completo",
+        "en": "Complete head"
+      },
+      "brief": {
+        "es": "Reúne codificación, viewport, título y descripción en un head ordenado.",
+        "en": "Combine encoding, viewport, title, and description in an ordered head."
+      },
+      "task": {
+        "es": [
+          "Incluye: Codificación UTF-8",
+          "Incluye: Viewport móvil",
+          "Incluye: Título descriptivo",
+          "Incluye: meta[name=\"description\"] con content"
+        ],
+        "en": [
+          "Include: UTF-8 encoding",
+          "Include: Mobile viewport",
+          "Include: Descriptive title",
+          "Include: meta[name=\"description\"] with content"
+        ]
+      },
+      "starter": "<h1>Práctica</h1>\n<p>Contenido incompleto.</p>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.charset"
+          },
+          "label": {
+            "es": "Codificación UTF-8",
+            "en": "UTF-8 encoding"
+          },
+          "message": {
+            "es": "No se cumple: Codificación UTF-8.",
+            "en": "Not met: UTF-8 encoding."
+          },
+          "why": {
+            "es": "La codificación correcta evita caracteres rotos.",
+            "en": "Correct encoding prevents broken characters."
+          },
+          "hint": {
+            "es": "Añade `<meta charset=\"utf-8\">` dentro de `head`.",
+            "en": "Add `<meta charset=\"utf-8\">` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.viewport"
+          },
+          "label": {
+            "es": "Viewport móvil",
+            "en": "Mobile viewport"
+          },
+          "message": {
+            "es": "No se cumple: Viewport móvil.",
+            "en": "Not met: Mobile viewport."
+          },
+          "why": {
+            "es": "El viewport prepara la página para pantallas pequeñas.",
+            "en": "The viewport prepares the page for small screens."
+          },
+          "hint": {
+            "es": "Añade el meta viewport con `width=device-width`.",
+            "en": "Add the viewport meta with `width=device-width`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Añade un `title` descriptivo dentro de `head`.",
+            "en": "Add a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meta[name=\"description\"]",
+            "name": "content",
+            "minCount": 1
+          },
+          "label": {
+            "es": "meta[name=\"description\"] con content",
+            "en": "meta[name=\"description\"] with content"
+          },
+          "message": {
+            "es": "No se cumple: meta[name=\"description\"] con content.",
+            "en": "Not met: meta[name=\"description\"] with content."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Codificación UTF-8.",
+          "en": "Start with: UTF-8 encoding."
+        },
+        {
+          "es": "Después revisa: Viewport móvil.",
+          "en": "Then check: Mobile viewport."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Head completo.",
+        "en": "Correct document. You practiced: Complete head."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"description\" content=\"Un ejemplo de metadatos básicos.\">\n    <title>Práctica: Head completo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Head completo</h1>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "metadata",
+        "head"
+      ],
+      "concepts": [
+        "charset",
+        "viewport",
+        "title",
+        "description"
+      ]
+    }
+  ]
+}

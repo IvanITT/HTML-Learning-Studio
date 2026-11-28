@@ -1,0 +1,55 @@
+{
+  "contentVersion": "1.0.0",
+  "phase": 9,
+  "course": [
+    "course/m01.json",
+    "course/m02.json",
+    "course/m03.json",
+    "course/m04.json",
+    "course/m05.json",
+    "course/m06.json",
+    "course/m07.json",
+    "course/m08.json",
+    "course/m09.json",
+    "course/m10.json",
+    "course/m11.json",
+    "course/m12.json",
+    "course/m13.json",
+    "course/m14.json",
+    "course/m15.json",
+    "course/m16.json",
+    "course/m17.json",
+    "course/m18.json",
+    "course/m19.json",
+    "course/m20.json"
+  ],
+  "exercises": [
+    "exercises/m01.json",
+    "exercises/m02.json",
+    "exercises/m03.json",
+    "exercises/m04.json",
+    "exercises/m05.json",
+    "exercises/m06.json",
+    "exercises/m07.json",
+    "exercises/m08.json",
+    "exercises/m09.json",
+    "exercises/m10.json",
+    "exercises/m11.json",
+    "exercises/m12.json",
+    "exercises/m13.json",
+    "exercises/m14.json",
+    "exercises/m15.json",
+    "exercises/m16.json",
+    "exercises/m17.json",
+    "exercises/m18.json",
+    "exercises/m19.json",
+    "exercises/m20.json"
+  ],
+  "challenges": [
+    "challenges/core.json"
+  ],
+  "reference": [
+    "reference/core.json"
+  ],
+  "search": "search-index.json"
+}

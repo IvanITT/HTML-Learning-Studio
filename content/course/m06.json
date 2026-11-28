@@ -1,0 +1,569 @@
+{
+  "module": {
+    "id": "m06",
+    "number": 6,
+    "title": {
+      "es": "Imágenes y texto alternativo",
+      "en": "Images and alternative text"
+    },
+    "summary": {
+      "es": "Imágenes informativas y decorativas, figuras, fuentes alternativas y carga responsable.",
+      "en": "Informative and decorative images, figures, alternative sources, and responsible loading."
+    },
+    "lessons": [
+      {
+        "id": "m06-l01",
+        "moduleId": "m06",
+        "order": 1,
+        "title": {
+          "es": "Imágenes y texto alternativo",
+          "en": "Images and alternative text"
+        },
+        "summary": {
+          "es": "src, alt y la diferencia entre imagen informativa y decorativa.",
+          "en": "src, alt, and the difference between informative and decorative images."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m04-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Escribir alt útil para imágenes informativas.",
+            "en": "Write useful alt for informative images."
+          },
+          {
+            "es": "Usar alt vacío para imágenes decorativas.",
+            "en": "Use empty alt for decorative images."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`img` es un elemento vacío que carga una imagen desde `src`. El atributo `alt` proporciona una alternativa textual.\n\nSi la imagen transmite información, describe su función en contexto. Si es puramente decorativa, `alt=\"\"` evita que el lector de pantalla la anuncie. Nunca omitas `alt` en una imagen.",
+              "en": "`img` is a void element that loads an image from `src`. The `alt` attribute provides a textual alternative.\n\nIf the image conveys information, describe its function in context. If it is purely decorative, `alt=\"\"` prevents screen readers from announcing it. Never omit `alt` on an image."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<img src=\"grafico.svg\" alt=\"Ventas crecieron un 20 % en el último trimestre.\">\n<img src=\"adorno.svg\" alt=\"\">",
+            "caption": {
+              "es": "Una imagen informativa y una decorativa.",
+              "en": "An informative image and a decorative one."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "El alt no es el nombre del archivo; describe lo que la imagen aporta.",
+              "en": "Alt is not the file name; it describes what the image contributes."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Toda imagen tiene alt.",
+                "Las informativas describen su mensaje.",
+                "Las decorativas usan alt vacío."
+              ],
+              "en": [
+                "Every image has alt.",
+                "Informative images describe their message.",
+                "Decorative images use empty alt."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m06-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "src localiza la imagen.",
+            "alt ofrece una alternativa.",
+            "alt vacío es válido para decoración."
+          ],
+          "en": [
+            "src locates the image.",
+            "alt provides an alternative.",
+            "Empty alt is valid for decoration."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<img src=\"foto.svg\">",
+            "good": "<img src=\"foto.svg\" alt=\"Retrato de Ada Lovelace\">",
+            "why": {
+              "es": "Sin alt, la imagen no tiene alternativa textual.",
+              "en": "Without alt, the image has no textual alternative."
+            }
+          },
+          {
+            "bad": "<img src=\"adorno.svg\" alt=\"adorno\">",
+            "good": "<img src=\"adorno.svg\" alt=\"\">",
+            "why": {
+              "es": "Una imagen decorativa no necesita descripción.",
+              "en": "A decorative image does not need a description."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué alt usarías para una imagen decorativa?",
+              "en": "Which alt would you use for a decorative image?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "alt=\"decoración\"",
+                  "en": "alt=\"decoración\""
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "alt=\"\"",
+                  "en": "alt=\"\""
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Sin alt",
+                  "en": "No alt"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "alt vacío indica que la imagen es decorativa.",
+              "en": "Empty alt marks the image as decorative."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m06-01",
+          "ex-m06-02",
+          "ex-m06-03",
+          "ex-m06-04"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m06-l02",
+        "moduleId": "m06",
+        "order": 2,
+        "title": {
+          "es": "Figuras y fuentes de imagen",
+          "en": "Figures and image sources"
+        },
+        "summary": {
+          "es": "figure, figcaption y picture para imágenes con contexto o alternativas.",
+          "en": "figure, figcaption, and picture for images with context or alternatives."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m06-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Relacionar una imagen con su leyenda.",
+            "en": "Relate an image to its caption."
+          },
+          {
+            "es": "Reconocer el propósito de picture y source.",
+            "en": "Recognize the purpose of picture and source."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`figure` agrupa una imagen y su leyenda; `figcaption` describe el contenido. La leyenda no sustituye al `alt`: uno describe la imagen y la otra aporta contexto.\n\n`picture` permite ofrecer fuentes alternativas según condiciones del navegador. `img` sigue siendo obligatorio dentro de picture como respaldo.",
+              "en": "`figure` groups an image and its caption; `figcaption` describes the content. The caption does not replace `alt`: one describes the image and the other adds context.\n\n`picture` offers alternative sources based on browser conditions. `img` is still required inside picture as a fallback."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<figure>\n  <img src=\"mapa.svg\" alt=\"Mapa del centro de la ciudad.\">\n  <figcaption>Centro histórico, 2026.</figcaption>\n</figure>",
+            "caption": {
+              "es": "figure relaciona imagen y contexto.",
+              "en": "figure relates image and context."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "La leyenda y el alt tienen funciones distintas; no los dupliques sin motivo.",
+              "en": "Caption and alt have different jobs; do not duplicate them without reason."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "figure contiene la imagen.",
+                "figcaption aporta contexto.",
+                "img conserva alt."
+              ],
+              "en": [
+                "figure contains the image.",
+                "figcaption adds context.",
+                "img keeps alt."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m06-05"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "figure agrupa contenido y leyenda.",
+            "figcaption contextualiza.",
+            "picture ofrece fuentes alternativas."
+          ],
+          "en": [
+            "figure groups content and caption.",
+            "figcaption adds context.",
+            "picture offers alternative sources."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<figure><img src=\"mapa.svg\"></figure>",
+            "good": "<figure><img src=\"mapa.svg\" alt=\"Mapa del centro.\"><figcaption>Centro histórico.</figcaption></figure>",
+            "why": {
+              "es": "La imagen necesita alt y la figura necesita contexto.",
+              "en": "The image needs alt and the figure needs context."
+            }
+          },
+          {
+            "bad": "<picture><source srcset=\"a.svg\"></picture>",
+            "good": "<picture><source srcset=\"a.svg\"><img src=\"a.svg\" alt=\"Ejemplo\"></picture>",
+            "why": {
+              "es": "picture necesita un img de respaldo.",
+              "en": "picture needs a fallback img."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento agrupa imagen y leyenda?",
+              "en": "Which element groups an image and caption?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "figure",
+                  "en": "figure"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "picture",
+                  "en": "picture"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "section",
+                  "en": "section"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "figure agrupa contenido autocontenido y su leyenda.",
+              "en": "figure groups self-contained content and its caption."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m06-05",
+          "ex-m06-06",
+          "ex-m06-07"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m06-l03",
+        "moduleId": "m06",
+        "order": 3,
+        "title": {
+          "es": "Carga, tamaño y galería",
+          "en": "Loading, size, and gallery"
+        },
+        "summary": {
+          "es": "Dimensiones, loading y una galería accesible con recursos locales.",
+          "en": "Dimensions, loading, and an accessible gallery with local resources."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m06-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Reservar espacio para evitar saltos de diseño.",
+            "en": "Reserve space to avoid layout shifts."
+          },
+          {
+            "es": "Aplicar loading lazy con criterio.",
+            "en": "Apply loading lazy with judgment."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Declarar `width` y `height` ayuda al navegador a reservar espacio y reduce saltos cuando la imagen carga. Los valores son intrínsecos, no el tamaño CSS final.\n\n`loading=\"lazy\"` retrasa imágenes fuera de la pantalla. No lo uses en la imagen principal visible: puede empeorar la experiencia.",
+              "en": "Declaring `width` and `height` helps the browser reserve space and reduces shifts when the image loads. The values are intrinsic, not the final CSS size.\n\n`loading=\"lazy\"` delays off-screen images. Do not use it on the main visible image: it can make the experience worse."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<img src=\"foto.svg\" alt=\"Fachada del museo\" width=\"640\" height=\"420\" loading=\"lazy\">",
+            "caption": {
+              "es": "Dimensiones y carga diferida para una imagen secundaria.",
+              "en": "Dimensions and lazy loading for a secondary image."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Las dimensiones del atributo no son las dimensiones CSS.",
+              "en": "Attribute dimensions are not CSS dimensions."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Las imágenes tienen dimensiones cuando corresponde.",
+                "La imagen principal no usa lazy.",
+                "La galería conserva alt útil."
+              ],
+              "en": [
+                "Images have dimensions when appropriate.",
+                "The main image does not use lazy.",
+                "The gallery keeps useful alt."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m06-08"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "width y height reservan espacio.",
+            "loading lazy es para imágenes secundarias.",
+            "La galería debe seguir siendo accesible."
+          ],
+          "en": [
+            "width and height reserve space.",
+            "loading lazy is for secondary images.",
+            "The gallery must remain accessible."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<img src=\"foto.svg\" alt=\"Foto\" width=\"100%\">",
+            "good": "<img src=\"foto.svg\" alt=\"Foto\" width=\"640\" height=\"420\">",
+            "why": {
+              "es": "width y height son números intrínsecos, no porcentajes CSS.",
+              "en": "width and height are intrinsic numbers, not CSS percentages."
+            }
+          },
+          {
+            "bad": "<img src=\"logo.svg\" alt=\"Logo\" loading=\"lazy\">",
+            "good": "<img src=\"logo.svg\" alt=\"Logo\">",
+            "why": {
+              "es": "No conviene retrasar la imagen principal visible.",
+              "en": "Do not delay the main visible image."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Para qué sirven width y height en img?",
+              "en": "What are width and height on img for?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Reservar espacio intrínseco",
+                  "en": "Reserve intrinsic space"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Cambiar el color",
+                  "en": "Change color"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Sustituir alt",
+                  "en": "Replace alt"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "Ayudan a reservar espacio y reducir saltos.",
+              "en": "They help reserve space and reduce shifts."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m06-08",
+          "ex-m06-09",
+          "ex-m06-10"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

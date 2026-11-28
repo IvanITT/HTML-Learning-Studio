@@ -1,0 +1,1202 @@
+{
+  "moduleId": "m13",
+  "exercises": [
+    {
+      "id": "ex-m13-01",
+      "moduleId": "m13",
+      "lessonId": "m13-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Id y clase",
+        "en": "Id and class"
+      },
+      "brief": {
+        "es": "Identifica una sección con un id y agrúpala con una clase.",
+        "en": "Identify a section with an id and group it with a class."
+      },
+      "task": {
+        "es": [
+          "Incluye: section con id",
+          "Incluye: section con class"
+        ],
+        "en": [
+          "Include: section with id",
+          "Include: section with class"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Id y clase</title>\n  </head>\n  <body>\n    <main>\n      <section>\n        <h1>Introducción</h1>\n      </section>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "section",
+            "name": "id",
+            "equals": "intro"
+          },
+          "label": {
+            "es": "section con id",
+            "en": "section with id"
+          },
+          "message": {
+            "es": "No se cumple: section con id.",
+            "en": "Not met: section with id."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "section",
+            "name": "class",
+            "equals": "tarjeta"
+          },
+          "label": {
+            "es": "section con class",
+            "en": "section with class"
+          },
+          "message": {
+            "es": "No se cumple: section con class.",
+            "en": "Not met: section with class."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: section con id.",
+          "en": "Start with: section with id."
+        },
+        {
+          "es": "Después revisa: section con class.",
+          "en": "Then check: section with class."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Id y clase.",
+        "en": "Correct document. You practiced: Id and class."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Id y clase</title>\n  </head>\n  <body>\n    <main>\n      <section id=\"intro\" class=\"tarjeta\">\n        <h1>Introducción</h1>\n        <p>Una sección con identidad y estilo compartido.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "identity"
+      ],
+      "concepts": [
+        "id",
+        "class"
+      ]
+    },
+    {
+      "id": "ex-m13-02",
+      "moduleId": "m13",
+      "lessonId": "m13-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "IDs únicos",
+        "en": "Unique IDs"
+      },
+      "brief": {
+        "es": "Da un id distinto a cada sección sin repetir ninguno.",
+        "en": "Give each section a different id without repeating any."
+      },
+      "task": {
+        "es": [
+          "Incluye: IDs únicos",
+          "Incluye: Cantidad de [id]",
+          "Incluye: section con id"
+        ],
+        "en": [
+          "Include: Unique IDs",
+          "Include: Count of [id]",
+          "Include: section with id"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: IDs únicos</title>\n  </head>\n  <body>\n    <main>\n      <section id=\"bloque\">\n        <h1>Resumen</h1>\n      </section>\n      <section id=\"bloque\">\n        <h2>Detalle</h2>\n      </section>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.uniqueIds"
+          },
+          "label": {
+            "es": "IDs únicos",
+            "en": "Unique IDs"
+          },
+          "message": {
+            "es": "No se cumple: IDs únicos.",
+            "en": "Not met: Unique IDs."
+          },
+          "why": {
+            "es": "Los IDs deben ser únicos para que enlaces y etiquetas funcionen.",
+            "en": "IDs must be unique for links and labels to work."
+          },
+          "hint": {
+            "es": "Haz que cada `id` aparezca una sola vez.",
+            "en": "Make each `id` appear only once."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "[id]",
+            "min": 2,
+            "max": 3
+          },
+          "label": {
+            "es": "Cantidad de [id]",
+            "en": "Count of [id]"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de [id].",
+            "en": "Not met: Count of [id]."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "section",
+            "name": "id",
+            "minCount": 2
+          },
+          "label": {
+            "es": "section con id",
+            "en": "section with id"
+          },
+          "message": {
+            "es": "No se cumple: section con id.",
+            "en": "Not met: section with id."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: IDs únicos.",
+          "en": "Start with: Unique IDs."
+        },
+        {
+          "es": "Después revisa: Cantidad de [id].",
+          "en": "Then check: Count of [id]."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: IDs únicos.",
+        "en": "Correct document. You practiced: Unique IDs."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: IDs únicos</title>\n  </head>\n  <body>\n    <main>\n      <section id=\"resumen\">\n        <h1>Resumen</h1>\n        <p>Una vista general.</p>\n      </section>\n      <section id=\"detalle\">\n        <h2>Detalle</h2>\n        <p>La explicación completa.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "identity"
+      ],
+      "concepts": [
+        "id",
+        "unique"
+      ]
+    },
+    {
+      "id": "ex-m13-03",
+      "moduleId": "m13",
+      "lessonId": "m13-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Fragmento en inglés",
+        "en": "English fragment"
+      },
+      "brief": {
+        "es": "Marca un párrafo en inglés sin cambiar el idioma de la página.",
+        "en": "Mark an English paragraph without changing the page language."
+      },
+      "task": {
+        "es": [
+          "Incluye: Idioma del documento",
+          "Incluye: p[lang=\"en\"] con lang",
+          "Incluye: Texto en p[lang=\"en\"]"
+        ],
+        "en": [
+          "Include: Document language",
+          "Include: p[lang=\"en\"] with lang",
+          "Include: Text in p[lang=\"en\"]"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Fragmento en inglés</title>\n  </head>\n  <body>\n    <main>\n      <h1>Idiomas</h1>\n      <p>Texto principal en español.</p>\n      <p>This fragment is written in English.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "p[lang=\"en\"]",
+            "name": "lang",
+            "equals": "en"
+          },
+          "label": {
+            "es": "p[lang=\"en\"] con lang",
+            "en": "p[lang=\"en\"] with lang"
+          },
+          "message": {
+            "es": "No se cumple: p[lang=\"en\"] con lang.",
+            "en": "Not met: p[lang=\"en\"] with lang."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p[lang=\"en\"]",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en p[lang=\"en\"]",
+            "en": "Text in p[lang=\"en\"]"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p[lang=\"en\"].",
+            "en": "Not met: Text in p[lang=\"en\"]."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Idioma del documento.",
+          "en": "Start with: Document language."
+        },
+        {
+          "es": "Después revisa: p[lang=\"en\"] con lang.",
+          "en": "Then check: p[lang=\"en\"] with lang."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Fragmento en inglés.",
+        "en": "Correct document. You practiced: English fragment."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Fragmento en inglés</title>\n  </head>\n  <body>\n    <main>\n      <h1>Idiomas</h1>\n      <p>Texto principal en español.</p>\n      <p lang=\"en\">This fragment is written in English.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "language"
+      ],
+      "concepts": [
+        "lang",
+        "fragment"
+      ]
+    },
+    {
+      "id": "ex-m13-04",
+      "moduleId": "m13",
+      "lessonId": "m13-l01",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Dirección derecha a izquierda",
+        "en": "Right-to-left direction"
+      },
+      "brief": {
+        "es": "Declara un fragmento en árabe con dirección de derecha a izquierda.",
+        "en": "Declare an Arabic fragment with right-to-left direction."
+      },
+      "task": {
+        "es": [
+          "Incluye: p[dir=\"rtl\"] con dir",
+          "Incluye: p[lang=\"ar\"] con lang",
+          "Incluye: Idioma del documento"
+        ],
+        "en": [
+          "Include: p[dir=\"rtl\"] with dir",
+          "Include: p[lang=\"ar\"] with lang",
+          "Include: Document language"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dirección derecha a izquierda</title>\n  </head>\n  <body>\n    <main>\n      <h1>Dirección</h1>\n      <p lang=\"ar\">مرحبا بالعالم</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "p[dir=\"rtl\"]",
+            "name": "dir",
+            "equals": "rtl"
+          },
+          "label": {
+            "es": "p[dir=\"rtl\"] con dir",
+            "en": "p[dir=\"rtl\"] with dir"
+          },
+          "message": {
+            "es": "No se cumple: p[dir=\"rtl\"] con dir.",
+            "en": "Not met: p[dir=\"rtl\"] with dir."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "p[lang=\"ar\"]",
+            "name": "lang",
+            "equals": "ar"
+          },
+          "label": {
+            "es": "p[lang=\"ar\"] con lang",
+            "en": "p[lang=\"ar\"] with lang"
+          },
+          "message": {
+            "es": "No se cumple: p[lang=\"ar\"] con lang.",
+            "en": "Not met: p[lang=\"ar\"] with lang."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: p[dir=\"rtl\"] con dir.",
+          "en": "Start with: p[dir=\"rtl\"] with dir."
+        },
+        {
+          "es": "Después revisa: p[lang=\"ar\"] con lang.",
+          "en": "Then check: p[lang=\"ar\"] with lang."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Dirección derecha a izquierda.",
+        "en": "Correct document. You practiced: Right-to-left direction."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dirección derecha a izquierda</title>\n  </head>\n  <body>\n    <main>\n      <h1>Dirección</h1>\n      <p>Texto principal en español.</p>\n      <p lang=\"ar\" dir=\"rtl\">مرحبا بالعالم</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "language"
+      ],
+      "concepts": [
+        "dir",
+        "rtl",
+        "lang"
+      ]
+    },
+    {
+      "id": "ex-m13-05",
+      "moduleId": "m13",
+      "lessonId": "m13-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Datos del producto",
+        "en": "Product data"
+      },
+      "brief": {
+        "es": "Guarda referencia y existencias como datos propios del documento.",
+        "en": "Store reference and stock as document-specific data."
+      },
+      "task": {
+        "es": [
+          "Incluye: div con data-sku",
+          "Incluye: div con data-stock"
+        ],
+        "en": [
+          "Include: div with data-sku",
+          "Include: div with data-stock"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Datos del producto</title>\n  </head>\n  <body>\n    <main>\n      <h1>Producto</h1>\n      <div class=\"producto\">\n        <p>Teclado compacto.</p>\n      </div>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "div",
+            "name": "data-sku",
+            "equals": "A-12"
+          },
+          "label": {
+            "es": "div con data-sku",
+            "en": "div with data-sku"
+          },
+          "message": {
+            "es": "No se cumple: div con data-sku.",
+            "en": "Not met: div with data-sku."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "div",
+            "name": "data-stock",
+            "equals": "8"
+          },
+          "label": {
+            "es": "div con data-stock",
+            "en": "div with data-stock"
+          },
+          "message": {
+            "es": "No se cumple: div con data-stock.",
+            "en": "Not met: div with data-stock."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: div con data-sku.",
+          "en": "Start with: div with data-sku."
+        },
+        {
+          "es": "Después revisa: div con data-stock.",
+          "en": "Then check: div with data-stock."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Datos del producto.",
+        "en": "Correct document. You practiced: Product data."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Datos del producto</title>\n  </head>\n  <body>\n    <main>\n      <h1>Producto</h1>\n      <div class=\"producto\" data-sku=\"A-12\" data-stock=\"8\">\n        <p>Teclado compacto.</p>\n      </div>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "data"
+      ],
+      "concepts": [
+        "data-*",
+        "dataset"
+      ]
+    },
+    {
+      "id": "ex-m13-06",
+      "moduleId": "m13",
+      "lessonId": "m13-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Borrador oculto",
+        "en": "Hidden draft"
+      },
+      "brief": {
+        "es": "Oculta un borrador que no debe mostrarse y deja visible la noticia.",
+        "en": "Hide a draft that must not be shown and keep the news item visible."
+      },
+      "task": {
+        "es": [
+          "Incluye: p con hidden",
+          "Incluye: Cantidad de p"
+        ],
+        "en": [
+          "Include: p with hidden",
+          "Include: Count of p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Borrador oculto</title>\n  </head>\n  <body>\n    <main>\n      <h1>Noticias</h1>\n      <p>Noticia visible.</p>\n      <p>Borrador pendiente de revisión.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "p",
+            "name": "hidden",
+            "minCount": 1
+          },
+          "label": {
+            "es": "p con hidden",
+            "en": "p with hidden"
+          },
+          "message": {
+            "es": "No se cumple: p con hidden.",
+            "en": "Not met: p with hidden."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "p",
+            "min": 2,
+            "max": 3
+          },
+          "label": {
+            "es": "Cantidad de p",
+            "en": "Count of p"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de p.",
+            "en": "Not met: Count of p."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: p con hidden.",
+          "en": "Start with: p with hidden."
+        },
+        {
+          "es": "Después revisa: Cantidad de p.",
+          "en": "Then check: Count of p."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Borrador oculto.",
+        "en": "Correct document. You practiced: Hidden draft."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Borrador oculto</title>\n  </head>\n  <body>\n    <main>\n      <h1>Noticias</h1>\n      <p>Noticia visible para todo el mundo.</p>\n      <p hidden>Borrador pendiente de revisión.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "state"
+      ],
+      "concepts": [
+        "hidden"
+      ]
+    },
+    {
+      "id": "ex-m13-07",
+      "moduleId": "m13",
+      "lessonId": "m13-l02",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Abreviatura explicada",
+        "en": "Explained abbreviation"
+      },
+      "brief": {
+        "es": "Añade el significado de una sigla con el atributo title.",
+        "en": "Add the meaning of an acronym with the title attribute."
+      },
+      "task": {
+        "es": [
+          "Incluye: abbr con title",
+          "Incluye: Texto en abbr",
+          "Incluye: Idioma del documento"
+        ],
+        "en": [
+          "Include: abbr with title",
+          "Include: Text in abbr",
+          "Include: Document language"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Abreviatura explicada</title>\n  </head>\n  <body>\n    <main>\n      <h1>Siglas</h1>\n      <p>El <abbr>HTML</abbr> describe la estructura.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "abbr",
+            "name": "title",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "abbr con title",
+            "en": "abbr with title"
+          },
+          "message": {
+            "es": "No se cumple: abbr con title.",
+            "en": "Not met: abbr with title."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "abbr",
+            "minLength": 3
+          },
+          "label": {
+            "es": "Texto en abbr",
+            "en": "Text in abbr"
+          },
+          "message": {
+            "es": "No se cumple: Texto en abbr.",
+            "en": "Not met: Text in abbr."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: abbr con title.",
+          "en": "Start with: abbr with title."
+        },
+        {
+          "es": "Después revisa: Texto en abbr.",
+          "en": "Then check: Text in abbr."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Abreviatura explicada.",
+        "en": "Correct document. You practiced: Explained abbreviation."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Abreviatura explicada</title>\n  </head>\n  <body>\n    <main>\n      <h1>Siglas</h1>\n      <p>El <abbr title=\"HyperText Markup Language\">HTML</abbr> describe la estructura.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "title"
+      ],
+      "concepts": [
+        "abbr",
+        "title"
+      ]
+    },
+    {
+      "id": "ex-m13-08",
+      "moduleId": "m13",
+      "lessonId": "m13-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Región editable",
+        "en": "Editable region"
+      },
+      "brief": {
+        "es": "Convierte un bloque en una región editable con texto inicial.",
+        "en": "Turn a block into an editable region with initial text."
+      },
+      "task": {
+        "es": [
+          "Incluye: div con contenteditable",
+          "Incluye: Texto en div"
+        ],
+        "en": [
+          "Include: div with contenteditable",
+          "Include: Text in div"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Región editable</title>\n  </head>\n  <body>\n    <main>\n      <h1>Borrador editable</h1>\n      <div>Escribe aquí tu borrador.</div>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "div",
+            "name": "contenteditable",
+            "equals": "true"
+          },
+          "label": {
+            "es": "div con contenteditable",
+            "en": "div with contenteditable"
+          },
+          "message": {
+            "es": "No se cumple: div con contenteditable.",
+            "en": "Not met: div with contenteditable."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "div",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en div",
+            "en": "Text in div"
+          },
+          "message": {
+            "es": "No se cumple: Texto en div.",
+            "en": "Not met: Text in div."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: div con contenteditable.",
+          "en": "Start with: div with contenteditable."
+        },
+        {
+          "es": "Después revisa: Texto en div.",
+          "en": "Then check: Text in div."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Región editable.",
+        "en": "Correct document. You practiced: Editable region."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Región editable</title>\n  </head>\n  <body>\n    <main>\n      <h1>Borrador editable</h1>\n      <div contenteditable=\"true\">Escribe aquí tu borrador.</div>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "editing"
+      ],
+      "concepts": [
+        "contenteditable"
+      ]
+    },
+    {
+      "id": "ex-m13-09",
+      "moduleId": "m13",
+      "lessonId": "m13-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Ortografía y traducción",
+        "en": "Spelling and translation"
+      },
+      "brief": {
+        "es": "Activa la revisión en un texto inglés y protege un nombre propio.",
+        "en": "Enable spell check on English text and protect a proper name."
+      },
+      "task": {
+        "es": [
+          "Incluye: p[spellcheck] con spellcheck",
+          "Incluye: span con translate",
+          "Incluye: Idioma del documento"
+        ],
+        "en": [
+          "Include: p[spellcheck] with spellcheck",
+          "Include: span with translate",
+          "Include: Document language"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Ortografía y traducción</title>\n  </head>\n  <body>\n    <main>\n      <h1>Marca</h1>\n      <p lang=\"en\">Please check this sentence.</p>\n      <p>El nombre <span>HTML Studio</span> no se traduce.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "p[spellcheck]",
+            "name": "spellcheck",
+            "equals": "true"
+          },
+          "label": {
+            "es": "p[spellcheck] con spellcheck",
+            "en": "p[spellcheck] with spellcheck"
+          },
+          "message": {
+            "es": "No se cumple: p[spellcheck] con spellcheck.",
+            "en": "Not met: p[spellcheck] with spellcheck."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "span",
+            "name": "translate",
+            "equals": "no"
+          },
+          "label": {
+            "es": "span con translate",
+            "en": "span with translate"
+          },
+          "message": {
+            "es": "No se cumple: span con translate.",
+            "en": "Not met: span with translate."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "doc.lang"
+          },
+          "label": {
+            "es": "Idioma del documento",
+            "en": "Document language"
+          },
+          "message": {
+            "es": "No se cumple: Idioma del documento.",
+            "en": "Not met: Document language."
+          },
+          "why": {
+            "es": "El idioma permite pronunciar y traducir el contenido correctamente.",
+            "en": "Language lets content be pronounced and translated correctly."
+          },
+          "hint": {
+            "es": "Añade `lang=\"es\"` al elemento `html`.",
+            "en": "Add `lang=\"es\"` to the `html` element."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: p[spellcheck] con spellcheck.",
+          "en": "Start with: p[spellcheck] with spellcheck."
+        },
+        {
+          "es": "Después revisa: span con translate.",
+          "en": "Then check: span with translate."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Ortografía y traducción.",
+        "en": "Correct document. You practiced: Spelling and translation."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Ortografía y traducción</title>\n  </head>\n  <body>\n    <main>\n      <h1>Marca</h1>\n      <p lang=\"en\" spellcheck=\"true\">Please check this sentence.</p>\n      <p>El nombre <span translate=\"no\">HTML Studio</span> no se traduce.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "editing"
+      ],
+      "concepts": [
+        "spellcheck",
+        "translate"
+      ]
+    },
+    {
+      "id": "ex-m13-10",
+      "moduleId": "m13",
+      "lessonId": "m13-l03",
+      "order": 10,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Estilos fuera del HTML",
+        "en": "Styles out of HTML"
+      },
+      "brief": {
+        "es": "Quita el estilo en línea, conserva la clase y mantén los ids únicos.",
+        "en": "Remove the inline style, keep the class, and keep ids unique."
+      },
+      "task": {
+        "es": [
+          "Incluye: Sin atributo style",
+          "Incluye: section con class",
+          "Incluye: IDs únicos"
+        ],
+        "en": [
+          "Include: No style attribute",
+          "Include: section with class",
+          "Include: Unique IDs"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Estilos fuera del HTML</title>\n  </head>\n  <body>\n    <section style=\"color: red\" class=\"aviso\" id=\"aviso\">\n      <h1>Aviso</h1>\n      <p>Contenido con estilo en línea.</p>\n    </section>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "*",
+            "name": "style"
+          },
+          "label": {
+            "es": "Sin atributo style",
+            "en": "No style attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo style.",
+            "en": "Not met: No style attribute."
+          },
+          "why": {
+            "es": "Evita atributos que mezclan estructura con presentación.",
+            "en": "Avoid attributes that mix structure with presentation."
+          },
+          "hint": {
+            "es": "Quita el atributo y expresa el estilo con CSS si hiciera falta.",
+            "en": "Remove the attribute and use CSS for presentation if needed."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "section",
+            "name": "class",
+            "equals": "aviso"
+          },
+          "label": {
+            "es": "section con class",
+            "en": "section with class"
+          },
+          "message": {
+            "es": "No se cumple: section con class.",
+            "en": "Not met: section with class."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.uniqueIds"
+          },
+          "label": {
+            "es": "IDs únicos",
+            "en": "Unique IDs"
+          },
+          "message": {
+            "es": "No se cumple: IDs únicos.",
+            "en": "Not met: Unique IDs."
+          },
+          "why": {
+            "es": "Los IDs deben ser únicos para que enlaces y etiquetas funcionen.",
+            "en": "IDs must be unique for links and labels to work."
+          },
+          "hint": {
+            "es": "Haz que cada `id` aparezca una sola vez.",
+            "en": "Make each `id` appear only once."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Sin atributo style.",
+          "en": "Start with: No style attribute."
+        },
+        {
+          "es": "Después revisa: section con class.",
+          "en": "Then check: section with class."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Estilos fuera del HTML.",
+        "en": "Correct document. You practiced: Styles out of HTML."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Estilos fuera del HTML</title>\n  </head>\n  <body>\n    <main>\n      <section id=\"aviso\" class=\"aviso\">\n        <h1>Aviso</h1>\n        <p>Contenido sin estilos en línea.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "attributes",
+        "fix",
+        "css"
+      ],
+      "concepts": [
+        "style",
+        "class",
+        "id"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,633 @@
+{
+  "moduleId": "m20",
+  "exercises": [
+    {
+      "id": "ex-m20-01",
+      "moduleId": "m20",
+      "lessonId": "m20-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 3,
+      "estimatedMinutes": 10,
+      "title": {
+        "es": "Etapa 1: esqueleto y landmarks",
+        "en": "Stage 1: shell and landmarks"
+      },
+      "brief": {
+        "es": "Prepara el documento del Jardín del Barrio con metadatos, salto al contenido y pie.",
+        "en": "Prepare the Neighborhood Garden document with metadata, a skip link, and a footer."
+      },
+      "task": {
+        "es": [
+          "Incluye: Declaración de doctype",
+          "Incluye: Viewport móvil",
+          "Incluye: Elemento a[href='#contenido']",
+          "Incluye: Elemento footer"
+        ],
+        "en": [
+          "Include: Doctype declaration",
+          "Include: Mobile viewport",
+          "Include: a[href='#contenido'] element",
+          "Include: footer element"
+        ]
+      },
+      "starter": "<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Jardín del Barrio</title>\n  </head>\n  <body>\n    <header>\n      <p>Jardín del Barrio</p>\n    </header>\n    <main>\n      <h1>Jardín del Barrio</h1>\n      <p>Un huerto comunitario.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.doctype"
+          },
+          "label": {
+            "es": "Declaración de doctype",
+            "en": "Doctype declaration"
+          },
+          "message": {
+            "es": "No se cumple: Declaración de doctype.",
+            "en": "Not met: Doctype declaration."
+          },
+          "why": {
+            "es": "Sin doctype, el navegador puede activar el modo quirks.",
+            "en": "Without a doctype, the browser may enter quirks mode."
+          },
+          "hint": {
+            "es": "Añade `<!DOCTYPE html>` en la primera línea.",
+            "en": "Add `<!DOCTYPE html>` on the first line."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "doc.viewport"
+          },
+          "label": {
+            "es": "Viewport móvil",
+            "en": "Mobile viewport"
+          },
+          "message": {
+            "es": "No se cumple: Viewport móvil.",
+            "en": "Not met: Mobile viewport."
+          },
+          "why": {
+            "es": "El viewport prepara la página para pantallas pequeñas.",
+            "en": "The viewport prepares the page for small screens."
+          },
+          "hint": {
+            "es": "Añade el meta viewport con `width=device-width`.",
+            "en": "Add the viewport meta with `width=device-width`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "a[href='#contenido']"
+          },
+          "label": {
+            "es": "Elemento a[href='#contenido']",
+            "en": "a[href='#contenido'] element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento a[href='#contenido'].",
+            "en": "Not met: a[href='#contenido'] element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "footer"
+          },
+          "label": {
+            "es": "Elemento footer",
+            "en": "footer element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento footer.",
+            "en": "Not met: footer element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El viewport va en `head` y usa `width=device-width`.",
+          "en": "The viewport goes in `head` and uses `width=device-width`."
+        },
+        {
+          "es": "El salto debe apuntar al `id` del `main`.",
+          "en": "The skip link must point to the `id` of `main`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Etapa 1: esqueleto y landmarks.",
+        "en": "Correct document. You practiced: Stage 1: shell and landmarks."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Jardín del Barrio: huerto comunitario</title>\n  </head>\n  <body>\n    <a href=\"#contenido\">Saltar al contenido</a>\n    <header>\n      <p>Jardín del Barrio</p>\n      <nav aria-label=\"Principal\">\n        <a href=\"#proyecto\">Proyecto</a>\n        <a href=\"#actividades\">Actividades</a>\n        <a href=\"#visitas\">Visitas</a>\n      </nav>\n    </header>\n    <main id=\"contenido\">\n      <h1>Jardín del Barrio</h1>\n      <p>Un huerto comunitario abierto a todo el barrio.</p>\n    </main>\n    <footer>\n      <address>Escribe a jardin@ejemplo.test</address>\n    </footer>\n  </body>\n</html>",
+      "tags": [
+        "capstone",
+        "shell",
+        "build"
+      ],
+      "concepts": [
+        "doctype",
+        "viewport",
+        "skip link",
+        "footer"
+      ]
+    },
+    {
+      "id": "ex-m20-02",
+      "moduleId": "m20",
+      "lessonId": "m20-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 3,
+      "estimatedMinutes": 12,
+      "title": {
+        "es": "Etapa 2: esquema de contenido",
+        "en": "Stage 2: content outline"
+      },
+      "brief": {
+        "es": "Da a la página un h1 descriptivo y tres secciones con h2: proyecto, actividades y visitas.",
+        "en": "Give the page a descriptive h1 and three sections with h2: project, activities, and visits."
+      },
+      "task": {
+        "es": [
+          "Incluye: main con hijos h1",
+          "Incluye: Cantidad de section",
+          "Incluye: Jerarquía de encabezados",
+          "Incluye: Texto en h1"
+        ],
+        "en": [
+          "Include: main with h1 children",
+          "Include: Count of section",
+          "Include: Heading hierarchy",
+          "Include: Text in h1"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Esquema del proyecto</title>\n  </head>\n  <body>\n    <main>\n      <h1>Huerto</h1>\n      <h3>El proyecto</h3>\n      <p>Un huerto comunitario.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "main",
+            "childSelector": "h1"
+          },
+          "label": {
+            "es": "main con hijos h1",
+            "en": "main with h1 children"
+          },
+          "message": {
+            "es": "No se cumple: main con hijos h1.",
+            "en": "Not met: main with h1 children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "section",
+            "min": 3,
+            "max": 3
+          },
+          "label": {
+            "es": "Cantidad de section",
+            "en": "Count of section"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de section.",
+            "en": "Not met: Count of section."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 8
+          },
+          "label": {
+            "es": "Texto en h1",
+            "en": "Text in h1"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h1.",
+            "en": "Not met: Text in h1."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El `h1` identifica el proyecto: «Jardín del Barrio», no «Huerto».",
+          "en": "The `h1` identifies the project: \"Neighborhood Garden\", not \"Garden\"."
+        },
+        {
+          "es": "Cada sección empieza con `h2`; no saltes a `h3`.",
+          "en": "Each section starts with `h2`; do not jump to `h3`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Etapa 2: esquema de contenido.",
+        "en": "Correct document. You practiced: Stage 2: content outline."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Jardín del Barrio</title>\n  </head>\n  <body>\n    <main>\n      <h1>Jardín del Barrio</h1>\n      <p>Un huerto comunitario abierto a todo el barrio.</p>\n      <section id=\"proyecto\">\n        <h2>El proyecto</h2>\n        <p>Un espacio compartido para cultivar y aprender.</p>\n      </section>\n      <section id=\"actividades\">\n        <h2>Actividades</h2>\n        <p>Talleres de siembra, poda y recolección.</p>\n      </section>\n      <section id=\"visitas\">\n        <h2>Visitas</h2>\n        <p>El huerto abre al público los sábados.</p>\n      </section>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "capstone",
+        "outline",
+        "sections"
+      ],
+      "concepts": [
+        "h1",
+        "h2",
+        "sections"
+      ]
+    },
+    {
+      "id": "ex-m20-03",
+      "moduleId": "m20",
+      "lessonId": "m20-l01",
+      "order": 3,
+      "type": "complete",
+      "difficulty": 4,
+      "estimatedMinutes": 13,
+      "title": {
+        "es": "Etapa 3: medios y formulario",
+        "en": "Stage 3: media and form"
+      },
+      "brief": {
+        "es": "Añade la figura con leyenda, el detalle plegable y el formulario de inscripción etiquetado.",
+        "en": "Add the figure with a caption, the collapsible detail, and the labeled sign-up form."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto alternativo",
+          "Incluye: Texto en figcaption",
+          "Incluye: details con hijos summary",
+          "Incluye: Etiquetas de formulario"
+        ],
+        "en": [
+          "Include: Alternative text",
+          "Include: Text in figcaption",
+          "Include: details with summary children",
+          "Include: Form labels"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Medios y formulario</title>\n  </head>\n  <body>\n    <main>\n      <h1>Jardín del Barrio</h1>\n      <img src=\"huerto.svg\">\n      <figcaption>Foto</figcaption>\n      <details>\n        <p>Trae guantes y calzado cerrado.</p>\n      </details>\n      <form>\n        <input type=\"text\" name=\"nombre\" placeholder=\"Nombre\">\n        <button type=\"submit\">Apuntarme</button>\n      </form>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "figcaption",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en figcaption",
+            "en": "Text in figcaption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en figcaption.",
+            "en": "Not met: Text in figcaption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "details",
+            "childSelector": "summary"
+          },
+          "label": {
+            "es": "details con hijos summary",
+            "en": "details with summary children"
+          },
+          "message": {
+            "es": "No se cumple: details con hijos summary.",
+            "en": "Not met: details with summary children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id` o envoltura.",
+            "en": "Associate a label using for/id or wrapping."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "La imagen necesita `alt` y la leyenda debe describir la escena.",
+          "en": "The image needs `alt` and the caption should describe the scene."
+        },
+        {
+          "es": "`details` necesita un `summary` que resuma lo que se despliega.",
+          "en": "`details` needs a `summary` that describes what expands."
+        },
+        {
+          "es": "El campo necesita una etiqueta visible asociada con `for`.",
+          "en": "The field needs a visible label associated with `for`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Etapa 3: medios y formulario.",
+        "en": "Correct document. You practiced: Stage 3: media and form."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Medios y formulario</title>\n  </head>\n  <body>\n    <main>\n      <h1>Jardín del Barrio</h1>\n      <figure>\n        <img src=\"huerto.svg\" alt=\"Hileras de verduras en el huerto comunitario\">\n        <figcaption>El huerto en la cosecha de octubre.</figcaption>\n      </figure>\n      <details>\n        <summary>Qué llevar al taller</summary>\n        <p>Trae guantes y calzado cerrado.</p>\n      </details>\n      <form>\n        <label for=\"nombre\">Nombre</label>\n        <input id=\"nombre\" type=\"text\" name=\"nombre\">\n        <button type=\"submit\">Apuntarme</button>\n      </form>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "capstone",
+        "media",
+        "forms"
+      ],
+      "concepts": [
+        "figure",
+        "details",
+        "labels"
+      ]
+    },
+    {
+      "id": "ex-m20-04",
+      "moduleId": "m20",
+      "lessonId": "m20-l01",
+      "order": 4,
+      "type": "review",
+      "difficulty": 4,
+      "estimatedMinutes": 15,
+      "title": {
+        "es": "Etapa 4: revisión final",
+        "en": "Stage 4: final review"
+      },
+      "brief": {
+        "es": "La entrega tiene un título pobre, saltos de encabezado, un enlace vacío y un campo sin etiqueta. Corrígela.",
+        "en": "The delivery has a weak title, heading jumps, an empty link, and an unlabeled field. Fix it."
+      },
+      "task": {
+        "es": [
+          "Incluye: Título descriptivo",
+          "Incluye: Jerarquía de encabezados",
+          "Incluye: Enlaces con nombre",
+          "Incluye: Etiquetas de formulario"
+        ],
+        "en": [
+          "Include: Descriptive title",
+          "Include: Heading hierarchy",
+          "Include: Named links",
+          "Include: Form labels"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Huerto</title>\n  </head>\n  <body>\n    <header>\n      <nav aria-label=\"Principal\">\n        <a href=\"#proyecto\">Proyecto</a>\n        <a href=\"#actividades\"></a>\n      </nav>\n    </header>\n    <main>\n      <h1>Jardín del Barrio</h1>\n      <h4>El proyecto</h4>\n      <form>\n        <input type=\"text\" name=\"nombre\" placeholder=\"Nombre\">\n        <button type=\"submit\">Apuntarme</button>\n      </form>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "doc.title",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Título descriptivo",
+            "en": "Descriptive title"
+          },
+          "message": {
+            "es": "No se cumple: Título descriptivo.",
+            "en": "Not met: Descriptive title."
+          },
+          "why": {
+            "es": "El título identifica la página fuera de su contexto.",
+            "en": "The title identifies the page out of context."
+          },
+          "hint": {
+            "es": "Escribe un `title` descriptivo dentro de `head`.",
+            "en": "Write a descriptive `title` inside `head`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id` o envoltura.",
+            "en": "Associate a label using for/id or wrapping."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "El `title` debe identificar el sitio y la página.",
+          "en": "The `title` must identify the site and the page."
+        },
+        {
+          "es": "El enlace vacío y el campo sin etiqueta son fallos de accesibilidad.",
+          "en": "The empty link and the unlabeled field are accessibility failures."
+        },
+        {
+          "es": "Después de `h1` viene `h2`, y las secciones necesitan su encabezado.",
+          "en": "After `h1` comes `h2`, and sections need their heading."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Etapa 4: revisión final.",
+        "en": "Correct document. You practiced: Stage 4: final review."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Jardín del Barrio: huerto comunitario</title>\n  </head>\n  <body>\n    <a href=\"#contenido\">Saltar al contenido</a>\n    <header>\n      <p>Jardín del Barrio</p>\n      <nav aria-label=\"Principal\">\n        <a href=\"#proyecto\">Proyecto</a>\n        <a href=\"#actividades\">Actividades</a>\n        <a href=\"#visitas\">Visitas</a>\n      </nav>\n    </header>\n    <main id=\"contenido\">\n      <h1>Jardín del Barrio</h1>\n      <p>Un huerto comunitario abierto a todo el barrio.</p>\n      <section id=\"proyecto\">\n        <h2>El proyecto</h2>\n        <figure>\n          <img src=\"huerto.svg\" alt=\"Hileras de verduras en el huerto comunitario\">\n          <figcaption>El huerto en la cosecha de octubre.</figcaption>\n        </figure>\n      </section>\n      <section id=\"actividades\">\n        <h2>Actividades</h2>\n        <details>\n          <summary>Qué llevar al taller</summary>\n          <p>Trae guantes y calzado cerrado.</p>\n        </details>\n      </section>\n      <section id=\"visitas\">\n        <h2>Visitas</h2>\n        <table>\n          <caption>Horario de visitas</caption>\n          <thead>\n            <tr><th scope=\"col\">Día</th><th scope=\"col\">Horario</th></tr>\n          </thead>\n          <tbody>\n            <tr><td>Sábado</td><td>10:00–13:00</td></tr>\n          </tbody>\n        </table>\n      </section>\n      <form>\n        <label for=\"nombre\">Nombre</label>\n        <input id=\"nombre\" type=\"text\" name=\"nombre\">\n        <button type=\"submit\">Apuntarme</button>\n      </form>\n    </main>\n    <footer>\n      <address>Escribe a jardin@ejemplo.test</address>\n    </footer>\n  </body>\n</html>",
+      "tags": [
+        "capstone",
+        "review",
+        "a11y"
+      ],
+      "concepts": [
+        "title",
+        "heading order",
+        "link text",
+        "labels"
+      ]
+    }
+  ]
+}

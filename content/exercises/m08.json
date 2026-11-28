@@ -1,0 +1,1638 @@
+{
+  "moduleId": "m08",
+  "exercises": [
+    {
+      "id": "ex-m08-01",
+      "moduleId": "m08",
+      "lessonId": "m08-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Tres bloques",
+        "en": "Three blocks"
+      },
+      "brief": {
+        "es": "Divide la página en cabecera, contenido principal y pie.",
+        "en": "Split the page into header, main content, and footer."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento header",
+          "Incluye: Elemento main",
+          "Incluye: Elemento footer"
+        ],
+        "en": [
+          "Include: header element",
+          "Include: main element",
+          "Include: footer element"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tres bloques</title>\n  </head>\n  <body>\n    <div>\n      <h1>Guía de estructura</h1>\n      <p>Contenido sin landmarks.</p>\n    </div>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "header"
+          },
+          "label": {
+            "es": "Elemento header",
+            "en": "header element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento header.",
+            "en": "Not met: header element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "footer"
+          },
+          "label": {
+            "es": "Elemento footer",
+            "en": "footer element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento footer.",
+            "en": "Not met: footer element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento header.",
+          "en": "Start with: header element."
+        },
+        {
+          "es": "Después revisa: Elemento main.",
+          "en": "Then check: main element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Tres bloques.",
+        "en": "Correct document. You practiced: Three blocks."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tres bloques</title>\n  </head>\n  <body>\n    <header>\n      <p>Estudio HTML</p>\n    </header>\n    <main>\n      <h1>Guía de estructura</h1>\n      <p>Contenido principal de la página.</p>\n    </main>\n    <footer>\n      <p>© 2026 Estudio HTML</p>\n    </footer>\n  </body>\n</html>",
+      "tags": [
+        "semantics",
+        "landmarks"
+      ],
+      "concepts": [
+        "header",
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "id": "ex-m08-02",
+      "moduleId": "m08",
+      "lessonId": "m08-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Un solo main",
+        "en": "A single main"
+      },
+      "brief": {
+        "es": "Deja un único contenido principal y coloca el título dentro.",
+        "en": "Keep a single main content region and place the title inside it."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de main",
+          "Incluye: h1 dentro de main",
+          "Incluye: Texto en h1"
+        ],
+        "en": [
+          "Include: Count of main",
+          "Include: h1 inside main",
+          "Include: Text in h1"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Un solo main</title>\n  </head>\n  <body>\n    <header><p>Estudio</p></header>\n    <main>\n      <h1>Contenido principal</h1>\n    </main>\n    <main>\n      <p>Segundo main duplicado.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "main",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de main",
+            "en": "Count of main"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de main.",
+            "en": "Not met: Count of main."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "h1",
+            "parentSelector": "main"
+          },
+          "label": {
+            "es": "h1 dentro de main",
+            "en": "h1 inside main"
+          },
+          "message": {
+            "es": "No se cumple: h1 dentro de main.",
+            "en": "Not met: h1 inside main."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en h1",
+            "en": "Text in h1"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h1.",
+            "en": "Not met: Text in h1."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cantidad de main.",
+          "en": "Start with: Count of main."
+        },
+        {
+          "es": "Después revisa: h1 dentro de main.",
+          "en": "Then check: h1 inside main."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Un solo main.",
+        "en": "Correct document. You practiced: A single main."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Un solo main</title>\n  </head>\n  <body>\n    <header>\n      <p>Estudio HTML</p>\n    </header>\n    <main>\n      <h1>Contenido principal</h1>\n      <p>Todo lo central vive aquí.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "landmarks",
+        "structure"
+      ],
+      "concepts": [
+        "main",
+        "h1"
+      ]
+    },
+    {
+      "id": "ex-m08-03",
+      "moduleId": "m08",
+      "lessonId": "m08-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Cabecera con título y pie",
+        "en": "Header title and footer"
+      },
+      "brief": {
+        "es": "Pon el título del sitio en la cabecera y la información de contacto en el pie.",
+        "en": "Put the site title in the header and contact information in the footer."
+      },
+      "task": {
+        "es": [
+          "Incluye: header con hijos h1",
+          "Incluye: Elemento footer",
+          "Incluye: Texto en footer"
+        ],
+        "en": [
+          "Include: header with h1 children",
+          "Include: footer element",
+          "Include: Text in footer"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabecera con título y pie</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "header",
+            "childSelector": "h1"
+          },
+          "label": {
+            "es": "header con hijos h1",
+            "en": "header with h1 children"
+          },
+          "message": {
+            "es": "No se cumple: header con hijos h1.",
+            "en": "Not met: header with h1 children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "footer"
+          },
+          "label": {
+            "es": "Elemento footer",
+            "en": "footer element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento footer.",
+            "en": "Not met: footer element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "footer",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en footer",
+            "en": "Text in footer"
+          },
+          "message": {
+            "es": "No se cumple: Texto en footer.",
+            "en": "Not met: Text in footer."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: header con hijos h1.",
+          "en": "Start with: header with h1 children."
+        },
+        {
+          "es": "Después revisa: Elemento footer.",
+          "en": "Then check: footer element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Cabecera con título y pie.",
+        "en": "Correct document. You practiced: Header title and footer."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabecera con título y pie</title>\n  </head>\n  <body>\n    <header>\n      <h1>Estudio HTML</h1>\n    </header>\n    <main>\n      <h2>Bienvenida</h2>\n      <p>Un espacio para aprender marcado.</p>\n    </main>\n    <footer>\n      <p>Contacto: hola@ejemplo.test</p>\n    </footer>\n  </body>\n</html>",
+      "tags": [
+        "header",
+        "footer"
+      ],
+      "concepts": [
+        "header",
+        "footer",
+        "h1"
+      ]
+    },
+    {
+      "id": "ex-m08-04",
+      "moduleId": "m08",
+      "lessonId": "m08-l02",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Navegación con lista",
+        "en": "Navigation with a list"
+      },
+      "brief": {
+        "es": "Agrupa los enlaces principales en nav con una lista.",
+        "en": "Group the main links in nav with a list."
+      },
+      "task": {
+        "es": [
+          "Incluye: nav con hijos ul",
+          "Incluye: Estructura de lista",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: nav with ul children",
+          "Include: List structure",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Navegación con lista</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "nav",
+            "childSelector": "ul"
+          },
+          "label": {
+            "es": "nav con hijos ul",
+            "en": "nav with ul children"
+          },
+          "message": {
+            "es": "No se cumple: nav con hijos ul.",
+            "en": "Not met: nav with ul children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "list.structure"
+          },
+          "label": {
+            "es": "Estructura de lista",
+            "en": "List structure"
+          },
+          "message": {
+            "es": "No se cumple: Estructura de lista.",
+            "en": "Not met: List structure."
+          },
+          "why": {
+            "es": "Una lista válida contiene elementos li directos.",
+            "en": "A valid list contains direct li children."
+          },
+          "hint": {
+            "es": "Usa `li` como hijos directos de la lista.",
+            "en": "Use `li` as direct children of the list."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: nav con hijos ul.",
+          "en": "Start with: nav with ul children."
+        },
+        {
+          "es": "Después revisa: Estructura de lista.",
+          "en": "Then check: List structure."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Navegación con lista.",
+        "en": "Correct document. You practiced: Navigation with a list."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Navegación con lista</title>\n  </head>\n  <body>\n    <header>\n      <h1>Estudio HTML</h1>\n    </header>\n    <nav aria-label=\"Principal\">\n      <ul>\n        <li><a href=\"#cursos\">Cursos</a></li>\n        <li><a href=\"#contacto\">Contacto</a></li>\n      </ul>\n    </nav>\n    <main id=\"contenido\">\n      <h2>Cursos</h2>\n      <p>Una selección de cursos breves.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "navigation",
+        "lists"
+      ],
+      "concepts": [
+        "nav",
+        "ul",
+        "li"
+      ]
+    },
+    {
+      "id": "ex-m08-05",
+      "moduleId": "m08",
+      "lessonId": "m08-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Artículo con sección",
+        "en": "Article with a section"
+      },
+      "brief": {
+        "es": "Coloca un artículo dentro de main y divídelo en una sección con su encabezado.",
+        "en": "Place an article inside main and split it into a section with its heading."
+      },
+      "task": {
+        "es": [
+          "Incluye: article dentro de main",
+          "Incluye: article con hijos h1",
+          "Incluye: Cantidad de section",
+          "Incluye: Jerarquía de encabezados"
+        ],
+        "en": [
+          "Include: article inside main",
+          "Include: article with h1 children",
+          "Include: Count of section",
+          "Include: Heading hierarchy"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Artículo con sección</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "article",
+            "parentSelector": "main"
+          },
+          "label": {
+            "es": "article dentro de main",
+            "en": "article inside main"
+          },
+          "message": {
+            "es": "No se cumple: article dentro de main.",
+            "en": "Not met: article inside main."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "article",
+            "childSelector": "h1"
+          },
+          "label": {
+            "es": "article con hijos h1",
+            "en": "article with h1 children"
+          },
+          "message": {
+            "es": "No se cumple: article con hijos h1.",
+            "en": "Not met: article with h1 children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "section",
+            "min": 1,
+            "max": 2
+          },
+          "label": {
+            "es": "Cantidad de section",
+            "en": "Count of section"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de section.",
+            "en": "Not met: Count of section."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: article dentro de main.",
+          "en": "Start with: article inside main."
+        },
+        {
+          "es": "Después revisa: article con hijos h1.",
+          "en": "Then check: article with h1 children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Artículo con sección.",
+        "en": "Correct document. You practiced: Article with a section."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Artículo con sección</title>\n  </head>\n  <body>\n    <main>\n      <article>\n        <h1>Guía de tablas</h1>\n        <p>Una introducción al contenido.</p>\n        <section>\n          <h2>Cabeceras</h2>\n          <p>Las cabeceras explican cada columna.</p>\n        </section>\n      </article>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "article",
+        "sections"
+      ],
+      "concepts": [
+        "article",
+        "section",
+        "h2"
+      ]
+    },
+    {
+      "id": "ex-m08-06",
+      "moduleId": "m08",
+      "lessonId": "m08-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Nota complementaria",
+        "en": "Complementary note"
+      },
+      "brief": {
+        "es": "Añade una nota al margen que no interrumpa el contenido principal.",
+        "en": "Add a side note that does not interrupt the main content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento aside",
+          "Incluye: aside con aria-label",
+          "Incluye: Texto en aside"
+        ],
+        "en": [
+          "Include: aside element",
+          "Include: aside with aria-label",
+          "Include: Text in aside"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Nota complementaria</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "aside"
+          },
+          "label": {
+            "es": "Elemento aside",
+            "en": "aside element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento aside.",
+            "en": "Not met: aside element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "aside",
+            "name": "aria-label"
+          },
+          "label": {
+            "es": "aside con aria-label",
+            "en": "aside with aria-label"
+          },
+          "message": {
+            "es": "No se cumple: aside con aria-label.",
+            "en": "Not met: aside with aria-label."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "aside",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en aside",
+            "en": "Text in aside"
+          },
+          "message": {
+            "es": "No se cumple: Texto en aside.",
+            "en": "Not met: Text in aside."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento aside.",
+          "en": "Start with: aside element."
+        },
+        {
+          "es": "Después revisa: aside con aria-label.",
+          "en": "Then check: aside with aria-label."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Nota complementaria.",
+        "en": "Correct document. You practiced: Complementary note."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Nota complementaria</title>\n  </head>\n  <body>\n    <main>\n      <h1>Artículo</h1>\n      <p>El contenido principal del artículo.</p>\n      <aside aria-label=\"Nota relacionada\">\n        <p>Este artículo se revisó en noviembre de 2026.</p>\n      </aside>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "aside",
+        "landmarks"
+      ],
+      "concepts": [
+        "aside",
+        "aria-label"
+      ]
+    },
+    {
+      "id": "ex-m08-07",
+      "moduleId": "m08",
+      "lessonId": "m08-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Enlace de salto",
+        "en": "Skip link"
+      },
+      "brief": {
+        "es": "Permite saltar el menú y llegar al contenido principal.",
+        "en": "Let people skip the menu and reach the main content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Enlaces con nombre",
+          "Incluye: a con href",
+          "Incluye: main con id"
+        ],
+        "en": [
+          "Include: Named links",
+          "Include: a with href",
+          "Include: main with id"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Enlace de salto</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "a",
+            "name": "href",
+            "equals": "#contenido"
+          },
+          "label": {
+            "es": "a con href",
+            "en": "a with href"
+          },
+          "message": {
+            "es": "No se cumple: a con href.",
+            "en": "Not met: a with href."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "main",
+            "name": "id",
+            "equals": "contenido"
+          },
+          "label": {
+            "es": "main con id",
+            "en": "main with id"
+          },
+          "message": {
+            "es": "No se cumple: main con id.",
+            "en": "Not met: main with id."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Enlaces con nombre.",
+          "en": "Start with: Named links."
+        },
+        {
+          "es": "Después revisa: a con href.",
+          "en": "Then check: a with href."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Enlace de salto.",
+        "en": "Correct document. You practiced: Skip link."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Enlace de salto</title>\n  </head>\n  <body>\n    <a href=\"#contenido\">Saltar al contenido principal</a>\n    <header>\n      <h1>Estudio HTML</h1>\n    </header>\n    <main id=\"contenido\">\n      <h2>Cursos</h2>\n      <p>Contenido al que se salta.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "navigation",
+        "a11y"
+      ],
+      "concepts": [
+        "skip link",
+        "id"
+      ]
+    },
+    {
+      "id": "ex-m08-08",
+      "moduleId": "m08",
+      "lessonId": "m08-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Dos navegaciones con nombre",
+        "en": "Two named navigations"
+      },
+      "brief": {
+        "es": "Crea una navegación principal y otra de pie, ambas identificables.",
+        "en": "Create a main navigation and a footer navigation, both identifiable."
+      },
+      "task": {
+        "es": [
+          "Incluye: nav con aria-label",
+          "Incluye: Cantidad de nav",
+          "Incluye: Enlaces con nombre"
+        ],
+        "en": [
+          "Include: nav with aria-label",
+          "Include: Count of nav",
+          "Include: Named links"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dos navegaciones con nombre</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "nav",
+            "name": "aria-label",
+            "minCount": 2
+          },
+          "label": {
+            "es": "nav con aria-label",
+            "en": "nav with aria-label"
+          },
+          "message": {
+            "es": "No se cumple: nav con aria-label.",
+            "en": "Not met: nav with aria-label."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "nav",
+            "min": 2,
+            "max": 2
+          },
+          "label": {
+            "es": "Cantidad de nav",
+            "en": "Count of nav"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de nav.",
+            "en": "Not met: Count of nav."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: nav con aria-label.",
+          "en": "Start with: nav with aria-label."
+        },
+        {
+          "es": "Después revisa: Cantidad de nav.",
+          "en": "Then check: Count of nav."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Dos navegaciones con nombre.",
+        "en": "Correct document. You practiced: Two named navigations."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dos navegaciones con nombre</title>\n  </head>\n  <body>\n    <header>\n      <h1>Estudio HTML</h1>\n      <nav aria-label=\"Principal\">\n        <a href=\"#cursos\">Cursos</a>\n      </nav>\n    </header>\n    <main>\n      <h2>Cursos</h2>\n      <p>Contenido del curso.</p>\n    </main>\n    <nav aria-label=\"Pie de página\">\n      <a href=\"#privacidad\">Privacidad</a>\n    </nav>\n  </body>\n</html>",
+      "tags": [
+        "navigation",
+        "a11y"
+      ],
+      "concepts": [
+        "nav",
+        "aria-label"
+      ]
+    },
+    {
+      "id": "ex-m08-09",
+      "moduleId": "m08",
+      "lessonId": "m08-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Landmarks únicos",
+        "en": "Unique landmarks"
+      },
+      "brief": {
+        "es": "Deja una cabecera, un contenido principal y un pie, sin duplicados.",
+        "en": "Leave one header, one main, and one footer, without duplicates."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de main",
+          "Incluye: Cantidad de header",
+          "Incluye: Cantidad de footer",
+          "Incluye: Jerarquía de encabezados"
+        ],
+        "en": [
+          "Include: Count of main",
+          "Include: Count of header",
+          "Include: Count of footer",
+          "Include: Heading hierarchy"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Landmarks únicos</title>\n  </head>\n  <body>\n    <header><h1>Estudio</h1></header>\n    <main><p>Principal.</p></main>\n    <header><p>Cabecera duplicada.</p></header>\n    <footer><p>Pie.</p></footer>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "main",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de main",
+            "en": "Count of main"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de main.",
+            "en": "Not met: Count of main."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "header",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de header",
+            "en": "Count of header"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de header.",
+            "en": "Not met: Count of header."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "footer",
+            "min": 1,
+            "max": 1
+          },
+          "label": {
+            "es": "Cantidad de footer",
+            "en": "Count of footer"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de footer.",
+            "en": "Not met: Count of footer."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cantidad de main.",
+          "en": "Start with: Count of main."
+        },
+        {
+          "es": "Después revisa: Cantidad de header.",
+          "en": "Then check: Count of header."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Landmarks únicos.",
+        "en": "Correct document. You practiced: Unique landmarks."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Landmarks únicos</title>\n  </head>\n  <body>\n    <header>\n      <h1>Estudio HTML</h1>\n    </header>\n    <main>\n      <h2>Contenido</h2>\n      <p>Una sola región principal.</p>\n    </main>\n    <footer>\n      <p>© 2026 Estudio HTML</p>\n    </footer>\n  </body>\n</html>",
+      "tags": [
+        "landmarks",
+        "count"
+      ],
+      "concepts": [
+        "main",
+        "header",
+        "footer"
+      ]
+    },
+    {
+      "id": "ex-m08-10",
+      "moduleId": "m08",
+      "lessonId": "m08-l04",
+      "order": 10,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Página con landmarks",
+        "en": "Page with landmarks"
+      },
+      "brief": {
+        "es": "Construye una página completa con cabecera, navegación, main y pie.",
+        "en": "Build a complete page with header, navigation, main, and footer."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento header",
+          "Incluye: Elemento nav",
+          "Incluye: Elemento main",
+          "Incluye: Elemento footer"
+        ],
+        "en": [
+          "Include: header element",
+          "Include: nav element",
+          "Include: main element",
+          "Include: footer element"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página con landmarks</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "header"
+          },
+          "label": {
+            "es": "Elemento header",
+            "en": "header element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento header.",
+            "en": "Not met: header element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "nav"
+          },
+          "label": {
+            "es": "Elemento nav",
+            "en": "nav element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento nav.",
+            "en": "Not met: nav element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "footer"
+          },
+          "label": {
+            "es": "Elemento footer",
+            "en": "footer element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento footer.",
+            "en": "Not met: footer element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento header.",
+          "en": "Start with: header element."
+        },
+        {
+          "es": "Después revisa: Elemento nav.",
+          "en": "Then check: nav element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Página con landmarks.",
+        "en": "Correct document. You practiced: Page with landmarks."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página con landmarks</title>\n  </head>\n  <body>\n    <header>\n      <h1>Estudio HTML</h1>\n      <nav aria-label=\"Principal\">\n        <a href=\"#cursos\">Cursos</a>\n      </nav>\n    </header>\n    <main>\n      <h2>Cursos</h2>\n      <p>Una selección de cursos breves.</p>\n    </main>\n    <footer>\n      <p>© 2026 Estudio HTML</p>\n    </footer>\n  </body>\n</html>",
+      "tags": [
+        "landmarks",
+        "page"
+      ],
+      "concepts": [
+        "header",
+        "nav",
+        "main",
+        "footer"
+      ]
+    },
+    {
+      "id": "ex-m08-11",
+      "moduleId": "m08",
+      "lessonId": "m08-l04",
+      "order": 11,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Esquema sin saltos",
+        "en": "Outline without gaps"
+      },
+      "brief": {
+        "es": "Organiza un artículo en dos secciones sin romper la jerarquía.",
+        "en": "Organize an article into two sections without breaking the hierarchy."
+      },
+      "task": {
+        "es": [
+          "Incluye: Jerarquía de encabezados",
+          "Incluye: Cantidad de section",
+          "Incluye: Texto en h2"
+        ],
+        "en": [
+          "Include: Heading hierarchy",
+          "Include: Count of section",
+          "Include: Text in h2"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Esquema sin saltos</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.headingOrder"
+          },
+          "label": {
+            "es": "Jerarquía de encabezados",
+            "en": "Heading hierarchy"
+          },
+          "message": {
+            "es": "No se cumple: Jerarquía de encabezados.",
+            "en": "Not met: Heading hierarchy."
+          },
+          "why": {
+            "es": "Una jerarquía sin saltos facilita la navegación.",
+            "en": "A hierarchy without gaps makes navigation easier."
+          },
+          "hint": {
+            "es": "No saltes niveles: h1, h2, h3.",
+            "en": "Do not skip levels: h1, h2, h3."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "section",
+            "min": 2,
+            "max": 3
+          },
+          "label": {
+            "es": "Cantidad de section",
+            "en": "Count of section"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de section.",
+            "en": "Not met: Count of section."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h2",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en h2",
+            "en": "Text in h2"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h2.",
+            "en": "Not met: Text in h2."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Jerarquía de encabezados.",
+          "en": "Start with: Heading hierarchy."
+        },
+        {
+          "es": "Después revisa: Cantidad de section.",
+          "en": "Then check: Count of section."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Esquema sin saltos.",
+        "en": "Correct document. You practiced: Outline without gaps."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Esquema sin saltos</title>\n  </head>\n  <body>\n    <main>\n      <article>\n        <h1>Guía de estructura</h1>\n        <p>Introducción.</p>\n        <section>\n          <h2>Landmarks</h2>\n          <p>Zonas identificables.</p>\n        </section>\n        <section>\n          <h2>Encabezados</h2>\n          <p>Niveles coherentes.</p>\n        </section>\n      </article>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "headings",
+        "outline"
+      ],
+      "concepts": [
+        "h1",
+        "h2",
+        "section"
+      ]
+    },
+    {
+      "id": "ex-m08-12",
+      "moduleId": "m08",
+      "lessonId": "m08-l04",
+      "order": 12,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Repara la estructura",
+        "en": "Fix the structure"
+      },
+      "brief": {
+        "es": "Sustituye los divs por landmarks y cierra el marcado pendiente.",
+        "en": "Replace the divs with landmarks and close the pending markup."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas equilibradas",
+          "Incluye: Elemento main",
+          "Incluye: Elemento header"
+        ],
+        "en": [
+          "Include: Balanced tags",
+          "Include: main element",
+          "Include: header element"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Repara la estructura</title>\n  </head>\n  <body>\n    <div>\n      <h1>Mi página</h1>\n      <p>Contenido sin estructura semántica.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "header"
+          },
+          "label": {
+            "es": "Elemento header",
+            "en": "header element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento header.",
+            "en": "Not met: header element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas equilibradas.",
+          "en": "Start with: Balanced tags."
+        },
+        {
+          "es": "Después revisa: Elemento main.",
+          "en": "Then check: main element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Repara la estructura.",
+        "en": "Correct document. You practiced: Fix the structure."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Repara la estructura</title>\n  </head>\n  <body>\n    <header>\n      <h1>Mi página</h1>\n    </header>\n    <main>\n      <p>Contenido con estructura semántica.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "landmarks",
+        "fix"
+      ],
+      "concepts": [
+        "main",
+        "header",
+        "balance"
+      ]
+    }
+  ]
+}

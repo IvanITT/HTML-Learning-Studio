@@ -1,0 +1,1083 @@
+{
+  "moduleId": "m17",
+  "exercises": [
+    {
+      "id": "ex-m17-01",
+      "moduleId": "m17",
+      "lessonId": "m17-l01",
+      "order": 1,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Fuera de center",
+        "en": "Out of center"
+      },
+      "brief": {
+        "es": "Sustituye el centrado obsoleto por estructura semántica. La alineación, si hace falta, va en CSS.",
+        "en": "Replace the obsolete centering with semantic structure. Alignment, if needed, belongs in CSS."
+      },
+      "task": {
+        "es": [
+          "Incluye: Sin center",
+          "Incluye: Elemento h1",
+          "Incluye: Texto en h1"
+        ],
+        "en": [
+          "Include: No center",
+          "Include: h1 element",
+          "Include: Text in h1"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Fuera de center</title>\n  </head>\n  <body>\n    <center>\n      <h1>Bienvenido a la biblioteca</h1>\n      <p>Consulta el catálogo y reserva una sala.</p>\n    </center>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.absent",
+            "selector": "center"
+          },
+          "label": {
+            "es": "Sin center",
+            "en": "No center"
+          },
+          "message": {
+            "es": "No se cumple: Sin center.",
+            "en": "Not met: No center."
+          },
+          "why": {
+            "es": "Los patrones obsoletos confunden la estructura y la accesibilidad.",
+            "en": "Obsolete patterns confuse structure and accessibility."
+          },
+          "hint": {
+            "es": "Sustituye el patrón antiguo por el elemento moderno equivalente.",
+            "en": "Replace the old pattern with the modern equivalent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "h1"
+          },
+          "label": {
+            "es": "Elemento h1",
+            "en": "h1 element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento h1.",
+            "en": "Not met: h1 element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "h1",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en h1",
+            "en": "Text in h1"
+          },
+          "message": {
+            "es": "No se cumple: Texto en h1.",
+            "en": "Not met: Text in h1."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`center` solo centra; no aporta estructura.",
+          "en": "`center` only centers; it adds no structure."
+        },
+        {
+          "es": "El contenido principal vive en `main` y el título en `h1`.",
+          "en": "Main content lives in `main` and the title in `h1`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Fuera de center.",
+        "en": "Correct document. You practiced: Out of center."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Fuera de center</title>\n  </head>\n  <body>\n    <main>\n      <h1>Bienvenido a la biblioteca</h1>\n      <p>Consulta el catálogo y reserva una sala.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "obsolete",
+        "semantics",
+        "fix"
+      ],
+      "concepts": [
+        "center",
+        "main",
+        "presentation"
+      ]
+    },
+    {
+      "id": "ex-m17-02",
+      "moduleId": "m17",
+      "lessonId": "m17-l01",
+      "order": 2,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Fuera de font",
+        "en": "Out of font"
+      },
+      "brief": {
+        "es": "El aviso usa font y color. Expresa la importancia sin atributos de presentación.",
+        "en": "The notice uses font and color. Express importance without presentation attributes."
+      },
+      "task": {
+        "es": [
+          "Incluye: Sin font",
+          "Incluye: Sin atributo color",
+          "Incluye: Texto en strong"
+        ],
+        "en": [
+          "Include: No font",
+          "Include: No color attribute",
+          "Include: Text in strong"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Fuera de font</title>\n  </head>\n  <body>\n    <main>\n      <h1>Reserva</h1>\n      <p><font color=\"red\">Aviso importante: la sala cierra a las 18:00.</font></p>\n      <p>Llega con diez minutos de antelación.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.absent",
+            "selector": "font"
+          },
+          "label": {
+            "es": "Sin font",
+            "en": "No font"
+          },
+          "message": {
+            "es": "No se cumple: Sin font.",
+            "en": "Not met: No font."
+          },
+          "why": {
+            "es": "Los patrones obsoletos confunden la estructura y la accesibilidad.",
+            "en": "Obsolete patterns confuse structure and accessibility."
+          },
+          "hint": {
+            "es": "Sustituye el patrón antiguo por el elemento moderno equivalente.",
+            "en": "Replace the old pattern with the modern equivalent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "*",
+            "name": "color"
+          },
+          "label": {
+            "es": "Sin atributo color",
+            "en": "No color attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo color.",
+            "en": "Not met: No color attribute."
+          },
+          "why": {
+            "es": "La presentación pertenece a CSS, no al marcado.",
+            "en": "Presentation belongs to CSS, not to markup."
+          },
+          "hint": {
+            "es": "Quita el atributo y deja que CSS controle la apariencia.",
+            "en": "Remove the attribute and let CSS control appearance."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "strong",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en strong",
+            "en": "Text in strong"
+          },
+          "message": {
+            "es": "No se cumple: Texto en strong.",
+            "en": "Not met: Text in strong."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`font` es presentacional: elimínalo.",
+          "en": "`font` is presentational: remove it."
+        },
+        {
+          "es": "Marca la importancia con `strong` y deja el color a CSS.",
+          "en": "Mark importance with `strong` and leave color to CSS."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Fuera de font.",
+        "en": "Correct document. You practiced: Out of font."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Fuera de font</title>\n  </head>\n  <body>\n    <main>\n      <h1>Reserva</h1>\n      <p><strong>Aviso importante:</strong> la sala cierra a las 18:00.</p>\n      <p>Llega con diez minutos de antelación.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "obsolete",
+        "semantics",
+        "fix"
+      ],
+      "concepts": [
+        "font",
+        "strong",
+        "color"
+      ]
+    },
+    {
+      "id": "ex-m17-03",
+      "moduleId": "m17",
+      "lessonId": "m17-l01",
+      "order": 3,
+      "type": "fix",
+      "difficulty": 3,
+      "estimatedMinutes": 7,
+      "title": {
+        "es": "Tachado con significado",
+        "en": "Strikethrough with meaning"
+      },
+      "brief": {
+        "es": "El precio antiguo está tachado con strike. Usa el elemento que indica contenido eliminado.",
+        "en": "The old price is struck through with strike. Use the element that marks removed content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Sin strike",
+          "Incluye: Elemento del",
+          "Incluye: Texto en del"
+        ],
+        "en": [
+          "Include: No strike",
+          "Include: del element",
+          "Include: Text in del"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tachado con significado</title>\n  </head>\n  <body>\n    <main>\n      <h1>Precios</h1>\n      <p><strike>Precio anterior: 20 €</strike></p>\n      <p>Precio actual: 15 €.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.absent",
+            "selector": "strike"
+          },
+          "label": {
+            "es": "Sin strike",
+            "en": "No strike"
+          },
+          "message": {
+            "es": "No se cumple: Sin strike.",
+            "en": "Not met: No strike."
+          },
+          "why": {
+            "es": "Los patrones obsoletos confunden la estructura y la accesibilidad.",
+            "en": "Obsolete patterns confuse structure and accessibility."
+          },
+          "hint": {
+            "es": "Sustituye el patrón antiguo por el elemento moderno equivalente.",
+            "en": "Replace the old pattern with the modern equivalent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "del"
+          },
+          "label": {
+            "es": "Elemento del",
+            "en": "del element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento del.",
+            "en": "Not met: del element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "del",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en del",
+            "en": "Text in del"
+          },
+          "message": {
+            "es": "No se cumple: Texto en del.",
+            "en": "Not met: Text in del."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`strike` está obsoleto; `s` y `del` tienen significados distintos.",
+          "en": "`strike` is obsolete; `s` and `del` have different meanings."
+        },
+        {
+          "es": "Si el contenido se eliminó en una edición, usa `del`.",
+          "en": "If content was removed in an edit, use `del`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Tachado con significado.",
+        "en": "Correct document. You practiced: Strikethrough with meaning."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tachado con significado</title>\n  </head>\n  <body>\n    <main>\n      <h1>Precios</h1>\n      <p><del>Precio anterior: 20 €</del></p>\n      <p>Precio actual: 15 €.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "obsolete",
+        "semantics",
+        "fix"
+      ],
+      "concepts": [
+        "strike",
+        "del",
+        "edits"
+      ]
+    },
+    {
+      "id": "ex-m17-04",
+      "moduleId": "m17",
+      "lessonId": "m17-l01",
+      "order": 4,
+      "type": "build",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Acrónimo como abbr",
+        "en": "Acronym as abbr"
+      },
+      "brief": {
+        "es": "Expresa el acrónimo con el elemento actual y conserva su expansión.",
+        "en": "Express the acronym with the current element and keep its expansion."
+      },
+      "task": {
+        "es": [
+          "Incluye: Sin acronym",
+          "Incluye: abbr con title",
+          "Incluye: Texto en abbr"
+        ],
+        "en": [
+          "Include: No acronym",
+          "Include: abbr with title",
+          "Include: Text in abbr"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Acrónimo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Glosario</h1>\n      <p><acronym title=\"HyperText Markup Language\">HTML</acronym> estructura los documentos web.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.absent",
+            "selector": "acronym"
+          },
+          "label": {
+            "es": "Sin acronym",
+            "en": "No acronym"
+          },
+          "message": {
+            "es": "No se cumple: Sin acronym.",
+            "en": "Not met: No acronym."
+          },
+          "why": {
+            "es": "Los patrones obsoletos confunden la estructura y la accesibilidad.",
+            "en": "Obsolete patterns confuse structure and accessibility."
+          },
+          "hint": {
+            "es": "Sustituye el patrón antiguo por el elemento moderno equivalente.",
+            "en": "Replace the old pattern with the modern equivalent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "abbr",
+            "name": "title",
+            "minCount": 1
+          },
+          "label": {
+            "es": "abbr con title",
+            "en": "abbr with title"
+          },
+          "message": {
+            "es": "No se cumple: abbr con title.",
+            "en": "Not met: abbr with title."
+          },
+          "why": {
+            "es": "El atributo aporta la información que este elemento necesita.",
+            "en": "The attribute provides the information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "abbr",
+            "minLength": 3
+          },
+          "label": {
+            "es": "Texto en abbr",
+            "en": "Text in abbr"
+          },
+          "message": {
+            "es": "No se cumple: Texto en abbr.",
+            "en": "Not met: Text in abbr."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`acronym` se sustituye por `abbr`.",
+          "en": "`acronym` is replaced by `abbr`."
+        },
+        {
+          "es": "La expansión va en el atributo `title`.",
+          "en": "The expansion goes in the `title` attribute."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Acrónimo como abbr.",
+        "en": "Correct document. You practiced: Acronym as abbr."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Acrónimo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Glosario</h1>\n      <p><abbr title=\"HyperText Markup Language\">HTML</abbr> estructura los documentos web.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "obsolete",
+        "abbr",
+        "build"
+      ],
+      "concepts": [
+        "acronym",
+        "abbr",
+        "title"
+      ]
+    },
+    {
+      "id": "ex-m17-05",
+      "moduleId": "m17",
+      "lessonId": "m17-l02",
+      "order": 5,
+      "type": "fix",
+      "difficulty": 3,
+      "estimatedMinutes": 8,
+      "title": {
+        "es": "Tabla sin presentación",
+        "en": "Table without presentation"
+      },
+      "brief": {
+        "es": "Quita los atributos de borde y relleno y deja una tabla de datos con cabeceras correctas.",
+        "en": "Remove the border and padding attributes and leave a data table with correct headers."
+      },
+      "task": {
+        "es": [
+          "Incluye: Sin atributo border",
+          "Incluye: Sin atributo cellpadding",
+          "Incluye: Cabeceras de tabla"
+        ],
+        "en": [
+          "Include: No border attribute",
+          "Include: No cellpadding attribute",
+          "Include: Table headers"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla sin presentación</title>\n  </head>\n  <body>\n    <main>\n      <h1>Reservas</h1>\n      <table border=\"1\" cellpadding=\"8\">\n        <tr><th>Sala</th><th>Plazas</th></tr>\n        <tr><td>Norte</td><td>8</td></tr>\n      </table>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "table",
+            "name": "border"
+          },
+          "label": {
+            "es": "Sin atributo border",
+            "en": "No border attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo border.",
+            "en": "Not met: No border attribute."
+          },
+          "why": {
+            "es": "La presentación pertenece a CSS, no al marcado.",
+            "en": "Presentation belongs to CSS, not to markup."
+          },
+          "hint": {
+            "es": "Quita el atributo y deja que CSS controle la apariencia.",
+            "en": "Remove the attribute and let CSS control appearance."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "table",
+            "name": "cellpadding"
+          },
+          "label": {
+            "es": "Sin atributo cellpadding",
+            "en": "No cellpadding attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo cellpadding.",
+            "en": "Not met: No cellpadding attribute."
+          },
+          "why": {
+            "es": "La presentación pertenece a CSS, no al marcado.",
+            "en": "Presentation belongs to CSS, not to markup."
+          },
+          "hint": {
+            "es": "Quita el atributo y deja que CSS controle la apariencia.",
+            "en": "Remove the attribute and let CSS control appearance."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "table.headers",
+            "requireScope": true
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y su `scope`.",
+            "en": "Add non-empty `th` cells and their `scope`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Bordes y relleno se controlan con CSS, no con atributos.",
+          "en": "Borders and padding are controlled with CSS, not attributes."
+        },
+        {
+          "es": "Aprovecha para añadir `scope=\"col\"` a cada `th`.",
+          "en": "Take the chance to add `scope=\"col\"` to each `th`."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Tabla sin presentación.",
+        "en": "Correct document. You practiced: Table without presentation."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla sin presentación</title>\n  </head>\n  <body>\n    <main>\n      <h1>Reservas</h1>\n      <table class=\"datos\">\n        <caption>Plazas por sala</caption>\n        <thead>\n          <tr><th scope=\"col\">Sala</th><th scope=\"col\">Plazas</th></tr>\n        </thead>\n        <tbody>\n          <tr><td>Norte</td><td>8</td></tr>\n        </tbody>\n      </table>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "obsolete",
+        "tables",
+        "fix"
+      ],
+      "concepts": [
+        "border",
+        "cellpadding",
+        "scope"
+      ]
+    },
+    {
+      "id": "ex-m17-06",
+      "moduleId": "m17",
+      "lessonId": "m17-l02",
+      "order": 6,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Body sin colores",
+        "en": "Body without colors"
+      },
+      "brief": {
+        "es": "El body define colores con atributos obsoletos. Elimínalos y conserva el contenido.",
+        "en": "The body sets colors with obsolete attributes. Remove them and keep the content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Sin atributo bgcolor",
+          "Incluye: Sin atributo text",
+          "Incluye: Elemento main"
+        ],
+        "en": [
+          "Include: No bgcolor attribute",
+          "Include: No text attribute",
+          "Include: main element"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Body sin colores</title>\n  </head>\n  <body bgcolor=\"#ffffff\" text=\"#222222\">\n    <main>\n      <h1>Agenda cultural</h1>\n      <p>Consulta las actividades de la semana.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "body",
+            "name": "bgcolor"
+          },
+          "label": {
+            "es": "Sin atributo bgcolor",
+            "en": "No bgcolor attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo bgcolor.",
+            "en": "Not met: No bgcolor attribute."
+          },
+          "why": {
+            "es": "La presentación pertenece a CSS, no al marcado.",
+            "en": "Presentation belongs to CSS, not to markup."
+          },
+          "hint": {
+            "es": "Quita el atributo y deja que CSS controle la apariencia.",
+            "en": "Remove the attribute and let CSS control appearance."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "body",
+            "name": "text"
+          },
+          "label": {
+            "es": "Sin atributo text",
+            "en": "No text attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo text.",
+            "en": "Not met: No text attribute."
+          },
+          "why": {
+            "es": "La presentación pertenece a CSS, no al marcado.",
+            "en": "Presentation belongs to CSS, not to markup."
+          },
+          "hint": {
+            "es": "Quita el atributo y deja que CSS controle la apariencia.",
+            "en": "Remove the attribute and let CSS control appearance."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "main"
+          },
+          "label": {
+            "es": "Elemento main",
+            "en": "main element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento main.",
+            "en": "Not met: main element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "`bgcolor` y `text` son presentación obsoleta.",
+          "en": "`bgcolor` and `text` are obsolete presentation."
+        },
+        {
+          "es": "Los colores globales se definen en CSS; el HTML solo estructura.",
+          "en": "Global colors are defined in CSS; HTML only structures."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Body sin colores.",
+        "en": "Correct document. You practiced: Body without colors."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Body sin colores</title>\n  </head>\n  <body>\n    <main>\n      <h1>Agenda cultural</h1>\n      <p>Consulta las actividades de la semana.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "obsolete",
+        "attributes",
+        "fix"
+      ],
+      "concepts": [
+        "bgcolor",
+        "text",
+        "body"
+      ]
+    },
+    {
+      "id": "ex-m17-07",
+      "moduleId": "m17",
+      "lessonId": "m17-l02",
+      "order": 7,
+      "type": "complete",
+      "difficulty": 3,
+      "estimatedMinutes": 7,
+      "title": {
+        "es": "Espaciado sin cadenas de br",
+        "en": "Spacing without br chains"
+      },
+      "brief": {
+        "es": "Sustituye los saltos usados como espaciador por párrafos separados.",
+        "en": "Replace the breaks used as spacers with separate paragraphs."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de br",
+          "Incluye: Cantidad de p",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: Count of br",
+          "Include: Count of p",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Sin cadenas de br</title>\n  </head>\n  <body>\n    <main>\n      <h1>Notas</h1>\n      <p>Primer bloque de contenido.</p>\n      <br><br>\n      <p>Segundo bloque de contenido.</p>\n      <br><br>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "br",
+            "min": 0,
+            "max": 0
+          },
+          "label": {
+            "es": "Cantidad de br",
+            "en": "Count of br"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de br.",
+            "en": "Not met: Count of br."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "p",
+            "min": 2,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de p",
+            "en": "Count of p"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de p.",
+            "en": "Not met: Count of p."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Dos bloques son dos `p`, no dos `br`.",
+          "en": "Two blocks are two `p`s, not two `br`s."
+        },
+        {
+          "es": "El espacio entre párrafos lo pone el margen de CSS.",
+          "en": "Space between paragraphs comes from the CSS margin."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Espaciado sin cadenas de br.",
+        "en": "Correct document. You practiced: Spacing without br chains."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Sin cadenas de br</title>\n  </head>\n  <body>\n    <main>\n      <h1>Notas</h1>\n      <p>Primer bloque de contenido explicado con calma.</p>\n      <p>Segundo bloque de contenido con su propio espacio.</p>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "obsolete",
+        "layout",
+        "complete"
+      ],
+      "concepts": [
+        "br",
+        "p",
+        "flow"
+      ]
+    },
+    {
+      "id": "ex-m17-08",
+      "moduleId": "m17",
+      "lessonId": "m17-l02",
+      "order": 8,
+      "type": "review",
+      "difficulty": 4,
+      "estimatedMinutes": 10,
+      "title": {
+        "es": "Auditoría de obsolescencia",
+        "en": "Obsolescence audit"
+      },
+      "brief": {
+        "es": "La página mezcla marquee, align, una imagen sin alternativa y un enlace vacío. Modernízala.",
+        "en": "The page mixes marquee, align, an image without an alternative, and an empty link. Modernize it."
+      },
+      "task": {
+        "es": [
+          "Incluye: Sin marquee, font, center, frame, frameset",
+          "Incluye: Sin atributo align",
+          "Incluye: Enlaces con nombre",
+          "Incluye: Texto alternativo"
+        ],
+        "en": [
+          "Include: No marquee, font, center, frame, frameset",
+          "Include: No align attribute",
+          "Include: Named links",
+          "Include: Alternative text"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Auditoría de obsolescencia</title>\n  </head>\n  <body>\n    <main>\n      <h1>Novedades</h1>\n      <marquee>Oferta de otoño</marquee>\n      <p align=\"center\">Consulta las bases del concurso.</p>\n      <img src=\"cartel.svg\">\n      <nav>\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"#bases\"></a>\n      </nav>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.absent",
+            "selector": "marquee, font, center, frame, frameset"
+          },
+          "label": {
+            "es": "Sin marquee, font, center, frame, frameset",
+            "en": "No marquee, font, center, frame, frameset"
+          },
+          "message": {
+            "es": "No se cumple: Sin marquee, font, center, frame, frameset.",
+            "en": "Not met: No marquee, font, center, frame, frameset."
+          },
+          "why": {
+            "es": "Los patrones obsoletos confunden la estructura y la accesibilidad.",
+            "en": "Obsolete patterns confuse structure and accessibility."
+          },
+          "hint": {
+            "es": "Sustituye el patrón antiguo por el elemento moderno equivalente.",
+            "en": "Replace the old pattern with the modern equivalent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "*",
+            "name": "align"
+          },
+          "label": {
+            "es": "Sin atributo align",
+            "en": "No align attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo align.",
+            "en": "Not met: No align attribute."
+          },
+          "why": {
+            "es": "La presentación pertenece a CSS, no al marcado.",
+            "en": "Presentation belongs to CSS, not to markup."
+          },
+          "hint": {
+            "es": "Quita el atributo y deja que CSS controle la apariencia.",
+            "en": "Remove the attribute and let CSS control appearance."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "image.alt"
+          },
+          "label": {
+            "es": "Texto alternativo",
+            "en": "Alternative text"
+          },
+          "message": {
+            "es": "No se cumple: Texto alternativo.",
+            "en": "Not met: Alternative text."
+          },
+          "why": {
+            "es": "Sin alternativa textual, la imagen no comunica a todos.",
+            "en": "Without a text alternative, the image does not communicate to everyone."
+          },
+          "hint": {
+            "es": "Añade un `alt` útil o vacío si la imagen es decorativa.",
+            "en": "Add useful alt, or empty alt if the image is decorative."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Sustituye `marquee` por contenido estático y movimiento opcional en CSS.",
+          "en": "Replace `marquee` with static content and optional motion in CSS."
+        },
+        {
+          "es": "`align` es presentacional; el CSS controla la alineación.",
+          "en": "`align` is presentational; CSS controls alignment."
+        },
+        {
+          "es": "Revisa el `alt` de la imagen y el texto del enlace vacío.",
+          "en": "Check the image `alt` and the empty link text."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Auditoría de obsolescencia.",
+        "en": "Correct document. You practiced: Obsolescence audit."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Auditoría de obsolescencia</title>\n  </head>\n  <body>\n    <main>\n      <h1>Novedades</h1>\n      <p class=\"destacado\">Oferta de otoño</p>\n      <p>Consulta las bases del concurso.</p>\n      <img src=\"cartel.svg\" alt=\"Cartel del concurso de otoño\">\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"#bases\">Bases del concurso</a>\n      </nav>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "obsolete",
+        "review",
+        "audit"
+      ],
+      "concepts": [
+        "marquee",
+        "align",
+        "alt",
+        "link text"
+      ]
+    }
+  ]
+}

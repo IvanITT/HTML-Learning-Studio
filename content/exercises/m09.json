@@ -1,0 +1,1689 @@
+{
+  "moduleId": "m09",
+  "exercises": [
+    {
+      "id": "ex-m09-01",
+      "moduleId": "m09",
+      "lessonId": "m09-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Tabla con título",
+        "en": "Table with a title"
+      },
+      "brief": {
+        "es": "Crea una tabla de horario con caption y dos filas de datos.",
+        "en": "Create a schedule table with a caption and two data rows."
+      },
+      "task": {
+        "es": [
+          "Incluye: table con hijos caption",
+          "Incluye: tr con hijos td",
+          "Incluye: Texto en caption"
+        ],
+        "en": [
+          "Include: table with caption children",
+          "Include: tr with td children",
+          "Include: Text in caption"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla con título</title>\n  </head>\n  <body>\n    <table>\n      <tr>\n        <td>Datos sin título</td>\n      </tr>\n    </table>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "caption"
+          },
+          "label": {
+            "es": "table con hijos caption",
+            "en": "table with caption children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos caption.",
+            "en": "Not met: table with caption children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "tr",
+            "childSelector": "td",
+            "minCount": 2
+          },
+          "label": {
+            "es": "tr con hijos td",
+            "en": "tr with td children"
+          },
+          "message": {
+            "es": "No se cumple: tr con hijos td.",
+            "en": "Not met: tr with td children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "caption",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en caption",
+            "en": "Text in caption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en caption.",
+            "en": "Not met: Text in caption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: table con hijos caption.",
+          "en": "Start with: table with caption children."
+        },
+        {
+          "es": "Después revisa: tr con hijos td.",
+          "en": "Then check: tr with td children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Tabla con título.",
+        "en": "Correct document. You practiced: Table with a title."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla con título</title>\n  </head>\n  <body>\n    <table>\n      <caption>Horario semanal</caption>\n      <tr>\n        <td>Lunes</td>\n        <td>Matemáticas</td>\n      </tr>\n      <tr>\n        <td>Martes</td>\n        <td>Lengua</td>\n      </tr>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables"
+      ],
+      "concepts": [
+        "table",
+        "caption",
+        "tr",
+        "td"
+      ]
+    },
+    {
+      "id": "ex-m09-02",
+      "moduleId": "m09",
+      "lessonId": "m09-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Filas de datos",
+        "en": "Data rows"
+      },
+      "brief": {
+        "es": "Amplía la tabla a tres filas y conserva su título.",
+        "en": "Grow the table to three rows and keep its title."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de tr",
+          "Incluye: table con hijos caption",
+          "Incluye: Texto en caption"
+        ],
+        "en": [
+          "Include: Count of tr",
+          "Include: table with caption children",
+          "Include: Text in caption"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Filas de datos</title>\n  </head>\n  <body>\n    <table>\n      <caption>Notas de la clase</caption>\n      <tr><td>Ada</td><td>9</td></tr>\n    </table>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "tr",
+            "min": 2,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de tr",
+            "en": "Count of tr"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de tr.",
+            "en": "Not met: Count of tr."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "caption"
+          },
+          "label": {
+            "es": "table con hijos caption",
+            "en": "table with caption children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos caption.",
+            "en": "Not met: table with caption children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "caption",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en caption",
+            "en": "Text in caption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en caption.",
+            "en": "Not met: Text in caption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cantidad de tr.",
+          "en": "Start with: Count of tr."
+        },
+        {
+          "es": "Después revisa: table con hijos caption.",
+          "en": "Then check: table with caption children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Filas de datos.",
+        "en": "Correct document. You practiced: Data rows."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Filas de datos</title>\n  </head>\n  <body>\n    <table>\n      <caption>Notas de la clase</caption>\n      <tr><td>Ada</td><td>9</td></tr>\n      <tr><td>Grace</td><td>10</td></tr>\n      <tr><td>Linus</td><td>8</td></tr>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "rows"
+      ],
+      "concepts": [
+        "tr",
+        "caption"
+      ]
+    },
+    {
+      "id": "ex-m09-03",
+      "moduleId": "m09",
+      "lessonId": "m09-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Celdas con contenido",
+        "en": "Cells with content"
+      },
+      "brief": {
+        "es": "Escribe una tabla legible con celdas que no estén vacías.",
+        "en": "Write a readable table whose cells are not empty."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto en td",
+          "Incluye: Cantidad de td",
+          "Incluye: tr con hijos td"
+        ],
+        "en": [
+          "Include: Text in td",
+          "Include: Count of td",
+          "Include: tr with td children"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Celdas con contenido</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "td",
+            "minLength": 3
+          },
+          "label": {
+            "es": "Texto en td",
+            "en": "Text in td"
+          },
+          "message": {
+            "es": "No se cumple: Texto en td.",
+            "en": "Not met: Text in td."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "td",
+            "min": 4,
+            "max": 8
+          },
+          "label": {
+            "es": "Cantidad de td",
+            "en": "Count of td"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de td.",
+            "en": "Not met: Count of td."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "tr",
+            "childSelector": "td",
+            "minCount": 2
+          },
+          "label": {
+            "es": "tr con hijos td",
+            "en": "tr with td children"
+          },
+          "message": {
+            "es": "No se cumple: tr con hijos td.",
+            "en": "Not met: tr with td children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto en td.",
+          "en": "Start with: Text in td."
+        },
+        {
+          "es": "Después revisa: Cantidad de td.",
+          "en": "Then check: Count of td."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Celdas con contenido.",
+        "en": "Correct document. You practiced: Cells with content."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Celdas con contenido</title>\n  </head>\n  <body>\n    <table>\n      <caption>Equipos y puntos</caption>\n      <tr><td>Rojos</td><td>21 puntos</td></tr>\n      <tr><td>Azules</td><td>18 puntos</td></tr>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "content"
+      ],
+      "concepts": [
+        "td",
+        "tr"
+      ]
+    },
+    {
+      "id": "ex-m09-04",
+      "moduleId": "m09",
+      "lessonId": "m09-l02",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Cabeceras de columna",
+        "en": "Column headers"
+      },
+      "brief": {
+        "es": "Convierte la primera fila en cabeceras de columna con scope.",
+        "en": "Turn the first row into column headers with scope."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cabeceras de tabla",
+          "Incluye: th con scope",
+          "Incluye: Cantidad de th"
+        ],
+        "en": [
+          "Include: Table headers",
+          "Include: th with scope",
+          "Include: Count of th"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabeceras de columna</title>\n  </head>\n  <body>\n    <table>\n      <caption>Notas finales</caption>\n      <tr><td><strong>Nombre</strong></td><td><strong>Nota</strong></td></tr>\n      <tr><td>Ada</td><td>9</td></tr>\n    </table>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "table.headers",
+            "requireScope": true
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y, si se pide, `scope`.",
+            "en": "Add non-empty `th` cells and, when asked, `scope`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "th",
+            "name": "scope",
+            "equals": "col",
+            "minCount": 2
+          },
+          "label": {
+            "es": "th con scope",
+            "en": "th with scope"
+          },
+          "message": {
+            "es": "No se cumple: th con scope.",
+            "en": "Not met: th with scope."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "th",
+            "min": 2,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de th",
+            "en": "Count of th"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de th.",
+            "en": "Not met: Count of th."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cabeceras de tabla.",
+          "en": "Start with: Table headers."
+        },
+        {
+          "es": "Después revisa: th con scope.",
+          "en": "Then check: th with scope."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Cabeceras de columna.",
+        "en": "Correct document. You practiced: Column headers."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabeceras de columna</title>\n  </head>\n  <body>\n    <table>\n      <caption>Notas finales</caption>\n      <thead>\n        <tr><th scope=\"col\">Nombre</th><th scope=\"col\">Nota</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>Ada</td><td>9</td></tr>\n        <tr><td>Grace</td><td>10</td></tr>\n      </tbody>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "headers"
+      ],
+      "concepts": [
+        "th",
+        "scope"
+      ]
+    },
+    {
+      "id": "ex-m09-05",
+      "moduleId": "m09",
+      "lessonId": "m09-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Cabeceras de fila",
+        "en": "Row headers"
+      },
+      "brief": {
+        "es": "Haz que cada mes sea la cabecera de su propia fila.",
+        "en": "Make each month the header of its own row."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cabeceras de tabla",
+          "Incluye: th con scope",
+          "Incluye: Cantidad de td"
+        ],
+        "en": [
+          "Include: Table headers",
+          "Include: th with scope",
+          "Include: Count of td"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabeceras de fila</title>\n  </head>\n  <body>\n    <table>\n      <caption>Resumen por mes</caption>\n      <tr><td>Enero</td><td>120</td></tr>\n      <tr><td>Febrero</td><td>150</td></tr>\n    </table>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "table.headers",
+            "requireScope": true
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y, si se pide, `scope`.",
+            "en": "Add non-empty `th` cells and, when asked, `scope`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "th",
+            "name": "scope",
+            "equals": "row",
+            "minCount": 1
+          },
+          "label": {
+            "es": "th con scope",
+            "en": "th with scope"
+          },
+          "message": {
+            "es": "No se cumple: th con scope.",
+            "en": "Not met: th with scope."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "td",
+            "min": 2,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de td",
+            "en": "Count of td"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de td.",
+            "en": "Not met: Count of td."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cabeceras de tabla.",
+          "en": "Start with: Table headers."
+        },
+        {
+          "es": "Después revisa: th con scope.",
+          "en": "Then check: th with scope."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Cabeceras de fila.",
+        "en": "Correct document. You practiced: Row headers."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabeceras de fila</title>\n  </head>\n  <body>\n    <table>\n      <caption>Resumen por mes</caption>\n      <tr><th scope=\"row\">Enero</th><td>120</td></tr>\n      <tr><th scope=\"row\">Febrero</th><td>150</td></tr>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "headers"
+      ],
+      "concepts": [
+        "th",
+        "scope row"
+      ]
+    },
+    {
+      "id": "ex-m09-06",
+      "moduleId": "m09",
+      "lessonId": "m09-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Dos ejes de cabeceras",
+        "en": "Two header axes"
+      },
+      "brief": {
+        "es": "Combina cabeceras de columna y de fila en la misma tabla.",
+        "en": "Combine column and row headers in the same table."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cabeceras de tabla",
+          "Incluye: th con scope",
+          "Incluye: th con scope",
+          "Incluye: Cantidad de th"
+        ],
+        "en": [
+          "Include: Table headers",
+          "Include: th with scope",
+          "Include: th with scope",
+          "Include: Count of th"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dos ejes de cabeceras</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "table.headers",
+            "requireScope": true
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y, si se pide, `scope`.",
+            "en": "Add non-empty `th` cells and, when asked, `scope`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "th",
+            "name": "scope",
+            "equals": "col",
+            "minCount": 1
+          },
+          "label": {
+            "es": "th con scope",
+            "en": "th with scope"
+          },
+          "message": {
+            "es": "No se cumple: th con scope.",
+            "en": "Not met: th with scope."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "th",
+            "name": "scope",
+            "equals": "row",
+            "minCount": 1
+          },
+          "label": {
+            "es": "th con scope",
+            "en": "th with scope"
+          },
+          "message": {
+            "es": "No se cumple: th con scope.",
+            "en": "Not met: th with scope."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "th",
+            "min": 3,
+            "max": 5
+          },
+          "label": {
+            "es": "Cantidad de th",
+            "en": "Count of th"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de th.",
+            "en": "Not met: Count of th."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cabeceras de tabla.",
+          "en": "Start with: Table headers."
+        },
+        {
+          "es": "Después revisa: th con scope.",
+          "en": "Then check: th with scope."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Dos ejes de cabeceras.",
+        "en": "Correct document. You practiced: Two header axes."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dos ejes de cabeceras</title>\n  </head>\n  <body>\n    <table>\n      <caption>Ventas por región</caption>\n      <tr>\n        <th scope=\"col\">Región</th>\n        <th scope=\"col\">Primer trimestre</th>\n      </tr>\n      <tr>\n        <th scope=\"row\">Norte</th>\n        <td>120</td>\n      </tr>\n      <tr>\n        <th scope=\"row\">Sur</th>\n        <td>95</td>\n      </tr>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "headers"
+      ],
+      "concepts": [
+        "scope col",
+        "scope row"
+      ]
+    },
+    {
+      "id": "ex-m09-07",
+      "moduleId": "m09",
+      "lessonId": "m09-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Cabecera, cuerpo y pie",
+        "en": "Head, body, and foot"
+      },
+      "brief": {
+        "es": "Separa la cabecera, los datos y el total en sus secciones.",
+        "en": "Separate headers, data, and the total into their sections."
+      },
+      "task": {
+        "es": [
+          "Incluye: table con hijos thead",
+          "Incluye: table con hijos tbody",
+          "Incluye: table con hijos tfoot",
+          "Incluye: Cabeceras de tabla"
+        ],
+        "en": [
+          "Include: table with thead children",
+          "Include: table with tbody children",
+          "Include: table with tfoot children",
+          "Include: Table headers"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabecera, cuerpo y pie</title>\n  </head>\n  <body>\n    <table>\n      <caption>Presupuesto del proyecto</caption>\n      <tr><td>Concepto</td><td>Importe</td></tr>\n      <tr><td>Diseño</td><td>900</td></tr>\n    </table>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "thead"
+          },
+          "label": {
+            "es": "table con hijos thead",
+            "en": "table with thead children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos thead.",
+            "en": "Not met: table with thead children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "tbody"
+          },
+          "label": {
+            "es": "table con hijos tbody",
+            "en": "table with tbody children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos tbody.",
+            "en": "Not met: table with tbody children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "tfoot"
+          },
+          "label": {
+            "es": "table con hijos tfoot",
+            "en": "table with tfoot children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos tfoot.",
+            "en": "Not met: table with tfoot children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "table.headers"
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y, si se pide, `scope`.",
+            "en": "Add non-empty `th` cells and, when asked, `scope`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: table con hijos thead.",
+          "en": "Start with: table with thead children."
+        },
+        {
+          "es": "Después revisa: table con hijos tbody.",
+          "en": "Then check: table with tbody children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Cabecera, cuerpo y pie.",
+        "en": "Correct document. You practiced: Head, body, and foot."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabecera, cuerpo y pie</title>\n  </head>\n  <body>\n    <table>\n      <caption>Presupuesto del proyecto</caption>\n      <thead>\n        <tr><th scope=\"col\">Concepto</th><th scope=\"col\">Importe</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>Diseño</td><td>900</td></tr>\n      </tbody>\n      <tfoot>\n        <tr><td>Total</td><td>900</td></tr>\n      </tfoot>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "sections"
+      ],
+      "concepts": [
+        "thead",
+        "tbody",
+        "tfoot"
+      ]
+    },
+    {
+      "id": "ex-m09-08",
+      "moduleId": "m09",
+      "lessonId": "m09-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Columnas agrupadas",
+        "en": "Grouped columns"
+      },
+      "brief": {
+        "es": "Declara un grupo de columnas con una que abarque dos.",
+        "en": "Declare a column group with one column spanning two."
+      },
+      "task": {
+        "es": [
+          "Incluye: table con hijos colgroup",
+          "Incluye: Cantidad de col",
+          "Incluye: col con span"
+        ],
+        "en": [
+          "Include: table with colgroup children",
+          "Include: Count of col",
+          "Include: col with span"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Columnas agrupadas</title>\n  </head>\n  <body>\n    <table>\n      <caption>Horario de clases</caption>\n      <tr><td>Lunes</td><td>Martes</td><td>Miércoles</td></tr>\n    </table>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "colgroup"
+          },
+          "label": {
+            "es": "table con hijos colgroup",
+            "en": "table with colgroup children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos colgroup.",
+            "en": "Not met: table with colgroup children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "col",
+            "min": 1,
+            "max": 3
+          },
+          "label": {
+            "es": "Cantidad de col",
+            "en": "Count of col"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de col.",
+            "en": "Not met: Count of col."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "col",
+            "name": "span",
+            "equals": "2",
+            "minCount": 1
+          },
+          "label": {
+            "es": "col con span",
+            "en": "col with span"
+          },
+          "message": {
+            "es": "No se cumple: col con span.",
+            "en": "Not met: col with span."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: table con hijos colgroup.",
+          "en": "Start with: table with colgroup children."
+        },
+        {
+          "es": "Después revisa: Cantidad de col.",
+          "en": "Then check: Count of col."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Columnas agrupadas.",
+        "en": "Correct document. You practiced: Grouped columns."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Columnas agrupadas</title>\n  </head>\n  <body>\n    <table>\n      <caption>Horario de clases</caption>\n      <colgroup>\n        <col span=\"2\">\n        <col>\n      </colgroup>\n      <tr><td>Lunes</td><td>Martes</td><td>Miércoles</td></tr>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "columns"
+      ],
+      "concepts": [
+        "colgroup",
+        "col",
+        "span"
+      ]
+    },
+    {
+      "id": "ex-m09-09",
+      "moduleId": "m09",
+      "lessonId": "m09-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Tabla dentro de una figura",
+        "en": "Table inside a figure"
+      },
+      "brief": {
+        "es": "Añade contexto externo a una tabla de resultados.",
+        "en": "Add outside context to a results table."
+      },
+      "task": {
+        "es": [
+          "Incluye: table con hijos caption",
+          "Incluye: Texto en caption",
+          "Incluye: table dentro de figure",
+          "Incluye: Cabeceras de tabla"
+        ],
+        "en": [
+          "Include: table with caption children",
+          "Include: Text in caption",
+          "Include: table inside figure",
+          "Include: Table headers"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla dentro de una figura</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "caption"
+          },
+          "label": {
+            "es": "table con hijos caption",
+            "en": "table with caption children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos caption.",
+            "en": "Not met: table with caption children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "caption",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en caption",
+            "en": "Text in caption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en caption.",
+            "en": "Not met: Text in caption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "table",
+            "parentSelector": "figure"
+          },
+          "label": {
+            "es": "table dentro de figure",
+            "en": "table inside figure"
+          },
+          "message": {
+            "es": "No se cumple: table dentro de figure.",
+            "en": "Not met: table inside figure."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "table.headers"
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y, si se pide, `scope`.",
+            "en": "Add non-empty `th` cells and, when asked, `scope`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: table con hijos caption.",
+          "en": "Start with: table with caption children."
+        },
+        {
+          "es": "Después revisa: Texto en caption.",
+          "en": "Then check: Text in caption."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Tabla dentro de una figura.",
+        "en": "Correct document. You practiced: Table inside a figure."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tabla dentro de una figura</title>\n  </head>\n  <body>\n    <figure>\n      <table>\n        <caption>Resultados por equipo</caption>\n        <tr><th scope=\"col\">Equipo</th><th scope=\"col\">Puntos</th></tr>\n        <tr><td>Rojos</td><td>21</td></tr>\n      </table>\n      <figcaption>Resultados de la temporada 2026.</figcaption>\n    </figure>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "figures"
+      ],
+      "concepts": [
+        "figure",
+        "caption"
+      ]
+    },
+    {
+      "id": "ex-m09-10",
+      "moduleId": "m09",
+      "lessonId": "m09-l04",
+      "order": 10,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Cabecera que abarca",
+        "en": "Spanning header"
+      },
+      "brief": {
+        "es": "Crea una cabecera que abarque dos columnas sin perder el scope.",
+        "en": "Create a header spanning two columns without losing scope."
+      },
+      "task": {
+        "es": [
+          "Incluye: th con colspan",
+          "Incluye: Cabeceras de tabla",
+          "Incluye: Cantidad de tr"
+        ],
+        "en": [
+          "Include: th with colspan",
+          "Include: Table headers",
+          "Include: Count of tr"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabecera que abarca</title>\n  </head>\n  <body>\n    <table>\n      <caption>Gastos mensuales</caption>\n      <tr><td>Primer semestre</td></tr>\n      <tr><td>Enero</td><td>300</td></tr>\n    </table>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "th",
+            "name": "colspan",
+            "equals": "2",
+            "minCount": 1
+          },
+          "label": {
+            "es": "th con colspan",
+            "en": "th with colspan"
+          },
+          "message": {
+            "es": "No se cumple: th con colspan.",
+            "en": "Not met: th with colspan."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "table.headers",
+            "requireScope": true
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y, si se pide, `scope`.",
+            "en": "Add non-empty `th` cells and, when asked, `scope`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "tr",
+            "min": 3,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de tr",
+            "en": "Count of tr"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de tr.",
+            "en": "Not met: Count of tr."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: th con colspan.",
+          "en": "Start with: th with colspan."
+        },
+        {
+          "es": "Después revisa: Cabeceras de tabla.",
+          "en": "Then check: Table headers."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Cabecera que abarca.",
+        "en": "Correct document. You practiced: Spanning header."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cabecera que abarca</title>\n  </head>\n  <body>\n    <table>\n      <caption>Gastos mensuales</caption>\n      <tr><th scope=\"col\" colspan=\"2\">Primer semestre</th></tr>\n      <tr><th scope=\"col\">Mes</th><th scope=\"col\">Importe</th></tr>\n      <tr><td>Enero</td><td>300</td></tr>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "span"
+      ],
+      "concepts": [
+        "colspan",
+        "scope"
+      ]
+    },
+    {
+      "id": "ex-m09-11",
+      "moduleId": "m09",
+      "lessonId": "m09-l04",
+      "order": 11,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Celda que abarca filas",
+        "en": "Cell spanning rows"
+      },
+      "brief": {
+        "es": "Haz que una persona ocupe dos filas de turnos.",
+        "en": "Make one person span two shift rows."
+      },
+      "task": {
+        "es": [
+          "Incluye: td con rowspan",
+          "Incluye: Cabeceras de tabla",
+          "Incluye: Cantidad de tr"
+        ],
+        "en": [
+          "Include: td with rowspan",
+          "Include: Table headers",
+          "Include: Count of tr"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Celda que abarca filas</title>\n  </head>\n  <body>\n    <table>\n      <caption>Turnos de la semana</caption>\n      <tr><td>Persona</td><td>Día</td></tr>\n      <tr><td>Ada</td><td>Lunes</td></tr>\n      <tr><td>Ada</td><td>Martes</td></tr>\n    </table>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "td",
+            "name": "rowspan",
+            "equals": "2",
+            "minCount": 1
+          },
+          "label": {
+            "es": "td con rowspan",
+            "en": "td with rowspan"
+          },
+          "message": {
+            "es": "No se cumple: td con rowspan.",
+            "en": "Not met: td with rowspan."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "table.headers",
+            "requireScope": true
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y, si se pide, `scope`.",
+            "en": "Add non-empty `th` cells and, when asked, `scope`."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "tr",
+            "min": 3,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de tr",
+            "en": "Count of tr"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de tr.",
+            "en": "Not met: Count of tr."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: td con rowspan.",
+          "en": "Start with: td with rowspan."
+        },
+        {
+          "es": "Después revisa: Cabeceras de tabla.",
+          "en": "Then check: Table headers."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Celda que abarca filas.",
+        "en": "Correct document. You practiced: Cell spanning rows."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Celda que abarca filas</title>\n  </head>\n  <body>\n    <table>\n      <caption>Turnos de la semana</caption>\n      <tr><th scope=\"col\">Persona</th><th scope=\"col\">Día</th></tr>\n      <tr><td rowspan=\"2\">Ada</td><td>Lunes</td></tr>\n      <tr><td>Martes</td></tr>\n    </table>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "span"
+      ],
+      "concepts": [
+        "rowspan",
+        "scope"
+      ]
+    },
+    {
+      "id": "ex-m09-12",
+      "moduleId": "m09",
+      "lessonId": "m09-l04",
+      "order": 12,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "De maquetación a datos",
+        "en": "From layout to data"
+      },
+      "brief": {
+        "es": "Sustituye la tabla anidada por una tabla de datos con título y cabeceras.",
+        "en": "Replace the nested table with a data table that has a title and headers."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cabeceras de tabla",
+          "Incluye: table con hijos caption",
+          "Incluye: Sin table table",
+          "Incluye: Etiquetas equilibradas"
+        ],
+        "en": [
+          "Include: Table headers",
+          "Include: table with caption children",
+          "Include: No table table",
+          "Include: Balanced tags"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: De maquetación a datos</title>\n  </head>\n  <body>\n    <table>\n      <tr>\n        <td>\n          <table><tr><td>Entrega 1</td></tr></table>\n        </td>\n      </tr>\n    </table>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "table.headers",
+            "requireScope": true
+          },
+          "label": {
+            "es": "Cabeceras de tabla",
+            "en": "Table headers"
+          },
+          "message": {
+            "es": "No se cumple: Cabeceras de tabla.",
+            "en": "Not met: Table headers."
+          },
+          "why": {
+            "es": "Las cabeceras relacionan cada dato con su significado.",
+            "en": "Headers relate each datum to its meaning."
+          },
+          "hint": {
+            "es": "Añade celdas `th` no vacías y, si se pide, `scope`.",
+            "en": "Add non-empty `th` cells and, when asked, `scope`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "table",
+            "childSelector": "caption"
+          },
+          "label": {
+            "es": "table con hijos caption",
+            "en": "table with caption children"
+          },
+          "message": {
+            "es": "No se cumple: table con hijos caption.",
+            "en": "Not met: table with caption children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.absent",
+            "selector": "table table"
+          },
+          "label": {
+            "es": "Sin table table",
+            "en": "No table table"
+          },
+          "message": {
+            "es": "No se cumple: Sin table table.",
+            "en": "Not met: No table table."
+          },
+          "why": {
+            "es": "Ese elemento o patrón no pertenece a este documento.",
+            "en": "That element or pattern does not belong in this document."
+          },
+          "hint": {
+            "es": "Elimina el patrón indicado y usa la estructura correcta.",
+            "en": "Remove the indicated pattern and use the correct structure."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cabeceras de tabla.",
+          "en": "Start with: Table headers."
+        },
+        {
+          "es": "Después revisa: table con hijos caption.",
+          "en": "Then check: table with caption children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: De maquetación a datos.",
+        "en": "Correct document. You practiced: From layout to data."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: De maquetación a datos</title>\n  </head>\n  <body>\n    <main>\n      <h1>Calendario</h1>\n      <table>\n        <caption>Entregas del curso</caption>\n        <thead>\n          <tr><th scope=\"col\">Semana</th><th scope=\"col\">Entrega</th></tr>\n        </thead>\n        <tbody>\n          <tr><td>1</td><td>Estructura</td></tr>\n        </tbody>\n      </table>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "tables",
+        "fix",
+        "semantics"
+      ],
+      "concepts": [
+        "table",
+        "caption",
+        "layout"
+      ]
+    }
+  ]
+}

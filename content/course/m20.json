@@ -1,0 +1,219 @@
+{
+  "module": {
+    "id": "m20",
+    "number": 20,
+    "title": {
+      "es": "Proyecto final",
+      "en": "Capstone project"
+    },
+    "summary": {
+      "es": "Construye y revisa una página completa para una asociación de barrio, etapa a etapa.",
+      "en": "Build and review a complete page for a neighborhood association, stage by stage."
+    },
+    "lessons": [
+      {
+        "id": "m20-l01",
+        "moduleId": "m20",
+        "order": 1,
+        "title": {
+          "es": "Proyecto final: una página completa",
+          "en": "Capstone: a complete page"
+        },
+        "summary": {
+          "es": "Un encargo real de principio a fin: planificar, estructurar, añadir medios y formularios, y revisar.",
+          "en": "A real brief from start to finish: plan, structure, add media and forms, and review."
+        },
+        "estimatedMinutes": 20,
+        "difficulty": "advanced",
+        "prerequisites": [
+          "m19-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Planificar y construir una página completa con requisitos reales.",
+            "en": "Plan and build a complete page against real requirements."
+          },
+          {
+            "es": "Revisar estructura, accesibilidad y contenido antes de entregar.",
+            "en": "Review structure, accessibility, and content before delivery."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "El encargo: una página para el Jardín del Barrio, una asociación que gestiona un huerto comunitario. La página debe presentar el proyecto, listar las actividades de la temporada, mostrar un horario de visitas y permitir apuntarse a una actividad. Todo en un solo documento, sin recursos remotos y sin JavaScript.\n\nEl contenido mínimo es: un título principal, una introducción, tres secciones con encabezado (proyecto, actividades y visitas), una figura con leyenda, un horario en tabla y un formulario de inscripción con etiquetas. La página debe incluir cabecera con navegación, contenido principal y pie con contacto.",
+              "en": "The brief: a page for the Neighborhood Garden, an association that runs a community vegetable plot. The page must present the project, list the season's activities, show a visiting schedule, and let people sign up for an activity. All in one document, with no remote resources and no JavaScript.\n\nThe minimum content is: a main heading, an introduction, three titled sections (project, activities, and visits), a figure with a caption, a schedule table, and a sign-up form with labels. The page must include a header with navigation, main content, and a footer with contact details."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Trabaja por etapas. Primero el esqueleto: doctype, idioma, charset, viewport, título, salto al contenido y landmarks. Después el esquema: un `h1` y un `h2` por sección, sin saltos. Luego el contenido y los medios: figura con `alt` y `figcaption`, tabla con `caption` y `th` con `scope`. Al final, el formulario y la revisión.\n\nLa revisión final no es un trámite: recorre la página con teclado, comprueba que cada `id` es único, que cada enlace tiene texto y que cada control tiene etiqueta. Si algo falla, corrige la estructura antes de añadir más contenido.",
+              "en": "Work in stages. First the shell: doctype, language, charset, viewport, title, skip link, and landmarks. Then the outline: one `h1` and one `h2` per section, with no gaps. Then content and media: a figure with `alt` and `figcaption`, a table with `caption` and `th` with `scope`. Finally, the form and the review.\n\nThe final review is not a formality: traverse the page with the keyboard, check that every `id` is unique, that every link has text, and that every control has a label. If something fails, fix the structure before adding more content."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<main id=\"contenido\">\n  <h1>Jardín del Barrio</h1>\n  <p>Un huerto comunitario abierto a todo el barrio.</p>\n  <section id=\"proyecto\">\n    <h2>El proyecto</h2>\n    <figure>\n      <img src=\"huerto.svg\" alt=\"Hileras de verduras en el huerto comunitario\">\n      <figcaption>El huerto en la cosecha de octubre.</figcaption>\n    </figure>\n  </section>\n  <section id=\"actividades\">\n    <h2>Actividades</h2>\n    <p>Talleres de siembra y recolección.</p>\n  </section>\n  <section id=\"visitas\">\n    <h2>Visitas</h2>\n    <table>\n      <caption>Horario de visitas</caption>\n      <thead>\n        <tr><th scope=\"col\">Día</th><th scope=\"col\">Horario</th></tr>\n      </thead>\n      <tbody>\n        <tr><td>Sábado</td><td>10:00–13:00</td></tr>\n      </tbody>\n    </table>\n  </section>\n</main>",
+            "caption": {
+              "es": "El esqueleto del proyecto: un h1, tres secciones y contenido con contexto.",
+              "en": "The project skeleton: one h1, three sections, and content with context."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "success",
+            "title": {
+              "es": "Criterio de entrega",
+              "en": "Delivery criterion"
+            },
+            "body": {
+              "es": "Una página está terminada cuando cumple todos los requisitos y pasa la revisión de teclado, no cuando «se ve bien».",
+              "en": "A page is finished when it meets every requirement and passes the keyboard review, not when it \"looks fine\"."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Doctype, idioma, charset, viewport y título propios.",
+                "Un `h1`, tres secciones con `h2` y sin saltos.",
+                "Figura con `alt` y `figcaption`; tabla con `caption` y `scope`.",
+                "Formulario con etiquetas y botón de envío.",
+                "Salto al contenido, navegación con nombre y pie con contacto."
+              ],
+              "en": [
+                "Doctype, language, charset, viewport, and its own title.",
+                "One `h1`, three sections with `h2`, and no gaps.",
+                "Figure with `alt` and `figcaption`; table with `caption` and `scope`.",
+                "Form with labels and a submit button.",
+                "Skip link, named navigation, and footer with contact."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Empieza por el esqueleto del proyecto y avanza etapa a etapa.",
+              "en": "Start with the project shell and move stage by stage."
+            },
+            "exerciseId": "ex-m20-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Un proyecto se construye por etapas verificables.",
+            "La estructura y la accesibilidad se revisan, no se suponen.",
+            "El contenido mínimo se cumple entero, no en parte."
+          ],
+          "en": [
+            "A project is built in verifiable stages.",
+            "Structure and accessibility are reviewed, not assumed.",
+            "The minimum content is met fully, not partially."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<main><h1>Jardín</h1><h4>Actividades</h4></main>",
+            "good": "<main><h1>Jardín del Barrio</h1><h2>Actividades</h2></main>",
+            "why": {
+              "es": "Un salto de nivel rompe el esquema y el título demasiado corto no identifica la página.",
+              "en": "A level jump breaks the outline and an overly short title does not identify the page."
+            }
+          },
+          {
+            "bad": "<img src=\"huerto.svg\"><figcaption>Foto</figcaption>",
+            "good": "<figure><img src=\"huerto.svg\" alt=\"Hileras de verduras en el huerto\"><figcaption>El huerto en la cosecha de octubre.</figcaption></figure>",
+            "why": {
+              "es": "Faltan `alt`, `figure` y una leyenda que aporte contexto.",
+              "en": "`alt`, `figure`, and a caption that adds context are missing."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Cuándo está lista una página del proyecto?",
+              "en": "When is a project page ready?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Cuando cumple los requisitos y pasa la revisión",
+                  "en": "When it meets the requirements and passes review"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Cuando se ve bien en tu pantalla",
+                  "en": "When it looks good on your screen"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Cuando tiene muchas secciones",
+                  "en": "When it has many sections"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "La entrega se mide contra requisitos verificables, no contra una impresión visual.",
+              "en": "Delivery is measured against verifiable requirements, not a visual impression."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m20-01",
+          "ex-m20-02",
+          "ex-m20-03",
+          "ex-m20-04"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "sections",
+            "forms",
+            "tables",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

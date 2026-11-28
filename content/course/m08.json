@@ -1,0 +1,756 @@
+{
+  "module": {
+    "id": "m08",
+    "number": 8,
+    "title": {
+      "es": "Estructura semántica y landmarks",
+      "en": "Semantic structure and landmarks"
+    },
+    "summary": {
+      "es": "Organiza la página con cabecera, navegación, contenido principal, complementos y pie en lugar de divs genéricos.",
+      "en": "Organize the page with header, navigation, main content, complementary content, and footer instead of generic divs."
+    },
+    "lessons": [
+      {
+        "id": "m08-l01",
+        "moduleId": "m08",
+        "order": 1,
+        "title": {
+          "es": "Cabecera, principal y pie",
+          "en": "Header, main, and footer"
+        },
+        "summary": {
+          "es": "Los tres bloques que orientan cualquier página y la regla de un solo main.",
+          "en": "The three blocks that orient any page and the single-main rule."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m07-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Marcar cabecera, contenido principal y pie.",
+            "en": "Mark up header, main content, and footer."
+          },
+          {
+            "es": "Mantener un único main por documento.",
+            "en": "Keep a single main per document."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`header` presenta la página o una sección; `main` contiene el contenido central y único; `footer` cierra con información de contacto, autoría o licencia. Son landmarks: el lector de pantalla puede saltar directamente a ellos.\n\nSolo debe haber un `main` visible por documento. `header` y `footer` pueden repetirse dentro de secciones, pero los de nivel de página aparecen una vez y envuelven la estructura general.",
+              "en": "`header` introduces the page or a section; `main` holds the central, unique content; `footer` closes with contact, authorship, or license information. They are landmarks: screen readers can jump straight to them.\n\nThere must be only one visible `main` per document. `header` and `footer` may repeat inside sections, but page-level ones appear once and wrap the overall structure."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<header>\n  <p>Estudio HTML</p>\n</header>\n<main>\n  <h1>Guía de estructura</h1>\n  <p>El contenido central de la página.</p>\n</main>\n<footer>\n  <p>© 2026 Estudio HTML</p>\n</footer>",
+            "caption": {
+              "es": "Cabecera, contenido principal y pie como bloques distintos.",
+              "en": "Header, main content, and footer as distinct blocks."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un `main` duplicado confunde la navegación: el atajo «ir al contenido» se vuelve ambiguo.",
+              "en": "A duplicated `main` confuses navigation: the “skip to content” shortcut becomes ambiguous."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Hay un solo `main`.",
+                "La cabecera y el pie envuelven la página.",
+                "El contenido principal vive dentro de `main`."
+              ],
+              "en": [
+                "There is a single `main`.",
+                "Header and footer wrap the page.",
+                "Main content lives inside `main`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m08-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`header`, `main` y `footer` son landmarks.",
+            "`main` es único por documento.",
+            "Los landmarks aceleran la navegación."
+          ],
+          "en": [
+            "`header`, `main`, and `footer` are landmarks.",
+            "`main` is unique per document.",
+            "Landmarks speed up navigation."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<div class=\"cabecera\">Mi sitio</div>",
+            "good": "<header>Mi sitio</header>",
+            "why": {
+              "es": "Un div no comunica la función del bloque.",
+              "en": "A div does not communicate the block's purpose."
+            }
+          },
+          {
+            "bad": "<main>...</main><main>...</main>",
+            "good": "<main>...</main>",
+            "why": {
+              "es": "Dos main hacen ambiguo el contenido principal.",
+              "en": "Two mains make the main content ambiguous."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Cuántos elementos main debe haber en una página?",
+              "en": "How many main elements should a page have?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Uno",
+                  "en": "One"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Dos",
+                  "en": "Two"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Los que hagan falta",
+                  "en": "As many as needed"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "main representa el contenido central único del documento.",
+              "en": "main represents the document's single central content."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m08-01",
+          "ex-m08-02",
+          "ex-m08-03"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "sections",
+            "landmarks",
+            "document structure",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m08-l02",
+        "moduleId": "m08",
+        "order": 2,
+        "title": {
+          "es": "Secciones, artículos y complementos",
+          "en": "Sections, articles, and complements"
+        },
+        "summary": {
+          "es": "Cuándo usar section, article y aside sin convertir la página en una colección de divs.",
+          "en": "When to use section, article, and aside without turning the page into a pile of divs."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m08-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Elegir section o article según el contenido.",
+            "en": "Choose section or article based on the content."
+          },
+          {
+            "es": "Reservar aside para información complementaria.",
+            "en": "Reserve aside for complementary information."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`section` agrupa contenido con un tema y normalmente empieza con un encabezado. Si no puedes ponerle un título, probablemente sea un `div`.\n\n`article` es una pieza autocontenida: un artículo, una ficha, un comentario. `aside` contiene información relacionada que se puede omitir sin romper el contenido principal. La semántica depende del contexto, no del aspecto.",
+              "en": "`section` groups content on a theme and usually starts with a heading. If you cannot give it a title, it is probably a `div`.\n\n`article` is a self-contained piece: an article, a card, a comment. `aside` holds related information that can be skipped without breaking the main content. Semantics depend on context, not appearance."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<main>\n  <article>\n    <h1>Guía de tablas</h1>\n    <p>Una introducción al contenido.</p>\n    <section>\n      <h2>Cabeceras</h2>\n      <p>Las cabeceras explican cada columna.</p>\n    </section>\n  </article>\n  <aside aria-label=\"Nota del editor\">\n    <p>Este artículo se revisó en noviembre de 2026.</p>\n  </aside>\n</main>",
+            "caption": {
+              "es": "Un artículo con una sección y una nota complementaria.",
+              "en": "An article with a section and a complementary note."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No uses `section` solo para agrupar estilos; sin tema ni encabezado, es un `div`.",
+              "en": "Do not use `section` just to group styles; without a theme or heading, it is a `div`."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada `section` tiene un encabezado.",
+                "El `article` se entiende por separado.",
+                "El `aside` es prescindible."
+              ],
+              "en": [
+                "Every `section` has a heading.",
+                "The `article` makes sense on its own.",
+                "The `aside` is optional reading."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m08-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`section` agrupa por tema.",
+            "`article` es autocontenido.",
+            "`aside` complementa sin sustituir."
+          ],
+          "en": [
+            "`section` groups by theme.",
+            "`article` is self-contained.",
+            "`aside` complements without replacing."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<section><p>Texto suelto sin título.</p></section>",
+            "good": "<section><h2>Tema</h2><p>Texto con contexto.</p></section>",
+            "why": {
+              "es": "Una sección sin encabezado no se puede identificar en el esquema.",
+              "en": "A section without a heading cannot be identified in the outline."
+            }
+          },
+          {
+            "bad": "<aside><p>Todo el contenido principal.</p></aside>",
+            "good": "<main><p>Contenido principal.</p></main><aside><p>Nota relacionada.</p></aside>",
+            "why": {
+              "es": "aside es complementario, no el contenido central.",
+              "en": "aside is complementary, not the central content."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento usarías para una nota relacionada prescindible?",
+              "en": "Which element would you use for an optional related note?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "aside",
+                  "en": "aside"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "main",
+                  "en": "main"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "header",
+                  "en": "header"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "aside representa contenido complementario.",
+              "en": "aside represents complementary content."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m08-04",
+          "ex-m08-05",
+          "ex-m08-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "sections",
+            "landmarks",
+            "document structure",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m08-l03",
+        "moduleId": "m08",
+        "order": 3,
+        "title": {
+          "es": "Navegación y enlaces de salto",
+          "en": "Navigation and skip links"
+        },
+        "summary": {
+          "es": "nav con nombre, varios menús y un enlace que lleva directo al contenido.",
+          "en": "Named nav, multiple menus, and a link that goes straight to the content."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m08-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Nombrar varios nav para distinguirlos.",
+            "en": "Name multiple navs to tell them apart."
+          },
+          {
+            "es": "Añadir un enlace de salto al contenido.",
+            "en": "Add a skip link to the content."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`nav` agrupa enlaces de navegación. No todo grupo de enlaces es navegación: una lista de fuentes dentro de un artículo es contenido.\n\nCuando hay más de un `nav`, cada uno necesita un nombre con `aria-label` o `aria-labelledby`. Un enlace de salto al principio permite a quien usa teclado evitar el menú y llegar a `main`.",
+              "en": "`nav` groups navigation links. Not every group of links is navigation: a list of sources inside an article is content.\n\nWhen there is more than one `nav`, each needs a name with `aria-label` or `aria-labelledby`. A skip link at the start lets keyboard users bypass the menu and reach `main`."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<a href=\"#contenido\">Saltar al contenido principal</a>\n<nav aria-label=\"Principal\">\n  <ul>\n    <li><a href=\"#cursos\">Cursos</a></li>\n    <li><a href=\"#contacto\">Contacto</a></li>\n  </ul>\n</nav>\n<main id=\"contenido\">\n  <h1>Cursos</h1>\n</main>",
+            "caption": {
+              "es": "Enlace de salto, navegación nombrada y destino con id.",
+              "en": "Skip link, named navigation, and a destination with an id."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "El enlace de salto debe ser el primer elemento enfocable y apuntar a un id real.",
+              "en": "The skip link must be the first focusable element and point to a real id."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada `nav` tiene nombre si hay varios.",
+                "El salto apunta a un `id` existente.",
+                "Los enlaces describen su destino."
+              ],
+              "en": [
+                "Each `nav` is named when there are several.",
+                "The skip link points to an existing `id`.",
+                "Links describe their destination."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m08-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`nav` marca navegación, no cualquier enlace.",
+            "Varios `nav` necesitan nombre.",
+            "El salto mejora la navegación por teclado."
+          ],
+          "en": [
+            "`nav` marks navigation, not any links.",
+            "Multiple `nav` elements need names.",
+            "A skip link improves keyboard navigation."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<nav><a href=\"#cursos\">Cursos</a></nav><nav><a href=\"#contacto\">Contacto</a></nav>",
+            "good": "<nav aria-label=\"Principal\"><a href=\"#cursos\">Cursos</a></nav><nav aria-label=\"Pie\"><a href=\"#contacto\">Contacto</a></nav>",
+            "why": {
+              "es": "Sin nombre, los dos nav son indistinguibles.",
+              "en": "Without names, the two navs are indistinguishable."
+            }
+          },
+          {
+            "bad": "<a href=\"#inicio\">Saltar</a>",
+            "good": "<a href=\"#contenido\">Saltar al contenido principal</a>",
+            "why": {
+              "es": "El texto debe decir a dónde lleva el salto.",
+              "en": "The text must say where the skip link goes."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Cómo distingues dos regiones nav?",
+              "en": "How do you distinguish two nav regions?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Con `aria-label` distinto en cada una.",
+                  "en": "With a different `aria-label` on each."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Con más enlaces.",
+                  "en": "With more links."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Con un div alrededor.",
+                  "en": "With a div around them."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El nombre accesible permite elegir la región correcta.",
+              "en": "The accessible name lets people choose the right region."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m08-07",
+          "ex-m08-08",
+          "ex-m08-09"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "sections",
+            "landmarks",
+            "document structure",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m08-l04",
+        "moduleId": "m08",
+        "order": 4,
+        "title": {
+          "es": "Una página completa y navegable",
+          "en": "A complete, navigable page"
+        },
+        "summary": {
+          "es": "Integra landmarks, encabezados y enlaces en un documento que se puede recorrer.",
+          "en": "Integrate landmarks, headings, and links into a document people can traverse."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m08-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Combinar landmarks sin duplicar regiones.",
+            "en": "Combine landmarks without duplicating regions."
+          },
+          {
+            "es": "Revisar orden de encabezados y de lectura.",
+            "en": "Review heading and reading order."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Una página completa se recorre en dos direcciones: por landmarks y por encabezados. Los landmarks dicen «qué zona es»; los encabezados, «qué contiene». Ambos deben coincidir con el orden visual.\n\nAntes de publicar, recorre la página solo con teclado y con el esquema de encabezados. Si un bloque no aparece en ninguno de los dos, probablemente sea decorativo o esté mal marcado.",
+              "en": "A complete page is traversed in two directions: by landmarks and by headings. Landmarks say “what zone this is”; headings say “what it contains”. Both must match the visual order.\n\nBefore publishing, traverse the page with the keyboard and the heading outline alone. If a block appears in neither, it is probably decorative or badly marked up."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<header>\n  <h1>Estudio HTML</h1>\n  <nav aria-label=\"Principal\">\n    <a href=\"#cursos\">Cursos</a>\n  </nav>\n</header>\n<main id=\"contenido\">\n  <article>\n    <h2>Curso de estructura</h2>\n    <p>Contenido del curso.</p>\n  </article>\n</main>\n<footer>\n  <p>© 2026 Estudio HTML</p>\n</footer>",
+            "caption": {
+              "es": "Landmarks y encabezados cuentan la misma historia.",
+              "en": "Landmarks and headings tell the same story."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "El orden del código es el orden de lectura: no lo cambies solo con CSS.",
+              "en": "Source order is reading order: do not change it with CSS alone."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Los landmarks no se duplican sin motivo.",
+                "Los encabezados no saltan niveles.",
+                "El orden del código coincide con el visual."
+              ],
+              "en": [
+                "Landmarks are not duplicated without reason.",
+                "Headings do not skip levels.",
+                "Source order matches the visual order."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m08-10"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Landmarks y encabezados se complementan.",
+            "El orden del código es el orden de lectura.",
+            "La revisión con teclado revela huecos."
+          ],
+          "en": [
+            "Landmarks and headings complement each other.",
+            "Source order is reading order.",
+            "Keyboard review reveals gaps."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<h1>Título</h1><h4>Sección</h4>",
+            "good": "<h1>Título</h1><h2>Sección</h2>",
+            "why": {
+              "es": "Saltar de h1 a h4 rompe el esquema.",
+              "en": "Skipping from h1 to h4 breaks the outline."
+            }
+          },
+          {
+            "bad": "<main><header>...</header><main>...</main></main>",
+            "good": "<header>...</header><main>...</main>",
+            "why": {
+              "es": "Un main no se anida dentro de otro main.",
+              "en": "A main does not nest inside another main."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué dos vistas usan las tecnologías de asistencia para recorrer una página?",
+              "en": "Which two views do assistive technologies use to traverse a page?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Landmarks y encabezados.",
+                  "en": "Landmarks and headings."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Colores y tamaños.",
+                  "en": "Colors and sizes."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Imágenes y vídeos.",
+                  "en": "Images and videos."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "Los landmarks agrupan zonas y los encabezados describen su contenido.",
+              "en": "Landmarks group zones and headings describe their content."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m08-10",
+          "ex-m08-11",
+          "ex-m08-12"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "sections",
+            "landmarks",
+            "document structure",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

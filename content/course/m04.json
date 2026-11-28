@@ -1,0 +1,935 @@
+{
+  "module": {
+    "id": "m04",
+    "number": 4,
+    "title": {
+      "es": "Texto, encabezados y citas",
+      "en": "Text, headings, and quotations"
+    },
+    "summary": {
+      "es": "Cómo dar estructura y significado al texto: encabezados, párrafos, énfasis, citas y código.",
+      "en": "How to give text structure and meaning: headings, paragraphs, emphasis, quotations, and code."
+    },
+    "lessons": [
+      {
+        "id": "m04-l01",
+        "moduleId": "m04",
+        "order": 1,
+        "title": {
+          "es": "Encabezados y jerarquía",
+          "en": "Headings and hierarchy"
+        },
+        "summary": {
+          "es": "Cómo organizar el contenido con h1–h6 sin saltar niveles.",
+          "en": "How to organize content with h1–h6 without skipping levels."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m03-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Elegir el nivel de encabezado adecuado.",
+            "en": "Choose the right heading level."
+          },
+          {
+            "es": "Evitar saltos que rompan el esquema.",
+            "en": "Avoid gaps that break the outline."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Los encabezados describen la estructura del contenido. `h1` es el título principal; `h2` abre secciones; `h3`, subsecciones. El nivel debe reflejar la profundidad, no el tamaño deseado.\n\nNo saltes de `h1` a `h4` solo porque quieres un texto más pequeño. Usa CSS para la apariencia y mantén la jerarquía semántica.",
+              "en": "Headings describe the structure of content. `h1` is the main title; `h2` opens sections; `h3`, subsections. The level should reflect depth, not the size you want.\n\nDo not jump from `h1` to `h4` just because you want smaller text. Use CSS for appearance and keep the semantic hierarchy."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<h1>Guía de HTML</h1>\n<h2>Estructura</h2>\n<h3>El documento</h3>\n<h2>Texto</h2>",
+            "caption": {
+              "es": "Una jerarquía que no salta niveles.",
+              "en": "A hierarchy that does not skip levels."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un `h1` por página en los ejemplos completos; cada sección puede tener su `h2`.",
+              "en": "One `h1` per page in complete examples; each section can have its `h2`."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Hay un encabezado principal.",
+                "No hay saltos de nivel.",
+                "El texto del encabezado describe la sección."
+              ],
+              "en": [
+                "There is a main heading.",
+                "There are no level gaps.",
+                "The heading text describes the section."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m04-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Los encabezados forman un esquema.",
+            "El nivel refleja profundidad.",
+            "El tamaño se controla con CSS."
+          ],
+          "en": [
+            "Headings form an outline.",
+            "Level reflects depth.",
+            "Size is controlled with CSS."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<h1>Título</h1><h4>Sección</h4>",
+            "good": "<h1>Título</h1><h2>Sección</h2>",
+            "why": {
+              "es": "Saltar de h1 a h4 rompe la jerarquía.",
+              "en": "Skipping from h1 to h4 breaks the hierarchy."
+            }
+          },
+          {
+            "bad": "<div class=\"titulo\">Título</div>",
+            "good": "<h1>Título</h1>",
+            "why": {
+              "es": "Un div no aporta estructura semántica.",
+              "en": "A div carries no semantic structure."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué nivel sigue normalmente a h2?",
+              "en": "Which level normally follows h2?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "h1",
+                  "en": "h1"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "h3",
+                  "en": "h3"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "h5",
+                  "en": "h5"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "h3 es el siguiente nivel de profundidad.",
+              "en": "h3 is the next level of depth."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m04-01",
+          "ex-m04-02",
+          "ex-m04-03"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m04-l02",
+        "moduleId": "m04",
+        "order": 2,
+        "title": {
+          "es": "Párrafos, saltos y espacios",
+          "en": "Paragraphs, breaks, and whitespace"
+        },
+        "summary": {
+          "es": "Cuándo usar p, br y cómo se comporta el espacio en HTML.",
+          "en": "When to use p, br, and how whitespace behaves in HTML."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m04-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Agrupar ideas en párrafos.",
+            "en": "Group ideas into paragraphs."
+          },
+          {
+            "es": "Usar br solo para saltos de línea dentro de un bloque.",
+            "en": "Use br only for line breaks inside a block."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Un párrafo es una unidad de texto. No uses `br` para separar párrafos: usa otro `p`. El espacio en blanco del HTML se colapsa; varios espacios o saltos no se muestran tal cual.\n\n`br` sirve para un salto significativo dentro del mismo bloque, como una dirección o un poema.",
+              "en": "A paragraph is a unit of text. Do not use `br` to separate paragraphs: use another `p`. Whitespace in HTML collapses; multiple spaces or line breaks are not displayed as written.\n\n`br` is for a meaningful break inside the same block, such as an address or a poem."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<p>Primer párrafo.</p>\n<p>Segundo párrafo.</p>\n<p>Línea uno<br>Línea dos</p>",
+            "caption": {
+              "es": "Dos párrafos y un salto de línea intencional.",
+              "en": "Two paragraphs and one intentional line break."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Si necesitas conservar espacios y saltos, usa `pre`, no una cadena de `br`.",
+              "en": "If you need to preserve spaces and breaks, use `pre`, not a chain of br."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada idea tiene su párrafo.",
+                "No hay cadenas de `br` para simular párrafos.",
+                "El texto es legible sin CSS."
+              ],
+              "en": [
+                "Each idea has its paragraph.",
+                "No chains of br simulate paragraphs.",
+                "The text is readable without CSS."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m04-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "p agrupa ideas.",
+            "br es un salto dentro de un bloque.",
+            "El espacio se colapsa en HTML normal."
+          ],
+          "en": [
+            "p groups ideas.",
+            "br is a break inside a block.",
+            "Whitespace collapses in normal HTML."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "Texto<br><br>Otro texto",
+            "good": "<p>Texto</p><p>Otro texto</p>",
+            "why": {
+              "es": "Dos párrafos no son un salto doble.",
+              "en": "Two paragraphs are not a double break."
+            }
+          },
+          {
+            "bad": "<p>Texto</p><br><p>Otro</p>",
+            "good": "<p>Texto</p><p>Otro</p>",
+            "why": {
+              "es": "br fuera de un bloque no aporta estructura.",
+              "en": "br outside a block adds no structure."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento agrupa una idea completa?",
+              "en": "Which element groups a complete idea?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "br",
+                  "en": "br"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "p",
+                  "en": "p"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "span",
+                  "en": "span"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "p representa un párrafo.",
+              "en": "p represents a paragraph."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m04-04",
+          "ex-m04-05",
+          "ex-m04-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m04-l03",
+        "moduleId": "m04",
+        "order": 3,
+        "title": {
+          "es": "Énfasis e importancia",
+          "en": "Emphasis and importance"
+        },
+        "summary": {
+          "es": "strong no es negrita y em no es cursiva: significado antes que estilo.",
+          "en": "strong is not bold and em is not italic: meaning before style."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m04-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Elegir strong para importancia y em para énfasis.",
+            "en": "Choose strong for importance and em for emphasis."
+          },
+          {
+            "es": "Evitar b e i como sustitutos semánticos.",
+            "en": "Avoid b and i as semantic substitutes."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`strong` indica importancia, seriedad o urgencia. `em` indica énfasis en el significado; puede cambiar cómo se lee una frase.\n\nEl navegador suele mostrarlos en negrita y cursiva, pero el estilo no es el motivo para elegirlos. Si solo quieres un cambio visual, eso pertenece a CSS.",
+              "en": "`strong` indicates importance, seriousness, or urgency. `em` indicates emphasis in meaning; it can change how a sentence is read.\n\nBrowsers usually render them in bold and italic, but style is not the reason to choose them. If you only want a visual change, that belongs in CSS."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<p>El <strong>plazo</strong> termina el viernes. <em>No</em> se aceptan entregas tardías.</p>",
+            "caption": {
+              "es": "strong marca importancia; em marca énfasis.",
+              "en": "strong marks importance; em marks emphasis."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No anides strong y em solo para conseguir más negrita o cursiva.",
+              "en": "Do not nest strong and em just to get more bold or italic."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "strong se usa para importancia real.",
+                "em cambia el énfasis de la frase.",
+                "El estilo no es la razón de la etiqueta."
+              ],
+              "en": [
+                "strong is used for real importance.",
+                "em changes the sentence emphasis.",
+                "Style is not the reason for the tag."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m04-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "strong aporta importancia.",
+            "em aporta énfasis.",
+            "b e i no sustituyen significado."
+          ],
+          "en": [
+            "strong adds importance.",
+            "em adds emphasis.",
+            "b and i do not replace meaning."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<b>Importante</b>",
+            "good": "<strong>Importante</strong>",
+            "why": {
+              "es": "b es presentacional; strong aporta importancia semántica.",
+              "en": "b is presentational; strong adds semantic importance."
+            }
+          },
+          {
+            "bad": "<em><strong>Mucho</strong></em>",
+            "good": "<strong>Mucho</strong>",
+            "why": {
+              "es": "Anidar no crea más importancia; solo complica el marcado.",
+              "en": "Nesting does not create more importance; it only complicates markup."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento indica importancia semántica?",
+              "en": "Which element indicates semantic importance?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "b",
+                  "en": "b"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "strong",
+                  "en": "strong"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "span",
+                  "en": "span"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "strong comunica importancia; b solo cambia la presentación.",
+              "en": "strong communicates importance; b only changes presentation."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m04-07",
+          "ex-m04-08",
+          "ex-m04-09"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m04-l04",
+        "moduleId": "m04",
+        "order": 4,
+        "title": {
+          "es": "Citas, código y datos",
+          "en": "Quotes, code, and data"
+        },
+        "summary": {
+          "es": "blockquote, q, cite, code y pre con el significado correcto.",
+          "en": "blockquote, q, cite, code, and pre with the right meaning."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m04-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Distinguir cita en bloque y cita en línea.",
+            "en": "Distinguish block and inline quotations."
+          },
+          {
+            "es": "Marcar código y texto preformateado.",
+            "en": "Mark up code and preformatted text."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`blockquote` es una cita en bloque; `q` es una cita corta en línea. `cite` identifica el título de una obra citada, no a la persona que habla.\n\n`code` marca fragmentos de código. `pre` conserva espacios y saltos. Cuando combines ambos, el código se vuelve legible.",
+              "en": "`blockquote` is a block quotation; `q` is a short inline quotation. `cite` identifies the title of a cited work, not the person speaking.\n\n`code` marks code fragments. `pre` preserves spaces and breaks. When you combine both, code becomes readable."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<blockquote>\n  <p>La simplicidad es la máxima sofisticación.</p>\n  <footer>— <cite>Leonardo da Vinci</cite></footer>\n</blockquote>\n<p>Usa <code>&lt;code&gt;</code> para código en línea.</p>",
+            "caption": {
+              "es": "blockquote para bloque; code para fragmentos.",
+              "en": "blockquote for blocks; code for fragments."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "`cite` no debe usarse para el nombre de una persona; suele referirse a una obra.",
+              "en": "`cite` should not be used for a person's name; it usually refers to a work."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "La cita en bloque usa blockquote.",
+                "El código en línea usa code.",
+                "pre conserva el formato intencional."
+              ],
+              "en": [
+                "The block quote uses blockquote.",
+                "Inline code uses code.",
+                "pre preserves intentional formatting."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m04-10"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "blockquote y q distinguen escala.",
+            "cite identifica obras.",
+            "code y pre marcan código y formato."
+          ],
+          "en": [
+            "blockquote and q distinguish scale.",
+            "cite identifies works.",
+            "code and pre mark code and formatting."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<p>Como dijo Ada: <blockquote>...</blockquote></p>",
+            "good": "<p>Como dijo Ada:</p><blockquote>...</blockquote>",
+            "why": {
+              "es": "blockquote es un bloque y no debe anidarse dentro de un párrafo.",
+              "en": "blockquote is a block and should not be nested inside a paragraph."
+            }
+          },
+          {
+            "bad": "<code>  dos espacios  </code>",
+            "good": "<pre><code>  dos espacios  </code></pre>",
+            "why": {
+              "es": "code no conserva espacios; pre sí.",
+              "en": "code does not preserve spaces; pre does."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento conserva espacios y saltos?",
+              "en": "Which element preserves spaces and breaks?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "code",
+                  "en": "code"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "pre",
+                  "en": "pre"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "q",
+                  "en": "q"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "pre muestra texto preformateado.",
+              "en": "pre displays preformatted text."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m04-10",
+          "ex-m04-11",
+          "ex-m04-12"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m04-l05",
+        "moduleId": "m04",
+        "order": 5,
+        "title": {
+          "es": "Texto largo y página completa",
+          "en": "Long text and a complete page"
+        },
+        "summary": {
+          "es": "Combina encabezados, párrafos y énfasis en una página coherente.",
+          "en": "Combine headings, paragraphs, and emphasis into a coherent page."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m04-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Estructurar un artículo con encabezados y párrafos.",
+            "en": "Structure an article with headings and paragraphs."
+          },
+          {
+            "es": "Revisar legibilidad y jerarquía antes de publicar.",
+            "en": "Review readability and hierarchy before publishing."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Un texto largo se vuelve navegable con encabezados claros, párrafos cortos y énfasis usado con moderación. Cada sección debe poder leerse de forma aislada.\n\nAntes de terminar, revisa que el documento tenga una sola idea principal, una jerarquía sin saltos y suficiente texto para explicar el tema.",
+              "en": "Long text becomes navigable with clear headings, short paragraphs, and restrained emphasis. Each section should be readable on its own.\n\nBefore finishing, check that the document has one main idea, a hierarchy without gaps, and enough text to explain the topic."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<article>\n  <h1>Guía de HTML</h1>\n  <p>Una introducción breve.</p>\n  <h2>Estructura</h2>\n  <p>El documento empieza con <strong>doctype</strong>.</p>\n  <h2>Texto</h2>\n  <p>Los párrafos agrupan ideas.</p>\n</article>",
+            "caption": {
+              "es": "Un artículo con secciones y énfasis puntual.",
+              "en": "An article with sections and focused emphasis."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Si un párrafo tiene tres ideas, probablemente sean tres párrafos.",
+              "en": "If a paragraph has three ideas, it is probably three paragraphs."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El título principal es único.",
+                "Los encabezados no saltan niveles.",
+                "Los párrafos no son bloques de pared."
+              ],
+              "en": [
+                "The main title is unique.",
+                "Headings do not skip levels.",
+                "Paragraphs are not walls of text."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m04-13"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "La estructura hace legible el texto largo.",
+            "Una idea por párrafo.",
+            "El énfasis es excepcional."
+          ],
+          "en": [
+            "Structure makes long text readable.",
+            "One idea per paragraph.",
+            "Emphasis is exceptional."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<article><h1>Título</h1><p>Todo el texto en un párrafo enorme.</p></article>",
+            "good": "<article><h1>Título</h1><p>Introducción.</p><h2>Sección</h2><p>Desarrollo.</p></article>",
+            "why": {
+              "es": "Los encabezados y párrafos crean un documento navegable.",
+              "en": "Headings and paragraphs create a navigable document."
+            }
+          },
+          {
+            "bad": "<h1>A</h1><h3>B</h3>",
+            "good": "<h1>A</h1><h2>B</h2>",
+            "why": {
+              "es": "La jerarquía visible debe ser coherente.",
+              "en": "The visible hierarchy must be coherent."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué mejora un texto largo?",
+              "en": "What improves long text?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Un solo párrafo",
+                  "en": "A single paragraph"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Encabezados y párrafos",
+                  "en": "Headings and paragraphs"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Más cursivas",
+                  "en": "More italics"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "La estructura ayuda a explorar y comprender.",
+              "en": "Structure helps people scan and understand."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m04-13",
+          "ex-m04-14"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1556 @@
+{
+  "moduleId": "m07",
+  "exercises": [
+    {
+      "id": "ex-m07-01",
+      "moduleId": "m07",
+      "lessonId": "m07-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Audio reproducible",
+        "en": "Playable audio"
+      },
+      "brief": {
+        "es": "Añade un audio local con controles y una fuente declarada.",
+        "en": "Add local audio with controls and a declared source."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento audio",
+          "Incluye: audio con controls",
+          "Incluye: audio con src"
+        ],
+        "en": [
+          "Include: audio element",
+          "Include: audio with controls",
+          "Include: audio with src"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Audio reproducible</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "audio"
+          },
+          "label": {
+            "es": "Elemento audio",
+            "en": "audio element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento audio.",
+            "en": "Not met: audio element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "audio",
+            "name": "controls"
+          },
+          "label": {
+            "es": "audio con controls",
+            "en": "audio with controls"
+          },
+          "message": {
+            "es": "No se cumple: audio con controls.",
+            "en": "Not met: audio with controls."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "audio",
+            "name": "src"
+          },
+          "label": {
+            "es": "audio con src",
+            "en": "audio with src"
+          },
+          "message": {
+            "es": "No se cumple: audio con src.",
+            "en": "Not met: audio with src."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento audio.",
+          "en": "Start with: audio element."
+        },
+        {
+          "es": "Después revisa: audio con controls.",
+          "en": "Then check: audio with controls."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Audio reproducible.",
+        "en": "Correct document. You practiced: Playable audio."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Audio reproducible</title>\n  </head>\n  <body>\n    <audio controls src=\"podcast.mp3\">Tu navegador no admite audio. Descarga el episodio.</audio>\n  </body>\n</html>",
+      "tags": [
+        "media",
+        "audio"
+      ],
+      "concepts": [
+        "audio",
+        "controls",
+        "src"
+      ]
+    },
+    {
+      "id": "ex-m07-02",
+      "moduleId": "m07",
+      "lessonId": "m07-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Dos fuentes de audio",
+        "en": "Two audio sources"
+      },
+      "brief": {
+        "es": "Ofrece el mismo audio en dos formatos y un texto de respaldo.",
+        "en": "Offer the same audio in two formats plus fallback text."
+      },
+      "task": {
+        "es": [
+          "Incluye: audio con hijos source",
+          "Incluye: source con type",
+          "Incluye: Texto en audio"
+        ],
+        "en": [
+          "Include: audio with source children",
+          "Include: source with type",
+          "Include: Text in audio"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dos fuentes de audio</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "audio",
+            "childSelector": "source",
+            "minCount": 2
+          },
+          "label": {
+            "es": "audio con hijos source",
+            "en": "audio with source children"
+          },
+          "message": {
+            "es": "No se cumple: audio con hijos source.",
+            "en": "Not met: audio with source children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "source",
+            "name": "type",
+            "minCount": 2
+          },
+          "label": {
+            "es": "source con type",
+            "en": "source with type"
+          },
+          "message": {
+            "es": "No se cumple: source con type.",
+            "en": "Not met: source with type."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "audio",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en audio",
+            "en": "Text in audio"
+          },
+          "message": {
+            "es": "No se cumple: Texto en audio.",
+            "en": "Not met: Text in audio."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: audio con hijos source.",
+          "en": "Start with: audio with source children."
+        },
+        {
+          "es": "Después revisa: source con type.",
+          "en": "Then check: source with type."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Dos fuentes de audio.",
+        "en": "Correct document. You practiced: Two audio sources."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dos fuentes de audio</title>\n  </head>\n  <body>\n    <audio controls>\n      <source src=\"voz.mp3\" type=\"audio/mpeg\">\n      <source src=\"voz.ogg\" type=\"audio/ogg\">\n      Tu navegador no admite audio. Descarga la grabación.\n    </audio>\n  </body>\n</html>",
+      "tags": [
+        "media",
+        "audio",
+        "sources"
+      ],
+      "concepts": [
+        "source",
+        "type",
+        "fallback"
+      ]
+    },
+    {
+      "id": "ex-m07-03",
+      "moduleId": "m07",
+      "lessonId": "m07-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Sin reproducción automática",
+        "en": "No autoplay"
+      },
+      "brief": {
+        "es": "Prepara un audio que no se inicie solo y anuncia su duración.",
+        "en": "Prepare audio that does not start on its own and announces its length."
+      },
+      "task": {
+        "es": [
+          "Incluye: audio con preload",
+          "Incluye: Sin atributo autoplay",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: audio with preload",
+          "Include: No autoplay attribute",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Sin reproducción automática</title>\n  </head>\n  <body>\n    <p>Entrevista de 18 minutos.</p>\n    <audio controls autoplay src=\"entrevista.mp3\"></audio>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "audio",
+            "name": "preload",
+            "equals": "metadata"
+          },
+          "label": {
+            "es": "audio con preload",
+            "en": "audio with preload"
+          },
+          "message": {
+            "es": "No se cumple: audio con preload.",
+            "en": "Not met: audio with preload."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "attribute.absent",
+            "selector": "audio",
+            "name": "autoplay"
+          },
+          "label": {
+            "es": "Sin atributo autoplay",
+            "en": "No autoplay attribute"
+          },
+          "message": {
+            "es": "No se cumple: Sin atributo autoplay.",
+            "en": "Not met: No autoplay attribute."
+          },
+          "why": {
+            "es": "Evita atributos que mezclan estructura con presentación.",
+            "en": "Avoid attributes that mix structure with presentation."
+          },
+          "hint": {
+            "es": "Quita el atributo y expresa el estilo con CSS si hiciera falta.",
+            "en": "Remove the attribute and use CSS for presentation if needed."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: audio con preload.",
+          "en": "Start with: audio with preload."
+        },
+        {
+          "es": "Después revisa: Sin atributo autoplay.",
+          "en": "Then check: No autoplay attribute."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Sin reproducción automática.",
+        "en": "Correct document. You practiced: No autoplay."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Sin reproducción automática</title>\n  </head>\n  <body>\n    <p>Entrevista de 18 minutos.</p>\n    <audio controls preload=\"metadata\" src=\"entrevista.mp3\">Tu navegador no admite audio.</audio>\n  </body>\n</html>",
+      "tags": [
+        "media",
+        "audio",
+        "performance"
+      ],
+      "concepts": [
+        "preload",
+        "autoplay"
+      ]
+    },
+    {
+      "id": "ex-m07-04",
+      "moduleId": "m07",
+      "lessonId": "m07-l02",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Vídeo con controles",
+        "en": "Video with controls"
+      },
+      "brief": {
+        "es": "Incrusta un vídeo local manejable con dimensiones reservadas.",
+        "en": "Embed a local, operable video with reserved dimensions."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento video",
+          "Incluye: video con controls",
+          "Incluye: video con width"
+        ],
+        "en": [
+          "Include: video element",
+          "Include: video with controls",
+          "Include: video with width"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Vídeo con controles</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "video"
+          },
+          "label": {
+            "es": "Elemento video",
+            "en": "video element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento video.",
+            "en": "Not met: video element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "video",
+            "name": "controls"
+          },
+          "label": {
+            "es": "video con controls",
+            "en": "video with controls"
+          },
+          "message": {
+            "es": "No se cumple: video con controls.",
+            "en": "Not met: video with controls."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "video",
+            "name": "width",
+            "equals": "640"
+          },
+          "label": {
+            "es": "video con width",
+            "en": "video with width"
+          },
+          "message": {
+            "es": "No se cumple: video con width.",
+            "en": "Not met: video with width."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento video.",
+          "en": "Start with: video element."
+        },
+        {
+          "es": "Después revisa: video con controls.",
+          "en": "Then check: video with controls."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Vídeo con controles.",
+        "en": "Correct document. You practiced: Video with controls."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Vídeo con controles</title>\n  </head>\n  <body>\n    <video controls width=\"640\" height=\"360\" src=\"demo.mp4\">Tu navegador no admite vídeo.</video>\n  </body>\n</html>",
+      "tags": [
+        "media",
+        "video"
+      ],
+      "concepts": [
+        "video",
+        "controls",
+        "width"
+      ]
+    },
+    {
+      "id": "ex-m07-05",
+      "moduleId": "m07",
+      "lessonId": "m07-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Portada del vídeo",
+        "en": "Video poster"
+      },
+      "brief": {
+        "es": "Añade una imagen de portada y un tamaño coherente al vídeo.",
+        "en": "Add a cover image and a coherent size to the video."
+      },
+      "task": {
+        "es": [
+          "Incluye: video con poster",
+          "Incluye: video con height",
+          "Incluye: video con width"
+        ],
+        "en": [
+          "Include: video with poster",
+          "Include: video with height",
+          "Include: video with width"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Portada del vídeo</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "video",
+            "name": "poster"
+          },
+          "label": {
+            "es": "video con poster",
+            "en": "video with poster"
+          },
+          "message": {
+            "es": "No se cumple: video con poster.",
+            "en": "Not met: video with poster."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "video",
+            "name": "height",
+            "equals": "450"
+          },
+          "label": {
+            "es": "video con height",
+            "en": "video with height"
+          },
+          "message": {
+            "es": "No se cumple: video con height.",
+            "en": "Not met: video with height."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "video",
+            "name": "width",
+            "equals": "800"
+          },
+          "label": {
+            "es": "video con width",
+            "en": "video with width"
+          },
+          "message": {
+            "es": "No se cumple: video con width.",
+            "en": "Not met: video with width."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: video con poster.",
+          "en": "Start with: video with poster."
+        },
+        {
+          "es": "Después revisa: video con height.",
+          "en": "Then check: video with height."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Portada del vídeo.",
+        "en": "Correct document. You practiced: Video poster."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Portada del vídeo</title>\n  </head>\n  <body>\n    <video controls width=\"800\" height=\"450\" poster=\"portada.svg\" src=\"tour.mp4\">Tu navegador no admite vídeo.</video>\n  </body>\n</html>",
+      "tags": [
+        "media",
+        "video"
+      ],
+      "concepts": [
+        "poster",
+        "width",
+        "height"
+      ]
+    },
+    {
+      "id": "ex-m07-06",
+      "moduleId": "m07",
+      "lessonId": "m07-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Subtítulos del vídeo",
+        "en": "Video captions"
+      },
+      "brief": {
+        "es": "Añade una pista de subtítulos en español al vídeo.",
+        "en": "Add a Spanish captions track to the video."
+      },
+      "task": {
+        "es": [
+          "Incluye: video con hijos track",
+          "Incluye: track con kind",
+          "Incluye: track con srclang"
+        ],
+        "en": [
+          "Include: video with track children",
+          "Include: track with kind",
+          "Include: track with srclang"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Subtítulos del vídeo</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "video",
+            "childSelector": "track"
+          },
+          "label": {
+            "es": "video con hijos track",
+            "en": "video with track children"
+          },
+          "message": {
+            "es": "No se cumple: video con hijos track.",
+            "en": "Not met: video with track children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "track",
+            "name": "kind",
+            "equals": "captions"
+          },
+          "label": {
+            "es": "track con kind",
+            "en": "track with kind"
+          },
+          "message": {
+            "es": "No se cumple: track con kind.",
+            "en": "Not met: track with kind."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "track",
+            "name": "srclang",
+            "equals": "es"
+          },
+          "label": {
+            "es": "track con srclang",
+            "en": "track with srclang"
+          },
+          "message": {
+            "es": "No se cumple: track con srclang.",
+            "en": "Not met: track with srclang."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: video con hijos track.",
+          "en": "Start with: video with track children."
+        },
+        {
+          "es": "Después revisa: track con kind.",
+          "en": "Then check: track with kind."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Subtítulos del vídeo.",
+        "en": "Correct document. You practiced: Video captions."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Subtítulos del vídeo</title>\n  </head>\n  <body>\n    <video controls src=\"charla.mp4\">\n      <track kind=\"captions\" src=\"charla.vtt\" srclang=\"es\" label=\"Español\" default>\n      Tu navegador no admite vídeo.\n    </video>\n  </body>\n</html>",
+      "tags": [
+        "media",
+        "video",
+        "a11y"
+      ],
+      "concepts": [
+        "track",
+        "captions",
+        "srclang"
+      ]
+    },
+    {
+      "id": "ex-m07-07",
+      "moduleId": "m07",
+      "lessonId": "m07-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Iframe identificado",
+        "en": "Identified iframe"
+      },
+      "brief": {
+        "es": "Incrusta un documento local y dale un nombre que explique su contenido.",
+        "en": "Embed a local document and give it a name that explains its content."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento iframe",
+          "Incluye: iframe con title",
+          "Incluye: iframe con src"
+        ],
+        "en": [
+          "Include: iframe element",
+          "Include: iframe with title",
+          "Include: iframe with src"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Iframe identificado</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "iframe"
+          },
+          "label": {
+            "es": "Elemento iframe",
+            "en": "iframe element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento iframe.",
+            "en": "Not met: iframe element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "iframe",
+            "name": "title",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "iframe con title",
+            "en": "iframe with title"
+          },
+          "message": {
+            "es": "No se cumple: iframe con title.",
+            "en": "Not met: iframe with title."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "iframe",
+            "name": "src"
+          },
+          "label": {
+            "es": "iframe con src",
+            "en": "iframe with src"
+          },
+          "message": {
+            "es": "No se cumple: iframe con src.",
+            "en": "Not met: iframe with src."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento iframe.",
+          "en": "Start with: iframe element."
+        },
+        {
+          "es": "Después revisa: iframe con title.",
+          "en": "Then check: iframe with title."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Iframe identificado.",
+        "en": "Correct document. You practiced: Identified iframe."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Iframe identificado</title>\n  </head>\n  <body>\n    <iframe src=\"mapa.html\" title=\"Mapa interactivo del barrio\"></iframe>\n  </body>\n</html>",
+      "tags": [
+        "embedded",
+        "iframe",
+        "a11y"
+      ],
+      "concepts": [
+        "iframe",
+        "title"
+      ]
+    },
+    {
+      "id": "ex-m07-08",
+      "moduleId": "m07",
+      "lessonId": "m07-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Iframe restringido",
+        "en": "Restricted iframe"
+      },
+      "brief": {
+        "es": "Incrusta una demostración y limita lo que puede hacer.",
+        "en": "Embed a demo and limit what it can do."
+      },
+      "task": {
+        "es": [
+          "Incluye: iframe con sandbox",
+          "Incluye: iframe con title"
+        ],
+        "en": [
+          "Include: iframe with sandbox",
+          "Include: iframe with title"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Iframe restringido</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "iframe",
+            "name": "sandbox"
+          },
+          "label": {
+            "es": "iframe con sandbox",
+            "en": "iframe with sandbox"
+          },
+          "message": {
+            "es": "No se cumple: iframe con sandbox.",
+            "en": "Not met: iframe with sandbox."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "iframe",
+            "name": "title",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "iframe con title",
+            "en": "iframe with title"
+          },
+          "message": {
+            "es": "No se cumple: iframe con title.",
+            "en": "Not met: iframe with title."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: iframe con sandbox.",
+          "en": "Start with: iframe with sandbox."
+        },
+        {
+          "es": "Después revisa: iframe con title.",
+          "en": "Then check: iframe with title."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Iframe restringido.",
+        "en": "Correct document. You practiced: Restricted iframe."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Iframe restringido</title>\n  </head>\n  <body>\n    <iframe src=\"demo.html\" title=\"Demostración del editor\" sandbox></iframe>\n  </body>\n</html>",
+      "tags": [
+        "embedded",
+        "iframe",
+        "security"
+      ],
+      "concepts": [
+        "sandbox",
+        "iframe"
+      ]
+    },
+    {
+      "id": "ex-m07-09",
+      "moduleId": "m07",
+      "lessonId": "m07-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Respaldo del iframe",
+        "en": "Iframe fallback"
+      },
+      "brief": {
+        "es": "Añade un texto que explique qué hacer cuando el marco no se muestra.",
+        "en": "Add text explaining what to do when the frame is not displayed."
+      },
+      "task": {
+        "es": [
+          "Incluye: Texto en iframe",
+          "Incluye: iframe con title"
+        ],
+        "en": [
+          "Include: Text in iframe",
+          "Include: iframe with title"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Respaldo del iframe</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "iframe",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en iframe",
+            "en": "Text in iframe"
+          },
+          "message": {
+            "es": "No se cumple: Texto en iframe.",
+            "en": "Not met: Text in iframe."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "iframe",
+            "name": "title",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "iframe con title",
+            "en": "iframe with title"
+          },
+          "message": {
+            "es": "No se cumple: iframe con title.",
+            "en": "Not met: iframe with title."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Texto en iframe.",
+          "en": "Start with: Text in iframe."
+        },
+        {
+          "es": "Después revisa: iframe con title.",
+          "en": "Then check: iframe with title."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Respaldo del iframe.",
+        "en": "Correct document. You practiced: Iframe fallback."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Respaldo del iframe</title>\n  </head>\n  <body>\n    <iframe src=\"grafico.html\" title=\"Gráfico de ventas anuales\">\n      <p>Tu navegador no muestra contenido incrustado. Abre el gráfico en otra pestaña.</p>\n    </iframe>\n  </body>\n</html>",
+      "tags": [
+        "embedded",
+        "iframe"
+      ],
+      "concepts": [
+        "iframe",
+        "fallback"
+      ]
+    },
+    {
+      "id": "ex-m07-10",
+      "moduleId": "m07",
+      "lessonId": "m07-l04",
+      "order": 10,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Vídeo con contexto",
+        "en": "Video with context"
+      },
+      "brief": {
+        "es": "Agrupa un vídeo con subtítulos y una leyenda que explique su propósito.",
+        "en": "Group a captioned video with a caption that explains its purpose."
+      },
+      "task": {
+        "es": [
+          "Incluye: figure con hijos figcaption",
+          "Incluye: video dentro de figure",
+          "Incluye: Texto en figcaption"
+        ],
+        "en": [
+          "Include: figure with figcaption children",
+          "Include: video inside figure",
+          "Include: Text in figcaption"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Vídeo con contexto</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "figure",
+            "childSelector": "figcaption"
+          },
+          "label": {
+            "es": "figure con hijos figcaption",
+            "en": "figure with figcaption children"
+          },
+          "message": {
+            "es": "No se cumple: figure con hijos figcaption.",
+            "en": "Not met: figure with figcaption children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "video",
+            "parentSelector": "figure"
+          },
+          "label": {
+            "es": "video dentro de figure",
+            "en": "video inside figure"
+          },
+          "message": {
+            "es": "No se cumple: video dentro de figure.",
+            "en": "Not met: video inside figure."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "figcaption",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en figcaption",
+            "en": "Text in figcaption"
+          },
+          "message": {
+            "es": "No se cumple: Texto en figcaption.",
+            "en": "Not met: Text in figcaption."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: figure con hijos figcaption.",
+          "en": "Start with: figure with figcaption children."
+        },
+        {
+          "es": "Después revisa: video dentro de figure.",
+          "en": "Then check: video inside figure."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Vídeo con contexto.",
+        "en": "Correct document. You practiced: Video with context."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Vídeo con contexto</title>\n  </head>\n  <body>\n    <figure>\n      <video controls width=\"640\" height=\"360\" src=\"clip.mp4\">\n        <track kind=\"captions\" src=\"clip.vtt\" srclang=\"es\" label=\"Español\">\n        Tu navegador no admite vídeo.\n      </video>\n      <figcaption>Resumen visual de la visita guiada al taller.</figcaption>\n    </figure>\n  </body>\n</html>",
+      "tags": [
+        "media",
+        "figures",
+        "a11y"
+      ],
+      "concepts": [
+        "figure",
+        "figcaption",
+        "video"
+      ]
+    },
+    {
+      "id": "ex-m07-11",
+      "moduleId": "m07",
+      "lessonId": "m07-l04",
+      "order": 11,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Audio con transcripción",
+        "en": "Audio with transcript"
+      },
+      "brief": {
+        "es": "Publica un audio y enlaza su transcripción con un texto descriptivo.",
+        "en": "Publish audio and link its transcript with descriptive text."
+      },
+      "task": {
+        "es": [
+          "Incluye: audio con controls",
+          "Incluye: Enlaces con nombre",
+          "Incluye: Texto en a"
+        ],
+        "en": [
+          "Include: audio with controls",
+          "Include: Named links",
+          "Include: Text in a"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Audio con transcripción</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "audio",
+            "name": "controls"
+          },
+          "label": {
+            "es": "audio con controls",
+            "en": "audio with controls"
+          },
+          "message": {
+            "es": "No se cumple: audio con controls.",
+            "en": "Not met: audio with controls."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "a11y.linkText"
+          },
+          "label": {
+            "es": "Enlaces con nombre",
+            "en": "Named links"
+          },
+          "message": {
+            "es": "No se cumple: Enlaces con nombre.",
+            "en": "Not met: Named links."
+          },
+          "why": {
+            "es": "El texto del enlace debe describir su destino.",
+            "en": "Link text must describe its destination."
+          },
+          "hint": {
+            "es": "Escribe un texto de enlace que describa el destino.",
+            "en": "Write link text that describes the destination."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "a",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en a",
+            "en": "Text in a"
+          },
+          "message": {
+            "es": "No se cumple: Texto en a.",
+            "en": "Not met: Text in a."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: audio con controls.",
+          "en": "Start with: audio with controls."
+        },
+        {
+          "es": "Después revisa: Enlaces con nombre.",
+          "en": "Then check: Named links."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Audio con transcripción.",
+        "en": "Correct document. You practiced: Audio with transcript."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Audio con transcripción</title>\n  </head>\n  <body>\n    <section aria-label=\"Episodio\">\n      <h2>Episodio 12: HTML sin ruido</h2>\n      <audio controls src=\"episodio-12.mp3\">Tu navegador no admite audio.</audio>\n      <p><a href=\"transcripcion-12.html\">Leer la transcripción del episodio 12</a></p>\n    </section>\n  </body>\n</html>",
+      "tags": [
+        "media",
+        "audio",
+        "a11y"
+      ],
+      "concepts": [
+        "audio",
+        "transcript",
+        "links"
+      ]
+    },
+    {
+      "id": "ex-m07-12",
+      "moduleId": "m07",
+      "lessonId": "m07-l04",
+      "order": 12,
+      "type": "complete",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Página de medios",
+        "en": "Media page"
+      },
+      "brief": {
+        "es": "Reúne audio, vídeo y subtítulos en un documento equilibrado.",
+        "en": "Combine audio, video, and captions in a balanced document."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento audio",
+          "Incluye: Elemento video",
+          "Incluye: Cantidad de track",
+          "Incluye: Etiquetas equilibradas"
+        ],
+        "en": [
+          "Include: audio element",
+          "Include: video element",
+          "Include: Count of track",
+          "Include: Balanced tags"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página de medios</title>\n  </head>\n  <body>\n    <p>Contenido incompleto.</p>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "audio"
+          },
+          "label": {
+            "es": "Elemento audio",
+            "en": "audio element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento audio.",
+            "en": "Not met: audio element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "video"
+          },
+          "label": {
+            "es": "Elemento video",
+            "en": "video element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento video.",
+            "en": "Not met: video element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "track",
+            "min": 1,
+            "max": 2
+          },
+          "label": {
+            "es": "Cantidad de track",
+            "en": "Count of track"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de track.",
+            "en": "Not met: Count of track."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento audio.",
+          "en": "Start with: audio element."
+        },
+        {
+          "es": "Después revisa: Elemento video.",
+          "en": "Then check: video element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Página de medios.",
+        "en": "Correct document. You practiced: Media page."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Página de medios</title>\n  </head>\n  <body>\n    <main>\n      <h1>Medios del curso</h1>\n      <audio controls src=\"bienvenida.mp3\">Tu navegador no admite audio.</audio>\n      <video controls width=\"640\" height=\"360\" src=\"leccion.mp4\">\n        <track kind=\"captions\" src=\"leccion.vtt\" srclang=\"es\" label=\"Español\">\n        Tu navegador no admite vídeo.\n      </video>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "media",
+        "page"
+      ],
+      "concepts": [
+        "audio",
+        "video",
+        "track"
+      ]
+    }
+  ]
+}

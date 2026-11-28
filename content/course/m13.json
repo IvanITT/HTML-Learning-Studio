@@ -1,0 +1,572 @@
+{
+  "module": {
+    "id": "m13",
+    "number": 13,
+    "title": {
+      "es": "Atributos globales",
+      "en": "Global attributes"
+    },
+    "summary": {
+      "es": "Identidad, idioma, estado, datos y edición: atributos que funcionan en casi cualquier elemento.",
+      "en": "Identity, language, state, data, and editing: attributes that work on almost any element."
+    },
+    "lessons": [
+      {
+        "id": "m13-l01",
+        "moduleId": "m13",
+        "order": 1,
+        "title": {
+          "es": "Identidad e idioma: id, class, lang, dir",
+          "en": "Identity and language: id, class, lang, dir"
+        },
+        "summary": {
+          "es": "Identificadores únicos, clases reutilizables y la dirección del texto.",
+          "en": "Unique identifiers, reusable classes, and text direction."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m12-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Usar id una vez y class muchas veces.",
+            "en": "Use id once and class many times."
+          },
+          {
+            "es": "Marcar idioma y dirección de un fragmento.",
+            "en": "Mark a fragment's language and direction."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`id` identifica un elemento de forma única en el documento; `class` agrupa varios elementos que comparten un estilo o comportamiento. Un `id` repetido rompe enlaces, etiquetas y scripts.\n\n`lang` declara el idioma del contenido y `dir` su dirección (`ltr` o `rtl`). Puedes aplicarlos a un fragmento para cambiar solo esa parte, sin alterar el idioma principal del documento.",
+              "en": "`id` uniquely identifies one element in the document; `class` groups several elements that share a style or behavior. A repeated `id` breaks links, labels, and scripts.\n\n`lang` declares the content language and `dir` its direction (`ltr` or `rtl`). You can apply them to a fragment to change only that part without altering the document's main language."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<section id=\"resumen\" class=\"tarjeta\">\n  <h1>Resumen</h1>\n  <p>Texto principal en español.</p>\n  <p lang=\"en\" dir=\"ltr\">This paragraph is in English.</p>\n</section>",
+            "caption": {
+              "es": "Un id único, una clase compartida y un fragmento con idioma propio.",
+              "en": "A unique id, a shared class, and a fragment with its own language."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un `id` no es un estilo: si el valor se repite o cambia por apariencia, probablemente sea una `class`.",
+              "en": "An `id` is not a style: if the value repeats or changes with appearance, it is probably a `class`."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada `id` aparece una sola vez.",
+                "Las `class` agrupan elementos semejantes.",
+                "`lang` y `dir` describen el fragmento."
+              ],
+              "en": [
+                "Every `id` appears only once.",
+                "`class` groups similar elements.",
+                "`lang` and `dir` describe the fragment."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m13-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`id` es único; `class` es reutilizable.",
+            "`lang` ayuda a pronunciar y traducir.",
+            "`dir` declara la dirección del texto."
+          ],
+          "en": [
+            "`id` is unique; `class` is reusable.",
+            "`lang` helps pronunciation and translation.",
+            "`dir` declares text direction."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<div id=\"aviso\"></div><div id=\"aviso\"></div>",
+            "good": "<div id=\"aviso-principal\" class=\"aviso\"></div><div id=\"aviso-secundario\" class=\"aviso\"></div>",
+            "why": {
+              "es": "Los ids deben ser únicos para que enlaces y etiquetas funcionen.",
+              "en": "Ids must be unique for links and labels to work."
+            }
+          },
+          {
+            "bad": "<p lang=\"español\">Texto</p>",
+            "good": "<p lang=\"es\">Texto</p>",
+            "why": {
+              "es": "`lang` usa etiquetas de idioma, no el nombre del idioma.",
+              "en": "`lang` uses language tags, not the language name."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Cuántas veces puede aparecer un mismo id?",
+              "en": "How many times may the same id appear?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Una vez.",
+                  "en": "Once."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Dos veces.",
+                  "en": "Twice."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Las que quieras.",
+                  "en": "As many as you like."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "Un id identifica un único elemento en el documento.",
+              "en": "An id identifies a single element in the document."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m13-01",
+          "ex-m13-02",
+          "ex-m13-03",
+          "ex-m13-04"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "global attributes",
+            "the id attribute",
+            "the class attribute",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m13-l02",
+        "moduleId": "m13",
+        "order": 2,
+        "title": {
+          "es": "Estado y datos: data-*, hidden, title",
+          "en": "State and data: data-*, hidden, title"
+        },
+        "summary": {
+          "es": "Atributos que guardan información, ocultan contenido o añaden una descripción emergente.",
+          "en": "Attributes that store information, hide content, or add a tooltip."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m13-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Guardar datos propios con data-*.",
+            "en": "Store custom data with data-*."
+          },
+          {
+            "es": "Ocultar contenido con hidden sin abusar de title.",
+            "en": "Hide content with hidden without overusing title."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Los atributos `data-*` guardan datos propios del documento sin inventar atributos globales. Un `data-sku` o `data-stock` es válido; `data` a secas no. Los scripts pueden leerlos y el HTML sigue siendo válido.\n\n`hidden` oculta el elemento a la vista y a las tecnologías de asistencia; úsalo para contenido que no debe mostrarse, no para pestañas que deberían ser accesibles. `title` ofrece información complementaria al pasar el puntero, pero no sustituye a una etiqueta ni es fiable en táctil.",
+              "en": "`data-*` attributes store document-specific data without inventing global attributes. A `data-sku` or `data-stock` is valid; bare `data` is not. Scripts can read them and the HTML stays valid.\n\n`hidden` hides the element from view and assistive technology; use it for content that should not be shown, not for tabs that should be accessible. `title` offers supplementary information on hover, but it does not replace a label and is unreliable on touch."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<div class=\"producto\" data-sku=\"A-12\" data-stock=\"8\">\n  <p>Teclado compacto.</p>\n</div>\n<p hidden>Borrador pendiente de revisión.</p>\n<p>El <abbr title=\"HyperText Markup Language\">HTML</abbr> describe la estructura.</p>",
+            "caption": {
+              "es": "Datos propios, contenido oculto y una abreviatura explicada.",
+              "en": "Custom data, hidden content, and an explained abbreviation."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "`title` no es una etiqueta accesible: si la información importa, escríbela en el texto.",
+              "en": "`title` is not an accessible label: if the information matters, write it in the text."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Los `data-*` tienen nombre y valor.",
+                "`hidden` se usa para contenido que no debe mostrarse.",
+                "`title` solo añade información secundaria."
+              ],
+              "en": [
+                "`data-*` attributes have a name and value.",
+                "`hidden` is used for content that should not be shown.",
+                "`title` only adds secondary information."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m13-05"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`data-*` guarda datos sin romper el estándar.",
+            "`hidden` oculta de verdad.",
+            "`title` no sustituye texto visible."
+          ],
+          "en": [
+            "`data-*` stores data without breaking the standard.",
+            "`hidden` truly hides.",
+            "`title` does not replace visible text."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<div data=\"producto\" data-precio=\"10\">",
+            "good": "<div data-producto=\"teclado\" data-precio=\"10\">",
+            "why": {
+              "es": "El atributo debe empezar por `data-` y tener un nombre.",
+              "en": "The attribute must start with `data-` and have a name."
+            }
+          },
+          {
+            "bad": "<span title=\"Enviar\">✉</span>",
+            "good": "<button type=\"button\">Enviar mensaje</button>",
+            "why": {
+              "es": "Un icono sin texto ni nombre accesible no se puede usar con lector de pantalla.",
+              "en": "An icon with no text or accessible name cannot be used with a screen reader."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo guarda datos propios válidos?",
+              "en": "Which attribute stores valid custom data?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "data-precio",
+                  "en": "data-precio"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "data",
+                  "en": "data"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "custom-precio",
+                  "en": "custom-precio"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El prefijo `data-` seguido de un nombre es la forma estándar.",
+              "en": "The `data-` prefix followed by a name is the standard form."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m13-05",
+          "ex-m13-06",
+          "ex-m13-07"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "global attributes",
+            "the id attribute",
+            "the class attribute",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m13-l03",
+        "moduleId": "m13",
+        "order": 3,
+        "title": {
+          "es": "Edición y presentación",
+          "en": "Editing and presentation"
+        },
+        "summary": {
+          "es": "contenteditable, spellcheck y translate, y por qué el estilo pertenece a CSS.",
+          "en": "contenteditable, spellcheck, and translate, and why style belongs to CSS."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m13-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Hacer editable una región con criterio.",
+            "en": "Make a region editable with judgment."
+          },
+          {
+            "es": "Separar presentación y estructura.",
+            "en": "Separate presentation from structure."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`contenteditable=\"true\"` convierte un elemento en una región editable. Es útil para borradores y editores sencillos, pero no guarda nada por sí solo ni sustituye a un `textarea` en un formulario.\n\n`spellcheck` activa o desactiva la revisión ortográfica y `translate=\"no\"` protege nombres propios de la traducción automática. Los atributos de presentación como `style` o `align` mezclan apariencia con estructura; usa clases y CSS.",
+              "en": "`contenteditable=\"true\"` turns an element into an editable region. It is useful for drafts and simple editors, but it saves nothing by itself and does not replace a `textarea` in a form.\n\n`spellcheck` turns spell checking on or off and `translate=\"no\"` protects proper names from automatic translation. Presentation attributes such as `style` or `align` mix appearance with structure; use classes and CSS."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<div contenteditable=\"true\">Escribe aquí tu borrador.</div>\n<p lang=\"en\" spellcheck=\"true\">Please check this sentence.</p>\n<p>El nombre <span translate=\"no\">HTML Studio</span> no se traduce.</p>",
+            "caption": {
+              "es": "Una región editable, revisión ortográfica y un nombre que no se traduce.",
+              "en": "An editable region, spell checking, and a name that is not translated."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "`contenteditable` no valida ni envía: si el dato debe llegar al servidor, usa un control de formulario.",
+              "en": "`contenteditable` does not validate or submit: if the datum must reach the server, use a form control."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "La región editable tiene un propósito claro.",
+                "`spellcheck` y `translate` se usan con intención.",
+                "No hay estilos en línea para apariencia."
+              ],
+              "en": [
+                "The editable region has a clear purpose.",
+                "`spellcheck` and `translate` are used intentionally.",
+                "There are no inline styles for appearance."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m13-08"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`contenteditable` crea una región editable.",
+            "`spellcheck` y `translate` ajustan el texto.",
+            "El estilo pertenece a CSS."
+          ],
+          "en": [
+            "`contenteditable` creates an editable region.",
+            "`spellcheck` and `translate` adjust text.",
+            "Style belongs to CSS."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<div contenteditable=\"true\" style=\"color: red\">",
+            "good": "<div class=\"borrador\" contenteditable=\"true\">",
+            "why": {
+              "es": "El color es presentación y pertenece a CSS.",
+              "en": "Color is presentation and belongs in CSS."
+            }
+          },
+          {
+            "bad": "<span translate=\"yes\">HTML Studio</span>",
+            "good": "<span translate=\"no\">HTML Studio</span>",
+            "why": {
+              "es": "Un nombre propio no debería traducirse.",
+              "en": "A proper name should not be translated."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué valor protege un nombre propio de la traducción?",
+              "en": "Which value protects a proper name from translation?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "translate=\"no\"",
+                  "en": "translate=\"no\""
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "spellcheck=\"false\"",
+                  "en": "spellcheck=\"false\""
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "contenteditable=\"true\"",
+                  "en": "contenteditable=\"true\""
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`translate=\"no\"` indica que el texto no debe traducirse.",
+              "en": "`translate=\"no\"` says the text should not be translated."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m13-08",
+          "ex-m13-09",
+          "ex-m13-10"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "global attributes",
+            "the id attribute",
+            "the class attribute",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

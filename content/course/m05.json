@@ -1,0 +1,752 @@
+{
+  "module": {
+    "id": "m05",
+    "number": 5,
+    "title": {
+      "es": "Listas y enlaces",
+      "en": "Lists and links"
+    },
+    "summary": {
+      "es": "Listas con estructura, enlaces con destino y navegación comprensible.",
+      "en": "Structured lists, links with destinations, and understandable navigation."
+    },
+    "lessons": [
+      {
+        "id": "m05-l01",
+        "moduleId": "m05",
+        "order": 1,
+        "title": {
+          "es": "Listas ordenadas y no ordenadas",
+          "en": "Ordered and unordered lists"
+        },
+        "summary": {
+          "es": "ul, ol y li: cuándo el orden importa y cuándo no.",
+          "en": "ul, ol, and li: when order matters and when it does not."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m04-l05"
+        ],
+        "objectives": [
+          {
+            "es": "Elegir ul u ol según el orden.",
+            "en": "Choose ul or ol based on order."
+          },
+          {
+            "es": "Escribir listas con hijos li directos.",
+            "en": "Write lists with direct li children."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`ul` agrupa elementos sin un orden necesario; `ol` los presenta en una secuencia. En ambos casos, los hijos directos son `li`.\n\nUna lista no es una colección de párrafos con guiones. Su estructura semántica permite a lectores de pantalla anunciar cuántos elementos hay y en qué posición.",
+              "en": "`ul` groups items without a required order; `ol` presents them in a sequence. In both cases, the direct children are `li`.\n\nA list is not a collection of paragraphs with bullets. Its semantic structure lets screen readers announce how many items there are and their position."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<h2>Ingredientes</h2>\n<ul>\n  <li>Harina</li>\n  <li>Agua</li>\n</ul>\n<h2>Pasos</h2>\n<ol>\n  <li>Mezcla</li>\n  <li>Hornea</li>\n</ol>",
+            "caption": {
+              "es": "ul para ingredientes; ol para pasos.",
+              "en": "ul for ingredients; ol for steps."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No uses listas solo para crear viñetas visuales sin significado.",
+              "en": "Do not use lists only to create visual bullets without meaning."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El tipo de lista refleja el orden.",
+                "Cada hijo directo es li.",
+                "Los elementos son consistentes."
+              ],
+              "en": [
+                "The list type reflects order.",
+                "Each direct child is li.",
+                "Items are consistent."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m05-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "ul no implica orden.",
+            "ol implica secuencia.",
+            "li es el hijo directo."
+          ],
+          "en": [
+            "ul implies no order.",
+            "ol implies sequence.",
+            "li is the direct child."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<ul><p>Uno</p><p>Dos</p></ul>",
+            "good": "<ul><li>Uno</li><li>Dos</li></ul>",
+            "why": {
+              "es": "Una lista contiene li, no párrafos.",
+              "en": "A list contains li, not paragraphs."
+            }
+          },
+          {
+            "bad": "<ul><li>Paso 1</li><li>Paso 2</li></ul>",
+            "good": "<ol><li>Paso 1</li><li>Paso 2</li></ol>",
+            "why": {
+              "es": "Si el orden importa, ol comunica la secuencia.",
+              "en": "If order matters, ol communicates sequence."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué lista usarías para pasos ordenados?",
+              "en": "Which list would you use for ordered steps?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "ul",
+                  "en": "ul"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "ol",
+                  "en": "ol"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "dl",
+                  "en": "dl"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "ol representa una secuencia.",
+              "en": "ol represents a sequence."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m05-01",
+          "ex-m05-02",
+          "ex-m05-03"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m05-l02",
+        "moduleId": "m05",
+        "order": 2,
+        "title": {
+          "es": "Listas anidadas y de descripción",
+          "en": "Nested and description lists"
+        },
+        "summary": {
+          "es": "Agrupa sublistas y pares término-definición sin romper la estructura.",
+          "en": "Group sublists and term-definition pairs without breaking structure."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m05-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Anidar sublistas dentro de un li.",
+            "en": "Nest sublists inside an li."
+          },
+          {
+            "es": "Usar dl, dt y dd para definiciones.",
+            "en": "Use dl, dt, and dd for definitions."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Una sublista se coloca dentro del `li` al que pertenece, no suelta dentro de la lista. Así el árbol conserva la relación entre el elemento y sus detalles.\n\n`dl` agrupa pares de término (`dt`) y descripción (`dd`). Es útil para glosarios y metadatos, no como sustituto de una lista de pasos.",
+              "en": "A sublist goes inside the `li` it belongs to, not loose inside the list. That keeps the relationship between the item and its details.\n\n`dl` groups term (`dt`) and description (`dd`) pairs. It is useful for glossaries and metadata, not as a substitute for a sequence of steps."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<ul>\n  <li>Frutas\n    <ul><li>Manzana</li><li>Pera</li></ul>\n  </li>\n</ul>\n<dl>\n  <dt>HTML</dt><dd>Lenguaje de marcado.</dd>\n</dl>",
+            "caption": {
+              "es": "La sublista vive dentro del li; dl usa dt y dd.",
+              "en": "The sublist lives inside li; dl uses dt and dd."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No anides una lista directamente dentro de otra lista sin un li intermedio.",
+              "en": "Do not nest a list directly inside another list without an intermediate li."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "La sublista está dentro de un li.",
+                "dl contiene dt y dd.",
+                "Los términos y descripciones se corresponden."
+              ],
+              "en": [
+                "The sublist is inside an li.",
+                "dl contains dt and dd.",
+                "Terms and descriptions correspond."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m05-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Las sublistas pertenecen a un li.",
+            "dl representa definiciones.",
+            "La estructura refleja relaciones."
+          ],
+          "en": [
+            "Sublists belong to an li.",
+            "dl represents definitions.",
+            "Structure reflects relationships."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<ul><li>Frutas</li><ul><li>Pera</li></ul></ul>",
+            "good": "<ul><li>Frutas<ul><li>Pera</li></ul></li></ul>",
+            "why": {
+              "es": "La sublista debe ser hija del li.",
+              "en": "The sublist must be a child of li."
+            }
+          },
+          {
+            "bad": "<dl><li>Término</li></dl>",
+            "good": "<dl><dt>Término</dt><dd>Definición</dd></dl>",
+            "why": {
+              "es": "dl usa dt y dd, no li.",
+              "en": "dl uses dt and dd, not li."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento describe un término en dl?",
+              "en": "Which element describes a term in dl?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "dd",
+                  "en": "dd"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "li",
+                  "en": "li"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "p",
+                  "en": "p"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "dd contiene la descripción del dt.",
+              "en": "dd contains the description of the dt."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m05-04",
+          "ex-m05-05",
+          "ex-m05-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m05-l03",
+        "moduleId": "m05",
+        "order": 3,
+        "title": {
+          "es": "Enlaces y destinos",
+          "en": "Links and destinations"
+        },
+        "summary": {
+          "es": "href, texto de enlace y rutas relativas sin recursos remotos.",
+          "en": "href, link text, and relative paths without remote resources."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m05-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Escribir enlaces con destino y texto útil.",
+            "en": "Write links with a destination and useful text."
+          },
+          {
+            "es": "Reconocer enlaces vacíos o engañosos.",
+            "en": "Recognize empty or misleading links."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Un enlace se crea con `a` y un `href`. El texto debe describir el destino incluso fuera de contexto; \"haz clic aquí\" no dice nada.\n\nLas rutas relativas apuntan a recursos cercanos. En este curso no cargamos recursos remotos: usa destinos locales o `#` para ejemplos.",
+              "en": "A link is created with `a` and an `href`. The text must describe the destination even out of context; \"click here\" says nothing.\n\nRelative paths point to nearby resources. This course does not load remote resources: use local destinations or `#` for examples."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<nav aria-label=\"Principal\">\n  <a href=\"#contenido\">Ir al contenido</a>\n  <a href=\"#contacto\">Contacto</a>\n</nav>",
+            "caption": {
+              "es": "Enlaces con texto descriptivo y destinos locales.",
+              "en": "Links with descriptive text and local destinations."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un enlace sin `href` no es un enlace interactivo.",
+              "en": "A link without href is not an interactive link."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada enlace tiene href.",
+                "El texto describe el destino.",
+                "No hay URLs remotas obligatorias."
+              ],
+              "en": [
+                "Every link has href.",
+                "Text describes the destination.",
+                "There are no required remote URLs."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m05-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "href define el destino.",
+            "El texto debe funcionar fuera de contexto.",
+            "Las rutas relativas son locales."
+          ],
+          "en": [
+            "href defines the destination.",
+            "Text must work out of context.",
+            "Relative paths are local."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<a href=\"#\">Haz clic aquí</a>",
+            "good": "<a href=\"#contacto\">Contacto</a>",
+            "why": {
+              "es": "El texto debe describir el destino.",
+              "en": "Text should describe the destination."
+            }
+          },
+          {
+            "bad": "<a>Contacto</a>",
+            "good": "<a href=\"#contacto\">Contacto</a>",
+            "why": {
+              "es": "Sin href no hay navegación.",
+              "en": "Without href there is no navigation."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo define el destino?",
+              "en": "Which attribute defines the destination?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "src",
+                  "en": "src"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "href",
+                  "en": "href"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "target",
+                  "en": "target"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "href apunta al recurso o fragmento.",
+              "en": "href points to the resource or fragment."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m05-07",
+          "ex-m05-08",
+          "ex-m05-09"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m05-l04",
+        "moduleId": "m05",
+        "order": 4,
+        "title": {
+          "es": "Navegación y menús",
+          "en": "Navigation and menus"
+        },
+        "summary": {
+          "es": "Agrupa enlaces en nav y distingue navegación principal de contenido.",
+          "en": "Group links in nav and distinguish main navigation from content."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m05-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Marcar una región de navegación.",
+            "en": "Mark a navigation region."
+          },
+          {
+            "es": "Nombrar varios nav cuando sea necesario.",
+            "en": "Name multiple nav regions when needed."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`nav` agrupa enlaces de navegación. No todo grupo de enlaces es un nav: una lista de fuentes dentro de un artículo puede ser contenido, no navegación principal.\n\nSi hay varios nav, usa `aria-label` o `aria-labelledby` para distinguirlos. El texto visible del enlace sigue siendo la clave.",
+              "en": "`nav` groups navigation links. Not every group of links is a nav: a list of sources inside an article can be content, not main navigation.\n\nIf there are several nav regions, use `aria-label` or `aria-labelledby` to distinguish them. Visible link text remains essential."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<nav aria-label=\"Principal\">\n  <ul>\n    <li><a href=\"#inicio\">Inicio</a></li>\n    <li><a href=\"#contacto\">Contacto</a></li>\n  </ul>\n</nav>",
+            "caption": {
+              "es": "Una región nav con lista de enlaces.",
+              "en": "A nav region with a list of links."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "No uses nav para cada conjunto de enlaces de la página.",
+              "en": "Do not use nav for every set of links on the page."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Los enlaces de navegación están agrupados.",
+                "El nav tiene un nombre si hay varios.",
+                "Los enlaces tienen texto útil."
+              ],
+              "en": [
+                "Navigation links are grouped.",
+                "The nav has a name if there are several.",
+                "Links have useful text."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m05-10"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "nav marca navegación.",
+            "Varios nav necesitan nombre.",
+            "La lista aporta estructura."
+          ],
+          "en": [
+            "nav marks navigation.",
+            "Multiple nav regions need a name.",
+            "The list adds structure."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<div><a href=\"#inicio\">Inicio</a></div>",
+            "good": "<nav aria-label=\"Principal\"><a href=\"#inicio\">Inicio</a></nav>",
+            "why": {
+              "es": "nav comunica la función del grupo.",
+              "en": "nav communicates the group's purpose."
+            }
+          },
+          {
+            "bad": "<nav><a href=\"#\">Aquí</a></nav>",
+            "good": "<nav aria-label=\"Principal\"><a href=\"#contacto\">Contacto</a></nav>",
+            "why": {
+              "es": "El enlace necesita destino y texto útil.",
+              "en": "The link needs a destination and useful text."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento agrupa navegación?",
+              "en": "Which element groups navigation?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "main",
+                  "en": "main"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "nav",
+                  "en": "nav"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "aside",
+                  "en": "aside"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "nav representa una región de navegación.",
+              "en": "nav represents a navigation region."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m05-10",
+          "ex-m05-11",
+          "ex-m05-12"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "semantics",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

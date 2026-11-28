@@ -1,0 +1,608 @@
+{
+  "module": {
+    "id": "m18",
+    "number": 18,
+    "title": {
+      "es": "Construir páginas completas",
+      "en": "Building complete pages"
+    },
+    "summary": {
+      "es": "Del esqueleto al control de calidad: landmarks, secciones, medios, formularios y revisión final.",
+      "en": "From shell to quality control: landmarks, sections, media, forms, and final review."
+    },
+    "lessons": [
+      {
+        "id": "m18-l01",
+        "moduleId": "m18",
+        "order": 1,
+        "title": {
+          "es": "Esqueleto y landmarks",
+          "en": "Shell and landmarks"
+        },
+        "summary": {
+          "es": "Metadatos, header, nav, main y footer: la estructura que se repite en toda página completa.",
+          "en": "Metadata, header, nav, main, and footer: the structure repeated on every complete page."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m17-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Montar un documento completo con metadatos mínimos.",
+            "en": "Assemble a complete document with minimal metadata."
+          },
+          {
+            "es": "Elegir landmarks y darles nombre cuando se repiten.",
+            "en": "Choose landmarks and name them when they repeat."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Una página completa empieza por doctype, `html` con `lang`, `head` con charset, viewport y título, y un `body` con contenido. Encima de eso, los landmarks describen las zonas: `header`, `nav`, `main` y `footer`.\n\n`main` es el contenido principal y debe aparecer una sola vez por página. `header` y `footer` pueden repetirse dentro de `article` o `section`, pero el de la página es el que está fuera de `main`.",
+              "en": "A complete page starts with a doctype, `html` with `lang`, a `head` with charset, viewport, and title, and a `body` with content. On top of that, landmarks describe the zones: `header`, `nav`, `main`, and `footer`.\n\n`main` is the main content and should appear once per page. `header` and `footer` can repeat inside `article` or `section`, but the page-level ones live outside `main`."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Los landmarks se pueden saltar con un lector de pantalla, así que su orden importa. Si hay dos `nav`, cada uno necesita un nombre distinto con `aria-label` o `aria-labelledby`. Un enlace de salto al principio mejora la navegación de teclado y no estorba si se oculta solo al recibir foco.",
+              "en": "Landmarks can be jumped to with a screen reader, so their order matters. If there are two `nav` regions, each needs a distinct name with `aria-label` or `aria-labelledby`. A skip link at the start improves keyboard navigation and does not get in the way if it is hidden only until focused."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Biblioteca del barrio</title>\n  </head>\n  <body>\n    <a href=\"#contenido\">Saltar al contenido</a>\n    <header>\n      <p>Biblioteca del barrio</p>\n      <nav aria-label=\"Principal\">\n        <a href=\"index.html\">Inicio</a>\n        <a href=\"catalogo.html\">Catálogo</a>\n      </nav>\n    </header>\n    <main id=\"contenido\">\n      <h1>Bienvenida</h1>\n      <p>Horario y servicios de la biblioteca.</p>\n    </main>\n    <footer>\n      <p>Biblioteca del barrio, 2026.</p>\n    </footer>\n  </body>\n</html>",
+            "caption": {
+              "es": "Metadatos, salto, cabecera, contenido principal y pie.",
+              "en": "Metadata, skip link, header, main content, and footer."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un landmark sin propósito claro es ruido. Si no sabes qué región representa, probablemente sea un `div` o una `section`.",
+              "en": "A landmark without a clear purpose is noise. If you cannot tell what region it represents, it is probably a `div` or a `section`."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El documento declara doctype, idioma, charset y título.",
+                "Hay un solo `main` por página.",
+                "Los `nav` repetidos tienen nombres distintos."
+              ],
+              "en": [
+                "The document declares doctype, language, charset, and title.",
+                "There is one `main` per page.",
+                "Repeated `nav` regions have distinct names."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Completa un esqueleto con metadatos y los cuatro landmarks básicos.",
+              "en": "Complete a shell with metadata and the four basic landmarks."
+            },
+            "exerciseId": "ex-m18-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "La página completa empieza en el doctype y el `head`.",
+            "`main` aparece una sola vez.",
+            "Los landmarks repetidos necesitan nombre."
+          ],
+          "en": [
+            "A complete page starts with the doctype and `head`.",
+            "`main` appears once.",
+            "Repeated landmarks need a name."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<body><main>...</main><main>...</main></body>",
+            "good": "<body><main>...</main></body>",
+            "why": {
+              "es": "Dos `main` confunden la navegación por landmarks.",
+              "en": "Two `main` regions confuse landmark navigation."
+            }
+          },
+          {
+            "bad": "<nav><a href=\"index.html\">Inicio</a></nav><nav><a href=\"#legal\">Legal</a></nav>",
+            "good": "<nav aria-label=\"Principal\"><a href=\"index.html\">Inicio</a></nav><nav aria-label=\"Legal\"><a href=\"#legal\">Legal</a></nav>",
+            "why": {
+              "es": "Sin nombre, los dos nav se anuncian igual.",
+              "en": "Without names, both navs are announced the same way."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Cuántos `main` debe tener una página?",
+              "en": "How many `main` elements should a page have?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Uno",
+                  "en": "One"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Dos, uno por sección",
+                  "en": "Two, one per section"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Los que necesite el diseño",
+                  "en": "As many as the design needs"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`main` identifica el contenido principal único del documento.",
+              "en": "`main` identifies the single main content of the document."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m18-01",
+          "ex-m18-02",
+          "ex-m18-03",
+          "ex-m18-04"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "sections",
+            "grouping content",
+            "the main element"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m18-l02",
+        "moduleId": "m18",
+        "order": 2,
+        "title": {
+          "es": "Secciones, tarjetas y medios",
+          "en": "Sections, cards, and media"
+        },
+        "summary": {
+          "es": "article frente a section, encabezados por bloque, figuras, aside, address y time.",
+          "en": "article versus section, per-block headings, figures, aside, address, and time."
+        },
+        "estimatedMinutes": 13,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m18-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Elegir entre `article`, `section` y `aside`.",
+            "en": "Choose between `article`, `section`, and `aside`."
+          },
+          {
+            "es": "Dar contexto a medios, fechas y datos de contacto.",
+            "en": "Give context to media, dates, and contact details."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`article` es una pieza autocontenida que tendría sentido por sí sola: una noticia, una ficha, una tarjeta de producto. `section` agrupa contenido relacionado bajo un encabezado; si no puedes ponerle un título, probablemente sea un `div`. `aside` contiene contenido tangencial, como notas o enlaces relacionados.\n\nCada `section` y cada `article` debería empezar con un encabezado. Eso permite navegar por el esquema y evita bloques anónimos.",
+              "en": "`article` is a self-contained piece that would make sense on its own: a news story, a record, a product card. `section` groups related content under a heading; if you cannot give it a title, it is probably a `div`. `aside` holds tangential content, such as notes or related links.\n\nEvery `section` and `article` should start with a heading. That enables outline navigation and avoids anonymous blocks."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Para medios, `figure` agrupa la imagen y su `figcaption`. La leyenda aporta contexto; el `alt` describe la imagen. Para fechas, `time` con `datetime` en formato ISO permite que máquinas y personas entiendan la fecha. Para datos de contacto del documento o del artículo, `address` vive normalmente en el `footer`.",
+              "en": "For media, `figure` groups the image and its `figcaption`. The caption adds context; the `alt` describes the image. For dates, `time` with `datetime` in ISO format lets machines and people understand the date. For contact details of the document or article, `address` normally lives in the `footer`."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<article>\n  <h1>Taller de encuadernación</h1>\n  <p>Un taller para aprender a coser cuadernos.</p>\n  <figure>\n    <img src=\"taller.svg\" alt=\"Manos cosiendo el lomo de un cuaderno\">\n    <figcaption>Última edición del taller, en marzo.</figcaption>\n  </figure>\n  <h2>Fechas</h2>\n  <p>Próxima sesión: <time datetime=\"2026-12-05\">5 de diciembre</time>.</p>\n  <footer>\n    <address>Escribe a talleres@ejemplo.test</address>\n  </footer>\n</article>",
+            "caption": {
+              "es": "Artículo con figura, fecha legible por máquina y contacto en el pie.",
+              "en": "An article with a figure, machine-readable date, and contact in the footer."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "warning",
+            "title": {
+              "es": "Cuidado",
+              "en": "Watch out"
+            },
+            "body": {
+              "es": "`address` no es una dirección postal cualquiera: identifica información de contacto del documento o del artículo más cercano.",
+              "en": "`address` is not any postal address: it identifies contact information for the document or nearest article."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada `section` y `article` tiene encabezado.",
+                "Las figuras tienen `figcaption` cuando aporta contexto.",
+                "Las fechas usan `time` con `datetime`."
+              ],
+              "en": [
+                "Every `section` and `article` has a heading.",
+                "Figures have a `figcaption` when it adds context.",
+                "Dates use `time` with `datetime`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Convierte un artículo plano en secciones con encabezados propios.",
+              "en": "Turn a flat article into sections with their own headings."
+            },
+            "exerciseId": "ex-m18-05"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`article` es autocontenido; `section`, una agrupación con título.",
+            "Cada bloque con título usa un encabezado coherente.",
+            "`time` y `address` añaden significado a datos cotidianos."
+          ],
+          "en": [
+            "`article` is self-contained; `section` is a titled grouping.",
+            "Every titled block uses a coherent heading.",
+            "`time` and `address` add meaning to everyday data."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<section><p>Texto suelto sin título.</p></section>",
+            "good": "<section><h2>Información</h2><p>Texto con contexto.</p></section>",
+            "why": {
+              "es": "Una sección sin encabezado no se puede identificar en el esquema.",
+              "en": "A section without a heading cannot be identified in the outline."
+            }
+          },
+          {
+            "bad": "<p>Nos vemos el <time>5 de diciembre</time>.</p>",
+            "good": "<p>Nos vemos el <time datetime=\"2026-12-05\">5 de diciembre</time>.</p>",
+            "why": {
+              "es": "Sin `datetime`, la fecha legible no es interpretable por máquinas.",
+              "en": "Without `datetime`, the human-readable date is not machine-interpretable."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento agrupa una imagen y su leyenda?",
+              "en": "Which element groups an image and its caption?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "figure",
+                  "en": "figure"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "aside",
+                  "en": "aside"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "address",
+                  "en": "address"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`figure` agrupa contenido ilustrativo y su `figcaption`.",
+              "en": "`figure` groups illustrative content and its `figcaption`."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m18-05",
+          "ex-m18-06",
+          "ex-m18-07"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "sections",
+            "grouping content",
+            "the main element"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m18-l03",
+        "moduleId": "m18",
+        "order": 3,
+        "title": {
+          "es": "Montaje y control de calidad",
+          "en": "Assembly and quality control"
+        },
+        "summary": {
+          "es": "Une las piezas, revisa el esquema, los anclajes y el teclado, y publica sin dependencias remotas.",
+          "en": "Join the pieces, review the outline, anchors, and keyboard, and publish without remote dependencies."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "advanced",
+        "prerequisites": [
+          "m18-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Ensamblar una página completa con contenido real.",
+            "en": "Assemble a complete page with real content."
+          },
+          {
+            "es": "Aplicar una lista de control antes de publicar.",
+            "en": "Apply a checklist before publishing."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Montar una página es unir bloques que ya funcionan por separado. El orden recomendado es: metadatos, landmarks, esquema de encabezados, contenido, medios, formularios y enlaces. Después se revisa el conjunto, porque los errores aparecen en las uniones.\n\nEl esquema de encabezados es la primera prueba: si no puedes contar la página leyendo solo los `h1`–`h3`, la estructura no está clara. La segunda es el teclado: recorre todos los controles sin ratón. La tercera es desactivar CSS y comprobar que el orden sigue teniendo sentido.",
+              "en": "Assembling a page means joining blocks that already work separately. The recommended order is: metadata, landmarks, heading outline, content, media, forms, and links. Then review the whole, because errors appear at the seams.\n\nThe heading outline is the first test: if you cannot summarize the page by reading only the `h1`–`h3`, the structure is not clear. The second is the keyboard: traverse every control without a mouse. The third is disabling CSS and checking that the order still makes sense."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Antes de publicar, comprueba también los detalles que se rompen al copiar: `id` únicos, `label for` que apuntan a un control existente, `aria-labelledby` que resuelve y enlaces internos que no quedan huérfanos. Y no introduzcas recursos remotos obligatorios: la página debe funcionar con lo que tienes.",
+              "en": "Before publishing, also check the details that break when copying: unique `id`s, `label for` pointing to an existing control, `aria-labelledby` that resolves, and internal links that are not orphaned. And do not introduce required remote resources: the page must work with what you have."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<header>\n  <p>Club de lectura</p>\n  <nav aria-label=\"Principal\">\n    <a href=\"#libros\">Libros</a>\n    <a href=\"#encuentros\">Encuentros</a>\n  </nav>\n</header>\n<main>\n  <h1>Club de lectura</h1>\n  <section id=\"libros\">\n    <h2>Libros del trimestre</h2>\n    <p>Tres lecturas y una tertulia abierta.</p>\n  </section>\n  <section id=\"encuentros\">\n    <h2>Próximos encuentros</h2>\n    <p>El primero será el <time datetime=\"2026-12-12\">12 de diciembre</time>.</p>\n  </section>\n</main>\n<footer>\n  <p>Club de lectura, 2026.</p>\n</footer>",
+            "caption": {
+              "es": "Una página pequeña pero completa: navegación, secciones y pie.",
+              "en": "A small but complete page: navigation, sections, and footer."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "success",
+            "title": {
+              "es": "Listo para publicar",
+              "en": "Ready to publish"
+            },
+            "body": {
+              "es": "Si el esquema se entiende sin CSS y todos los controles funcionan con teclado, has terminado la parte estructural.",
+              "en": "If the outline makes sense without CSS and every control works with the keyboard, the structural work is done."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El esquema de encabezados cuenta la página.",
+                "Los enlaces internos apuntan a `id` existentes.",
+                "La página no depende de recursos remotos."
+              ],
+              "en": [
+                "The heading outline tells the page's story.",
+                "Internal links point to existing `id`s.",
+                "The page does not depend on remote resources."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Ensambla una página de aterrizaje y pásale la lista de control.",
+              "en": "Assemble a landing page and run the checklist."
+            },
+            "exerciseId": "ex-m18-08"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "Se monta por capas y se revisa el conjunto.",
+            "El esquema y el teclado revelan errores de estructura.",
+            "Los `id` y las referencias se rompen al copiar bloques."
+          ],
+          "en": [
+            "Build in layers and review the whole.",
+            "The outline and keyboard reveal structural errors.",
+            "IDs and references break when blocks are copied."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<a href=\"#precios\">Precios</a> ... <section id=\"tarifas\">",
+            "good": "<a href=\"#tarifas\">Precios</a> ... <section id=\"tarifas\">",
+            "why": {
+              "es": "Un ancla que no resuelve no lleva a ninguna parte.",
+              "en": "An anchor that does not resolve leads nowhere."
+            }
+          },
+          {
+            "bad": "<main><h1>Inicio</h1><h3>Servicios</h3><h3>Contacto</h3></main>",
+            "good": "<main><h1>Inicio</h1><h2>Servicios</h2><h2>Contacto</h2></main>",
+            "why": {
+              "es": "Saltar de h1 a h3 rompe el esquema de la página.",
+              "en": "Skipping from h1 to h3 breaks the page outline."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué revisa primero una página montada?",
+              "en": "What do you review first on an assembled page?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "El esquema de encabezados",
+                  "en": "The heading outline"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "El número de colores",
+                  "en": "The number of colors"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "El tamaño del archivo",
+                  "en": "The file size"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El esquema muestra si la estructura cuenta una historia coherente.",
+              "en": "The outline shows whether the structure tells a coherent story."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m18-08",
+          "ex-m18-09",
+          "ex-m18-10"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "document structure",
+            "sections",
+            "grouping content",
+            "the main element"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

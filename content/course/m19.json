@@ -1,0 +1,412 @@
+{
+  "module": {
+    "id": "m19",
+    "number": 19,
+    "title": {
+      "es": "Mini-proyectos de varias páginas",
+      "en": "Multi-page mini-projects"
+    },
+    "summary": {
+      "es": "Planifica un sitio pequeño, comparte la plantilla y mantén la navegación coherente página a página.",
+      "en": "Plan a small site, share the template, and keep navigation coherent page by page."
+    },
+    "lessons": [
+      {
+        "id": "m19-l01",
+        "moduleId": "m19",
+        "order": 1,
+        "title": {
+          "es": "Planificar un sitio pequeño",
+          "en": "Planning a small site"
+        },
+        "summary": {
+          "es": "Inventario de páginas, nombres de archivo, navegación compartida y enlaces relativos.",
+          "en": "Page inventory, file names, shared navigation, and relative links."
+        },
+        "estimatedMinutes": 13,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m18-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Definir el inventario y la navegación de un sitio de tres o cuatro páginas.",
+            "en": "Define the inventory and navigation for a three- or four-page site."
+          },
+          {
+            "es": "Escribir enlaces relativos coherentes entre páginas.",
+            "en": "Write coherent relative links between pages."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Antes de escribir HTML, decide qué páginas existen y qué hace cada una. Un sitio pequeño típico tiene inicio, catálogo o servicios, contacto y quizá una página legal. Cada página debe tener un propósito distinto; si dos compiten por lo mismo, sobra una.\n\nAsigna nombres de archivo en minúsculas, sin espacios ni acentos: `index.html`, `catalogo.html`, `contacto.html`. El archivo `index.html` es la portada. Los enlaces relativos funcionan entre archivos del mismo directorio sin depender del servidor.",
+              "en": "Before writing HTML, decide which pages exist and what each one does. A typical small site has home, catalog or services, contact, and perhaps a legal page. Each page should have a distinct purpose; if two compete for the same thing, one is unnecessary.\n\nAssign lowercase file names with no spaces or accents: `index.html`, `catalogo.html`, `contacto.html`. The `index.html` file is the home page. Relative links work between files in the same directory without depending on the server."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "La cabecera, la navegación y el pie se repiten en todas las páginas. La navegación debe tener los mismos destinos, en el mismo orden y con las mismas etiquetas; si cambia, quien aprende la posición de un enlace se pierde al cambiar de página.\n\nCada página necesita su propio `title`, su propio `h1` y un `main` con el contenido específico. La plantilla compartida no justifica copiar el mismo texto en todas partes.",
+              "en": "Header, navigation, and footer repeat on every page. Navigation must have the same destinations, in the same order, with the same labels; if it changes, someone who learned a link's position gets lost when changing pages.\n\nEach page needs its own `title`, its own `h1`, and a `main` with page-specific content. A shared template does not justify copying the same text everywhere."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<header>\n  <p>Librería El Faro</p>\n  <nav aria-label=\"Principal\">\n    <ul>\n      <li><a href=\"index.html\">Inicio</a></li>\n      <li><a href=\"catalogo.html\">Catálogo</a></li>\n      <li><a href=\"contacto.html\">Contacto</a></li>\n    </ul>\n  </nav>\n</header>",
+            "caption": {
+              "es": "Los mismos tres destinos, en el mismo orden, en cada página.",
+              "en": "The same three destinations, in the same order, on every page."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un enlace relativo se prueba abriendo el archivo desde el sistema de archivos y desde el servidor local: debe funcionar en ambos.",
+              "en": "Test a relative link by opening the file from the file system and from the local server: it must work in both."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada página tiene un propósito distinto.",
+                "Los nombres de archivo son minúsculas, sin espacios.",
+                "La navegación es idéntica en todas las páginas."
+              ],
+              "en": [
+                "Each page has a distinct purpose.",
+                "File names are lowercase, with no spaces.",
+                "Navigation is identical on every page."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Construye la portada de un sitio de tres páginas con navegación relativa.",
+              "en": "Build the home page of a three-page site with relative navigation."
+            },
+            "exerciseId": "ex-m19-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El inventario decide qué páginas existen.",
+            "Los nombres de archivo forman parte de la URL.",
+            "La navegación compartida debe ser idéntica."
+          ],
+          "en": [
+            "The inventory decides which pages exist.",
+            "File names are part of the URL.",
+            "Shared navigation must be identical."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<a href=\"Catálogo.html\">Catálogo</a>",
+            "good": "<a href=\"catalogo.html\">Catálogo</a>",
+            "why": {
+              "es": "Mayúsculas y acentos en archivos provocan enlaces rotos según el sistema.",
+              "en": "Uppercase and accents in file names cause broken links depending on the system."
+            }
+          },
+          {
+            "bad": "<nav><a href=\"index.html\">Inicio</a></nav>",
+            "good": "<nav aria-label=\"Principal\"><ul><li><a href=\"index.html\">Inicio</a></li><li><a href=\"catalogo.html\">Catálogo</a></li></ul></nav>",
+            "why": {
+              "es": "Una navegación de una sola entrada no ayuda a moverse por el sitio.",
+              "en": "A one-entry navigation does not help people move around the site."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué archivo suele ser la portada de un sitio?",
+              "en": "Which file is usually a site's home page?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "index.html",
+                  "en": "index.html"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "portada.html",
+                  "en": "portada.html"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "principal.html",
+                  "en": "principal.html"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`index.html` es el nombre convencional del documento inicial.",
+              "en": "`index.html` is the conventional name for the initial document."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m19-01",
+          "ex-m19-02",
+          "ex-m19-03",
+          "ex-m19-04"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "links",
+            "navigation",
+            "document metadata",
+            "sections"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m19-l02",
+        "moduleId": "m19",
+        "order": 2,
+        "title": {
+          "es": "Consistencia entre páginas",
+          "en": "Consistency across pages"
+        },
+        "summary": {
+          "es": "Estado activo, migas de pan, título por página y una lista de control que se repite al copiar bloques.",
+          "en": "Active state, breadcrumbs, per-page titles, and a checklist to repeat when copying blocks."
+        },
+        "estimatedMinutes": 13,
+        "difficulty": "advanced",
+        "prerequisites": [
+          "m19-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Marcar la página actual y construir migas de pan accesibles.",
+            "en": "Mark the current page and build accessible breadcrumbs."
+          },
+          {
+            "es": "Detectar la deriva que aparece al copiar plantillas entre páginas.",
+            "en": "Spot the drift that appears when copying templates between pages."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "La navegación compartida necesita una señal de dónde estás. `aria-current=\"page\"` marca el enlace de la página actual; solo uno debe llevarlo. Si la página está anidada, las migas de pan muestran la ruta y también usan `aria-current` en el último elemento.\n\nLas migas se marcan como una navegación con nombre (`aria-label=\"Migas\"`) y una lista ordenada. El último elemento no es un enlace: es texto con `aria-current=\"page\"`.",
+              "en": "Shared navigation needs a signal of where you are. `aria-current=\"page\"` marks the link for the current page; only one should carry it. If the page is nested, breadcrumbs show the path and also use `aria-current` on the last item.\n\nBreadcrumbs are marked as a named navigation (`aria-label=\"Breadcrumb\"`) and an ordered list. The last item is not a link: it is text with `aria-current=\"page\"`."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Copiar la plantilla es la fuente principal de errores: un `id` que se repite, un `title` que no cambia, un `aria-labelledby` que apunta al bloque de otra página o un enlace de salto que desaparece. Por eso conviene una lista de control por página: título propio, un `h1`, un `main`, salto al contenido, navegación con estado y pie con contacto.\n\nPrueba cada página por separado y después el recorrido completo: portada → catálogo → detalle → contacto. Los enlaces relativos deben llevar a archivos existentes y las migas deben reflejar la ruta real.",
+              "en": "Copying the template is the main source of errors: a repeated `id`, a `title` that never changes, an `aria-labelledby` pointing to another page's block, or a skip link that disappears. That is why a per-page checklist helps: its own title, one `h1`, one `main`, skip link, navigation with state, and footer with contact.\n\nTest each page separately and then the whole journey: home → catalog → detail → contact. Relative links must lead to existing files and breadcrumbs must reflect the real path."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<nav aria-label=\"Migas\">\n  <ol>\n    <li><a href=\"index.html\">Inicio</a></li>\n    <li><a href=\"catalogo.html\">Catálogo</a></li>\n    <li><span aria-current=\"page\">Cuadernos</span></li>\n  </ol>\n</nav>",
+            "caption": {
+              "es": "Migas con lista ordenada y el último elemento como página actual.",
+              "en": "Breadcrumbs with an ordered list and the last item as the current page."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "warning",
+            "title": {
+              "es": "Cuidado",
+              "en": "Watch out"
+            },
+            "body": {
+              "es": "Al copiar una página, cambia el `title`, el `h1` y el `aria-current`; deja el resto de la plantilla intacto.",
+              "en": "When copying a page, change the `title`, the `h1`, and `aria-current`; leave the rest of the template intact."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Solo un enlace lleva `aria-current=\"page\"`.",
+                "Las migas usan `nav` con nombre y lista ordenada.",
+                "Cada página tiene título y `h1` propios."
+              ],
+              "en": [
+                "Only one link carries `aria-current=\"page\"`.",
+                "Breadcrumbs use a named `nav` and an ordered list.",
+                "Each page has its own title and `h1`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Marca la página actual dentro de una navegación compartida.",
+              "en": "Mark the current page inside shared navigation."
+            },
+            "exerciseId": "ex-m19-05"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`aria-current` indica la página actual.",
+            "Las migas son una navegación con lista ordenada.",
+            "Copiar plantillas exige revisar título, `h1` e ids."
+          ],
+          "en": [
+            "`aria-current` indicates the current page.",
+            "Breadcrumbs are a navigation with an ordered list.",
+            "Copying templates requires checking title, `h1`, and ids."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<a href=\"catalogo.html\" aria-current=\"true\">Catálogo</a>",
+            "good": "<a href=\"catalogo.html\" aria-current=\"page\">Catálogo</a>",
+            "why": {
+              "es": "`true` no describe una página; el valor correcto es `page`.",
+              "en": "`true` does not describe a page; the correct value is `page`."
+            }
+          },
+          {
+            "bad": "<div class=\"migas\"><a href=\"index.html\">Inicio</a> / Catálogo</div>",
+            "good": "<nav aria-label=\"Migas\"><ol><li><a href=\"index.html\">Inicio</a></li><li><span aria-current=\"page\">Catálogo</span></li></ol></nav>",
+            "why": {
+              "es": "Un div no comunica que es navegación ni cuál es el elemento actual.",
+              "en": "A div does not communicate that it is navigation or which item is current."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué valor de `aria-current` marca la página actual?",
+              "en": "Which `aria-current` value marks the current page?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "page",
+                  "en": "page"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "true",
+                  "en": "true"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "active",
+                  "en": "active"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`page` es el token definido para la página actual.",
+              "en": "`page` is the token defined for the current page."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m19-05",
+          "ex-m19-06",
+          "ex-m19-07",
+          "ex-m19-08"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "links",
+            "navigation",
+            "document metadata",
+            "sections"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

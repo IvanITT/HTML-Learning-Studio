@@ -1,0 +1,1124 @@
+{
+  "module": {
+    "id": "m10",
+    "number": 10,
+    "title": {
+      "es": "Formularios y controles",
+      "en": "Forms and controls"
+    },
+    "summary": {
+      "es": "Del elemento form a los campos de texto, selecciones, casillas y botones que envían datos con sentido.",
+      "en": "From the form element to the text fields, selections, checkboxes, and buttons that submit meaningful data."
+    },
+    "lessons": [
+      {
+        "id": "m10-l01",
+        "moduleId": "m10",
+        "order": 1,
+        "title": {
+          "es": "El formulario y el envío",
+          "en": "The form and submission"
+        },
+        "summary": {
+          "es": "action, method y el botón que convierte una colección de campos en una petición.",
+          "en": "action, method, and the button that turns a collection of fields into a request."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m09-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Configurar acción y método de un formulario.",
+            "en": "Configure a form's action and method."
+          },
+          {
+            "es": "Colocar los controles y el botón dentro del form.",
+            "en": "Place controls and the button inside the form."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`form` agrupa controles y define qué ocurre al enviarlos. `action` indica el destino; `method` elige cómo se envía, normalmente `get` para consultas y `post` para cambios.\n\nUn control fuera del formulario no forma parte de la petición salvo que se asocie con `form`. El botón de envío debe estar dentro y declarar `type=\"submit\"`; un botón sin tipo también envía, pero explicitarlo evita sorpresas.",
+              "en": "`form` groups controls and defines what happens when they are submitted. `action` gives the destination; `method` chooses how to send, usually `get` for queries and `post` for changes.\n\nA control outside the form is not part of the request unless associated with `form`. The submit button must be inside and declare `type=\"submit\"`; a button without a type also submits, but being explicit avoids surprises."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<form action=\"confirmacion.html\" method=\"post\">\n  <label for=\"nombre\">Nombre</label>\n  <input id=\"nombre\" type=\"text\" name=\"nombre\">\n  <button type=\"submit\">Enviar solicitud</button>\n</form>",
+            "caption": {
+              "es": "Destino, método, un campo con nombre y un botón de envío.",
+              "en": "Destination, method, a named field, and a submit button."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un formulario sin `action` ni lógica asociada no sabe a dónde enviar los datos.",
+              "en": "A form without `action` or associated logic does not know where to send the data."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "El formulario declara `action`.",
+                "El método corresponde al tipo de operación.",
+                "Los controles y el botón están dentro."
+              ],
+              "en": [
+                "The form declares `action`.",
+                "The method matches the kind of operation.",
+                "Controls and button are inside."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m10-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`form` agrupa y envía controles.",
+            "`action` y `method` definen el envío.",
+            "El botón debe vivir dentro del formulario."
+          ],
+          "en": [
+            "`form` groups and submits controls.",
+            "`action` and `method` define submission.",
+            "The button must live inside the form."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<form><input name=\"nombre\"></form><button type=\"submit\">Enviar</button>",
+            "good": "<form action=\"alta.html\" method=\"post\"><input name=\"nombre\"><button type=\"submit\">Enviar</button></form>",
+            "why": {
+              "es": "Un botón fuera del form no envía sus campos.",
+              "en": "A button outside the form does not submit its fields."
+            }
+          },
+          {
+            "bad": "<form action=\"alta.html\" method=\"delete\">",
+            "good": "<form action=\"alta.html\" method=\"post\">",
+            "why": {
+              "es": "`delete` no es un método de formulario válido.",
+              "en": "`delete` is not a valid form method."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo indica el destino del envío?",
+              "en": "Which attribute gives the submission destination?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "method",
+                  "en": "method"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "action",
+                  "en": "action"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "name",
+                  "en": "name"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "`action` contiene la URL que recibe los datos.",
+              "en": "`action` holds the URL that receives the data."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m10-01",
+          "ex-m10-02",
+          "ex-m10-03"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "forms",
+            "form controls",
+            "the input element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m10-l02",
+        "moduleId": "m10",
+        "order": 2,
+        "title": {
+          "es": "Campos de texto y tipos",
+          "en": "Text fields and types"
+        },
+        "summary": {
+          "es": "input con type, name, id y value: el vocabulario básico de un campo.",
+          "en": "input with type, name, id, and value: the basic vocabulary of a field."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m10-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Elegir un type adecuado al dato.",
+            "en": "Choose a type suited to the data."
+          },
+          {
+            "es": "Nombrar los campos para que lleguen al servidor.",
+            "en": "Name fields so they reach the server."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`input` es un elemento vacío cuyo comportamiento depende de `type`: `text`, `email`, `number`, `date`, `search` y otros. Elegir el tipo correcto activa teclados y validaciones del navegador.\n\n`name` es la clave con la que el dato viaja; sin él, el campo no se envía. `id` conecta el campo con su `label`. `value` propone un valor inicial, no una etiqueta.",
+              "en": "`input` is a void element whose behavior depends on `type`: `text`, `email`, `number`, `date`, `search`, and others. Choosing the right type activates keyboards and browser validation.\n\n`name` is the key the datum travels with; without it, the field is not submitted. `id` connects the field to its `label`. `value` proposes an initial value, not a label."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<label for=\"correo\">Correo electrónico</label>\n<input id=\"correo\" type=\"email\" name=\"correo\">\n\n<label for=\"cantidad\">Cantidad</label>\n<input id=\"cantidad\" type=\"number\" name=\"cantidad\" min=\"1\" max=\"10\">",
+            "caption": {
+              "es": "Cada campo tiene tipo, nombre e id para su etiqueta.",
+              "en": "Each field has a type, a name, and an id for its label."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "El `placeholder` no sustituye a la etiqueta: desaparece al escribir.",
+              "en": "A `placeholder` does not replace the label: it disappears as you type."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada campo tiene `type`.",
+                "Cada campo tiene `name`.",
+                "Cada campo tiene una etiqueta asociada."
+              ],
+              "en": [
+                "Every field has a `type`.",
+                "Every field has a `name`.",
+                "Every field has an associated label."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m10-04"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El `type` cambia el control y la validación.",
+            "`name` es la clave enviada.",
+            "`id` une campo y etiqueta."
+          ],
+          "en": [
+            "`type` changes the control and validation.",
+            "`name` is the submitted key.",
+            "`id` joins field and label."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<input type=\"text\" placeholder=\"Correo\">",
+            "good": "<label for=\"correo\">Correo</label><input id=\"correo\" type=\"email\" name=\"correo\">",
+            "why": {
+              "es": "El placeholder no es una etiqueta y el tipo text no valida el correo.",
+              "en": "A placeholder is not a label, and type text does not validate email."
+            }
+          },
+          {
+            "bad": "<input type=\"email\" id=\"correo\">",
+            "good": "<input type=\"email\" id=\"correo\" name=\"correo\">",
+            "why": {
+              "es": "Sin name, el valor no se envía con el formulario.",
+              "en": "Without name, the value is not submitted with the form."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué atributo identifica el dato enviado?",
+              "en": "Which attribute identifies the submitted datum?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "name",
+                  "en": "name"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "id",
+                  "en": "id"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "placeholder",
+                  "en": "placeholder"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`name` se convierte en la clave del par enviado.",
+              "en": "`name` becomes the key of the submitted pair."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m10-04",
+          "ex-m10-05",
+          "ex-m10-06"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "forms",
+            "form controls",
+            "the input element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m10-l03",
+        "moduleId": "m10",
+        "order": 3,
+        "title": {
+          "es": "Áreas de texto y selecciones",
+          "en": "Text areas and selections"
+        },
+        "summary": {
+          "es": "textarea para texto largo y select con option y optgroup para elegir.",
+          "en": "textarea for long text and select with option and optgroup for choices."
+        },
+        "estimatedMinutes": 11,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m10-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Usar textarea con filas y nombre.",
+            "en": "Use textarea with rows and a name."
+          },
+          {
+            "es": "Agrupar opciones con optgroup.",
+            "en": "Group options with optgroup."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`textarea` admite varias líneas. Su contenido inicial va entre las etiquetas, no en `value`, y `rows` sugiere la altura visible. Necesita `name` como cualquier control.\n\n`select` ofrece una lista de `option`. `optgroup` agrupa opciones relacionadas con una etiqueta visible. Si necesitas elegir varias, `multiple` lo permite, pero cambia la interacción; úsalo solo cuando el dato lo pida.",
+              "en": "`textarea` accepts several lines. Its initial content goes between the tags, not in `value`, and `rows` suggests the visible height. It needs a `name` like any control.\n\n`select` offers a list of `option`s. `optgroup` groups related options under a visible label. If you need multiple choices, `multiple` allows it, but it changes the interaction; use it only when the data calls for it."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<label for=\"mensaje\">Mensaje</label>\n<textarea id=\"mensaje\" name=\"mensaje\" rows=\"4\"></textarea>\n\n<label for=\"ciudad\">Ciudad</label>\n<select id=\"ciudad\" name=\"ciudad\">\n  <optgroup label=\"España\">\n    <option value=\"mad\">Madrid</option>\n    <option value=\"bcn\">Barcelona</option>\n  </optgroup>\n</select>",
+            "caption": {
+              "es": "Texto largo con textarea y opciones agrupadas con optgroup.",
+              "en": "Long text with textarea and choices grouped with optgroup."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "El valor inicial de `textarea` va entre las etiquetas; `value` no funciona en él.",
+              "en": "A `textarea` initial value goes between the tags; `value` does not work on it."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "`textarea` tiene `name`.",
+                "`select` tiene `name` y opciones.",
+                "Los grupos usan `optgroup` con `label`."
+              ],
+              "en": [
+                "`textarea` has a `name`.",
+                "`select` has a `name` and options.",
+                "Groups use `optgroup` with a `label`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m10-07"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`textarea` es para texto largo.",
+            "`option` representa cada elección.",
+            "`optgroup` agrupa opciones relacionadas."
+          ],
+          "en": [
+            "`textarea` is for long text.",
+            "`option` represents each choice.",
+            "`optgroup` groups related options."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<textarea value=\"Hola\" name=\"mensaje\"></textarea>",
+            "good": "<textarea name=\"mensaje\" rows=\"4\">Hola</textarea>",
+            "why": {
+              "es": "textarea no usa value; el contenido va entre etiquetas.",
+              "en": "textarea does not use value; content goes between tags."
+            }
+          },
+          {
+            "bad": "<select><option>Uno</option></select>",
+            "good": "<select name=\"nivel\"><option value=\"uno\">Uno</option></select>",
+            "why": {
+              "es": "Sin name el valor no se envía; sin value se envía el texto visible.",
+              "en": "Without name the value is not sent; without value the visible text is sent."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento agrupa opciones con un nombre visible?",
+              "en": "Which element groups options under a visible name?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "optgroup",
+                  "en": "optgroup"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "fieldset",
+                  "en": "fieldset"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "textarea",
+                  "en": "textarea"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`optgroup` agrupa `option` dentro de `select`.",
+              "en": "`optgroup` groups `option`s inside `select`."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m10-07",
+          "ex-m10-08"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "forms",
+            "form controls",
+            "the input element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m10-l04",
+        "moduleId": "m10",
+        "order": 4,
+        "title": {
+          "es": "Casillas, opciones y grupos",
+          "en": "Checkboxes, radios, and groups"
+        },
+        "summary": {
+          "es": "checkbox para varias respuestas, radio para una sola y fieldset para agrupar.",
+          "en": "checkbox for several answers, radio for one, and fieldset to group them."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m10-l03"
+        ],
+        "objectives": [
+          {
+            "es": "Distinguir checkbox de radio.",
+            "en": "Distinguish checkbox from radio."
+          },
+          {
+            "es": "Agrupar opciones con fieldset y legend.",
+            "en": "Group choices with fieldset and legend."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`checkbox` permite marcar o desmarcar de forma independiente; varios pueden estar activos. `radio` representa una elección dentro de un grupo: los radios con el mismo `name` son mutuamente excluyentes.\n\n`fieldset` agrupa controles relacionados y `legend` da nombre al grupo. En un grupo de radios, el legend es la pregunta y cada etiqueta describe una respuesta. Sin nombre de grupo, la relación entre las opciones se pierde.",
+              "en": "`checkbox` can be checked or unchecked independently; several can be active. `radio` represents one choice within a group: radios with the same `name` are mutually exclusive.\n\n`fieldset` groups related controls and `legend` names the group. In a radio group, the legend is the question and each label describes one answer. Without a group name, the relationship between choices is lost."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<fieldset>\n  <legend>Turno preferido</legend>\n  <input id=\"manana\" type=\"radio\" name=\"turno\" value=\"manana\">\n  <label for=\"manana\">Mañana</label>\n  <input id=\"tarde\" type=\"radio\" name=\"turno\" value=\"tarde\">\n  <label for=\"tarde\">Tarde</label>\n</fieldset>",
+            "caption": {
+              "es": "Un grupo de radios con la misma clave y un legend que lo nombra.",
+              "en": "A radio group with the same key and a legend naming it."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Si los radios tienen nombres distintos, se pueden marcar varios y dejan de ser una elección.",
+              "en": "If radios have different names, several can be checked and they stop being one choice."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Los radios del grupo comparten `name`.",
+                "Cada control tiene su etiqueta.",
+                "El grupo tiene `fieldset` y `legend`."
+              ],
+              "en": [
+                "Radios in the group share a `name`.",
+                "Every control has its label.",
+                "The group has `fieldset` and `legend`."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m10-09"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`checkbox` es independiente.",
+            "`radio` elige una opción del grupo.",
+            "`fieldset` y `legend` nombran el conjunto."
+          ],
+          "en": [
+            "`checkbox` is independent.",
+            "`radio` chooses one option in the group.",
+            "`fieldset` and `legend` name the set."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<input type=\"radio\" name=\"a\"><input type=\"radio\" name=\"b\">",
+            "good": "<input type=\"radio\" name=\"turno\"><input type=\"radio\" name=\"turno\">",
+            "why": {
+              "es": "Con nombres distintos no forman un grupo excluyente.",
+              "en": "With different names they do not form an exclusive group."
+            }
+          },
+          {
+            "bad": "<fieldset><input type=\"checkbox\" name=\"extra\"></fieldset>",
+            "good": "<fieldset><legend>Extras</legend><input type=\"checkbox\" name=\"extra\"></fieldset>",
+            "why": {
+              "es": "Sin legend, el grupo no tiene nombre accesible.",
+              "en": "Without a legend, the group has no accessible name."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué tipo permite seleccionar varias respuestas?",
+              "en": "Which type allows several answers?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "radio",
+                  "en": "radio"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "checkbox",
+                  "en": "checkbox"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "text",
+                  "en": "text"
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "Cada checkbox se marca de forma independiente.",
+              "en": "Each checkbox is checked independently."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m10-09",
+          "ex-m10-10",
+          "ex-m10-11"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "forms",
+            "form controls",
+            "the input element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m10-l05",
+        "moduleId": "m10",
+        "order": 5,
+        "title": {
+          "es": "Botones y estados",
+          "en": "Buttons and states"
+        },
+        "summary": {
+          "es": "submit, reset y button; disabled y readonly no significan lo mismo.",
+          "en": "submit, reset, and button; disabled and readonly do not mean the same."
+        },
+        "estimatedMinutes": 10,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m10-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Elegir el tipo de botón correcto.",
+            "en": "Choose the right button type."
+          },
+          {
+            "es": "Diferenciar disabled de readonly.",
+            "en": "Tell disabled apart from readonly."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "`button` sin `type` se comporta como `submit` dentro de un formulario. Especifica `type=\"submit\"`, `type=\"reset\"` o `type=\"button\"` para que la intención sea explícita.\n\n`disabled` impide interactuar y excluye el control del envío. `readonly` permite leer y enfocar, pero no editar; el valor sí se envía. Elige según lo que necesite la persona, no según el aspecto.",
+              "en": "`button` without `type` behaves as `submit` inside a form. Specify `type=\"submit\"`, `type=\"reset\"`, or `type=\"button\"` so the intent is explicit.\n\n`disabled` prevents interaction and excludes the control from submission. `readonly` allows reading and focus but not editing; the value is still submitted. Choose based on what the person needs, not on appearance."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<form action=\"borrador.html\" method=\"post\">\n  <label for=\"titulo\">Título</label>\n  <input id=\"titulo\" type=\"text\" name=\"titulo\">\n  <button type=\"submit\">Guardar borrador</button>\n  <button type=\"reset\">Limpiar</button>\n</form>",
+            "caption": {
+              "es": "Dos botones con tipos distintos dentro del mismo formulario.",
+              "en": "Two buttons with different types inside the same form."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Un botón `disabled` no se envía; si el dato importa, no lo deshabilites sin explicación.",
+              "en": "A `disabled` button is not submitted; if the datum matters, do not disable it without explanation."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada botón declara su `type`.",
+                "Hay un solo envío principal.",
+                "El estado elegido comunica la posibilidad real."
+              ],
+              "en": [
+                "Every button declares its `type`.",
+                "There is a single main submit action.",
+                "The chosen state communicates the real possibility."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m10-12"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "`type` hace explícita la acción del botón.",
+            "`reset` no borra el formulario del servidor.",
+            "`disabled` y `readonly` tienen efectos distintos."
+          ],
+          "en": [
+            "`type` makes the button action explicit.",
+            "`reset` does not clear the server-side form.",
+            "`disabled` and `readonly` have different effects."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<button>Enviar</button><button>Cancelar</button>",
+            "good": "<button type=\"submit\">Enviar</button><button type=\"button\">Cancelar</button>",
+            "why": {
+              "es": "Sin tipo, ambos botones envían el formulario.",
+              "en": "Without a type, both buttons submit the form."
+            }
+          },
+          {
+            "bad": "<input name=\"correo\" readonly disabled>",
+            "good": "<input name=\"correo\" readonly>",
+            "why": {
+              "es": "`disabled` impide enviar el valor; `readonly` lo conserva.",
+              "en": "`disabled` prevents submitting the value; `readonly` keeps it."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué tipo de botón no envía ni reinicia el formulario?",
+              "en": "Which button type neither submits nor resets the form?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "type=\"submit\"",
+                  "en": "type=\"submit\""
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "type=\"button\"",
+                  "en": "type=\"button\""
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "type=\"reset\"",
+                  "en": "type=\"reset\""
+                }
+              }
+            ],
+            "answer": "b",
+            "explanation": {
+              "es": "`type=\"button\"` no tiene comportamiento automático.",
+              "en": "`type=\"button\"` has no automatic behavior."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m10-12",
+          "ex-m10-13"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "forms",
+            "form controls",
+            "the input element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m10-l06",
+        "moduleId": "m10",
+        "order": 6,
+        "title": {
+          "es": "Un formulario completo",
+          "en": "A complete form"
+        },
+        "summary": {
+          "es": "Integra campos, grupos, etiquetas y botones en un formulario coherente.",
+          "en": "Integrate fields, groups, labels, and buttons into a coherent form."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "beginner",
+        "prerequisites": [
+          "m10-l05"
+        ],
+        "objectives": [
+          {
+            "es": "Ordenar los campos según la tarea.",
+            "en": "Order fields according to the task."
+          },
+          {
+            "es": "Revisar etiquetas, nombres y botón de envío.",
+            "en": "Review labels, names, and the submit button."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Un formulario completo se lee como una conversación: primero lo que la persona necesita saber, después los datos, al final la acción. `fieldset` separa bloques, `legend` los nombra y cada control tiene su etiqueta.\n\nAntes de publicar, comprueba que todos los campos tienen `name`, que los tipos coinciden con los datos y que hay un único botón de envío claro. Un formulario sin etiquetas es un formulario que muchas personas no pueden completar.",
+              "en": "A complete form reads like a conversation: first what the person needs to know, then the data, then the action. `fieldset` separates blocks, `legend` names them, and every control has its label.\n\nBefore publishing, check that every field has a `name`, that types match the data, and that there is a single clear submit button. A form without labels is a form many people cannot complete."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<form action=\"inscripcion.html\" method=\"post\">\n  <fieldset>\n    <legend>Inscripción al taller</legend>\n    <label for=\"nombre\">Nombre</label>\n    <input id=\"nombre\" type=\"text\" name=\"nombre\">\n    <label for=\"correo\">Correo</label>\n    <input id=\"correo\" type=\"email\" name=\"correo\">\n  </fieldset>\n  <button type=\"submit\">Enviar inscripción</button>\n</form>",
+            "caption": {
+              "es": "Un grupo nombrado, dos campos etiquetados y una acción final.",
+              "en": "A named group, two labeled fields, and a final action."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "Si el formulario necesita una explicación larga, colócala antes de los campos, no en un placeholder.",
+              "en": "If the form needs a long explanation, put it before the fields, not in a placeholder."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Todos los campos tienen `name`.",
+                "Todos los controles tienen etiqueta.",
+                "Hay un único botón de envío."
+              ],
+              "en": [
+                "Every field has a `name`.",
+                "Every control has a label.",
+                "There is a single submit button."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Abre el ejercicio y aplica esta idea con tus propias palabras.",
+              "en": "Open the exercise and apply this idea in your own words."
+            },
+            "exerciseId": "ex-m10-14"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El orden del formulario sigue la tarea.",
+            "Los grupos con legend aclaran el conjunto.",
+            "Un formulario se revisa antes de enviarlo."
+          ],
+          "en": [
+            "Form order follows the task.",
+            "Groups with legends clarify the set.",
+            "A form is reviewed before submitting."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<form><input type=\"text\"><input type=\"text\"><button>Enviar</button></form>",
+            "good": "<form action=\"alta.html\" method=\"post\"><label for=\"n\">Nombre</label><input id=\"n\" type=\"text\" name=\"nombre\"><button type=\"submit\">Enviar</button></form>",
+            "why": {
+              "es": "Sin etiquetas ni nombres, los datos no se pueden interpretar.",
+              "en": "Without labels or names, the data cannot be interpreted."
+            }
+          },
+          {
+            "bad": "<form><button type=\"submit\">Enviar</button><button type=\"submit\">Enviar otra vez</button></form>",
+            "good": "<form action=\"alta.html\" method=\"post\"><button type=\"submit\">Enviar</button></form>",
+            "why": {
+              "es": "Dos envíos idénticos crean dudas y duplicados.",
+              "en": "Two identical submits create doubt and duplicates."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué revisas antes de publicar un formulario?",
+              "en": "What do you review before publishing a form?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Que cada control tenga etiqueta y nombre.",
+                  "en": "That every control has a label and a name."
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "Que tenga el máximo de campos posible.",
+                  "en": "That it has as many fields as possible."
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "Que todos los botones envíen.",
+                  "en": "That every button submits."
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "Etiquetas y nombres hacen el formulario comprensible y enviable.",
+              "en": "Labels and names make the form understandable and submittable."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m10-14",
+          "ex-m10-15",
+          "ex-m10-16"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "forms",
+            "form controls",
+            "the input element",
+            "accessibility"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

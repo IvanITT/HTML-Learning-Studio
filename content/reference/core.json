@@ -1,0 +1,4860 @@
+{
+  "entries": [
+    {
+      "id": "element-html",
+      "kind": "element",
+      "name": "html",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento raíz que contiene todo el documento y declara su idioma principal.",
+        "en": "Root element that contains the whole document and declares its main language."
+      },
+      "syntax": "<html lang=\"es\">…</html>",
+      "notes": {
+        "es": "El doctype va antes y el atributo lang debe reflejar el idioma real del contenido.",
+        "en": "The doctype comes first, and the lang attribute should reflect the content’s real language."
+      },
+      "a11y": {
+        "es": "Un lang correcto permite que los lectores de pantalla elijan la pronunciación adecuada.",
+        "en": "A correct lang lets screen readers choose the right pronunciation."
+      },
+      "example": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head><title>Mi página</title></head>\n  <body><p>Hola.</p></body>\n</html>",
+      "relatedLessonIds": [
+        "m02-l02",
+        "m02-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-01",
+        "ex-m02-04"
+      ]
+    },
+    {
+      "id": "element-head",
+      "kind": "element",
+      "name": "head",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Contiene metadatos y recursos que no se muestran como contenido de la página.",
+        "en": "Holds metadata and resources that are not shown as page content."
+      },
+      "syntax": "<head>…</head>",
+      "notes": {
+        "es": "Va justo después de html y antes de body; title y charset son esenciales.",
+        "en": "It goes right after html and before body; title and charset are essential."
+      },
+      "a11y": {
+        "es": "Un head completo aporta título, idioma y viewport que ayudan a las tecnologías de asistencia.",
+        "en": "A complete head provides the title, language, and viewport that assistive technology relies on."
+      },
+      "example": "<head>\n  <meta charset=\"utf-8\">\n  <title>Mi página</title>\n</head>",
+      "relatedLessonIds": [
+        "m02-l01",
+        "m02-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-04",
+        "ex-m02-12"
+      ]
+    },
+    {
+      "id": "element-title",
+      "kind": "element",
+      "name": "title",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Define el título del documento que aparece en la pestaña y en los marcadores.",
+        "en": "Sets the document title shown in the tab and in bookmarks."
+      },
+      "syntax": "<title>Texto del título</title>",
+      "notes": {
+        "es": "Debe ser único por documento y describir la página concreta, no solo el sitio.",
+        "en": "It should be unique per document and describe the specific page, not only the site."
+      },
+      "a11y": {
+        "es": "Es lo primero que anuncia un lector de pantalla al cambiar de página.",
+        "en": "It is the first thing a screen reader announces when the page changes."
+      },
+      "example": "<title>Guía de jardinería urbana</title>",
+      "relatedLessonIds": [
+        "m02-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-03"
+      ]
+    },
+    {
+      "id": "element-link",
+      "kind": "element",
+      "name": "link",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Vincula el documento con recursos externos, como hojas de estilo o iconos.",
+        "en": "Links the document to external resources such as stylesheets or icons."
+      },
+      "syntax": "<link rel=\"stylesheet\" href=\"estilos.css\">",
+      "notes": {
+        "es": "rel define la relación y href apunta al recurso; no debe usarse para maquetar.",
+        "en": "rel defines the relationship and href points to the resource; do not use it for layout."
+      },
+      "a11y": {
+        "es": "No aporta texto visible; la semántica de la página sigue siendo la base.",
+        "en": "It provides no visible text; the page’s semantics remain the foundation."
+      },
+      "example": "<link rel=\"icon\" href=\"favicon.svg\">",
+      "relatedLessonIds": [
+        "m02-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-meta",
+      "kind": "element",
+      "name": "meta",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Declara metadatos como la codificación, la descripción o el viewport.",
+        "en": "Declares metadata such as encoding, description, or viewport."
+      },
+      "syntax": "<meta name=\"description\" content=\"…\">",
+      "notes": {
+        "es": "charset UTF-8 va pronto en head; name y content describen la página.",
+        "en": "UTF-8 charset goes early in head; name and content describe the page."
+      },
+      "a11y": {
+        "es": "Un viewport bien configurado evita que el texto se vea diminuto al ampliar en móvil.",
+        "en": "A well-configured viewport prevents text from appearing tiny when zoomed on mobile."
+      },
+      "example": "<meta charset=\"utf-8\">\n<meta name=\"description\" content=\"Guía breve de jardinería urbana.\">",
+      "relatedLessonIds": [
+        "m02-l01",
+        "m02-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-02",
+        "ex-m02-10",
+        "ex-m02-11"
+      ]
+    },
+    {
+      "id": "element-style",
+      "kind": "element",
+      "name": "style",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Incluye reglas CSS para el documento actual.",
+        "en": "Embeds CSS rules for the current document."
+      },
+      "syntax": "<style>…</style>",
+      "notes": {
+        "es": "Para estilos compartidos conviene un archivo externo enlazado con link.",
+        "en": "For shared styles, prefer an external file linked with link."
+      },
+      "a11y": {
+        "es": "Verifica que los estilos no oculten el foco ni eliminen información necesaria.",
+        "en": "Make sure styles do not hide focus or remove necessary information."
+      },
+      "example": "<style>\n  p { color: #333; }\n</style>",
+      "relatedLessonIds": [
+        "m02-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-body",
+      "kind": "element",
+      "name": "body",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Contiene el contenido visible del documento.",
+        "en": "Contains the visible content of the document."
+      },
+      "syntax": "<body>…</body>",
+      "notes": {
+        "es": "Solo hay un body por documento y va después de head.",
+        "en": "There is only one body per document, and it follows head."
+      },
+      "a11y": {
+        "es": "La estructura interna del body determina cómo se navega con lector de pantalla.",
+        "en": "The internal structure of body determines how screen reader users navigate."
+      },
+      "example": "<body>\n  <h1>Mi página</h1>\n  <p>Contenido principal.</p>\n</body>",
+      "relatedLessonIds": [
+        "m02-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-06"
+      ]
+    },
+    {
+      "id": "element-header",
+      "kind": "element",
+      "name": "header",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa la introducción de una página o sección: título, logo o navegación inicial.",
+        "en": "Groups the introduction to a page or section: title, logo, or initial navigation."
+      },
+      "syntax": "<header>…</header>",
+      "notes": {
+        "es": "Puede repetirse; dentro de article, aside, main, nav o section no se anuncia como región banner.",
+        "en": "It may repeat; inside article, aside, main, nav, or section it is not announced as a banner region."
+      },
+      "a11y": {
+        "es": "El header de página aporta la región banner cuando no está anidado en otra sección.",
+        "en": "A page header provides the banner region when it is not nested in another section."
+      },
+      "example": "<header>\n  <h1>Blog de cocina</h1>\n</header>",
+      "relatedLessonIds": [
+        "m01-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m01-07"
+      ]
+    },
+    {
+      "id": "element-nav",
+      "kind": "element",
+      "name": "nav",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa enlaces de navegación principales o secundarios.",
+        "en": "Groups primary or secondary navigation links."
+      },
+      "syntax": "<nav>…</nav>",
+      "notes": {
+        "es": "Reserva nav para bloques de navegación, no para cualquier enlace suelto.",
+        "en": "Reserve nav for blocks of navigation, not for any isolated link."
+      },
+      "a11y": {
+        "es": "Etiqueta cada nav con aria-label cuando haya más de uno.",
+        "en": "Label each nav with aria-label when there is more than one."
+      },
+      "example": "<nav aria-label=\"Principal\">\n  <ul>\n    <li><a href=\"index.html\">Inicio</a></li>\n    <li><a href=\"recetas.html\">Recetas</a></li>\n  </ul>\n</nav>",
+      "relatedLessonIds": [
+        "m05-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-10",
+        "ex-m05-12"
+      ]
+    },
+    {
+      "id": "element-main",
+      "kind": "element",
+      "name": "main",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Marca el contenido principal y único de la página.",
+        "en": "Marks the page’s unique main content."
+      },
+      "syntax": "<main>…</main>",
+      "notes": {
+        "es": "No debe repetirse ni anidarse dentro de header, nav, aside o footer.",
+        "en": "It must not repeat or be nested inside header, nav, aside, or footer."
+      },
+      "a11y": {
+        "es": "Los lectores de pantalla permiten saltar directamente a main.",
+        "en": "Screen readers let users jump straight to main."
+      },
+      "example": "<main>\n  <h1>Recetas</h1>\n  <p>Platos sencillos para cada día.</p>\n</main>",
+      "relatedLessonIds": [
+        "m01-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m01-07",
+        "ex-m01-10"
+      ]
+    },
+    {
+      "id": "element-article",
+      "kind": "element",
+      "name": "article",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Representa una pieza completa y reutilizable, como una noticia o un comentario.",
+        "en": "Represents a complete, reusable piece such as a news story or comment."
+      },
+      "syntax": "<article>…</article>",
+      "notes": {
+        "es": "Debe tener sentido por sí sola y puede incluir su propio header y footer.",
+        "en": "It should make sense on its own and may include its own header and footer."
+      },
+      "a11y": {
+        "es": "Ayuda a distinguir contenidos independientes dentro de la página.",
+        "en": "It helps distinguish independent pieces of content on the page."
+      },
+      "example": "<article>\n  <h2>Pan casero</h2>\n  <p>Una receta básica.</p>\n</article>",
+      "relatedLessonIds": [
+        "m04-l05"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-13"
+      ]
+    },
+    {
+      "id": "element-section",
+      "kind": "element",
+      "name": "section",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa contenido relacionado bajo un encabezado temático.",
+        "en": "Groups related content under a thematic heading."
+      },
+      "syntax": "<section>…</section>",
+      "notes": {
+        "es": "No sustituye a div cuando solo se necesita un contenedor de estilo.",
+        "en": "It does not replace div when you only need a styling container."
+      },
+      "a11y": {
+        "es": "Cada section debería tener un encabezado que permita identificar su propósito.",
+        "en": "Each section should have a heading that identifies its purpose."
+      },
+      "example": "<section>\n  <h2>Ingredientes</h2>\n  <ul><li>Harina</li><li>Agua</li></ul>\n</section>",
+      "relatedLessonIds": [
+        "m01-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m01-07"
+      ]
+    },
+    {
+      "id": "element-aside",
+      "kind": "element",
+      "name": "aside",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Contiene contenido complementario relacionado con el principal.",
+        "en": "Contains complementary content related to the main content."
+      },
+      "syntax": "<aside>…</aside>",
+      "notes": {
+        "es": "Útil para notas o enlaces relacionados; no para el contenido esencial.",
+        "en": "Useful for notes or related links; not for essential content."
+      },
+      "a11y": {
+        "es": "Se anuncia como región complementaria y conviene etiquetarlo.",
+        "en": "It is announced as a complementary region and should be labelled."
+      },
+      "example": "<aside>\n  <h2>Consejo</h2>\n  <p>Amasa con calma.</p>\n</aside>",
+      "relatedLessonIds": [
+        "m01-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-footer",
+      "kind": "element",
+      "name": "footer",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa el pie de una página o sección: autoría, derechos o enlaces secundarios.",
+        "en": "Groups a page or section footer: authorship, rights, or secondary links."
+      },
+      "syntax": "<footer>…</footer>",
+      "notes": {
+        "es": "Puede repetirse; dentro de article describe ese artículo.",
+        "en": "It may repeat; inside article it describes that article."
+      },
+      "a11y": {
+        "es": "El pie de página se anuncia como contentinfo si no está anidado.",
+        "en": "A page footer is announced as contentinfo when it is not nested."
+      },
+      "example": "<footer>\n  <p>© 2026 Blog de cocina</p>\n</footer>",
+      "relatedLessonIds": [
+        "m01-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m01-07"
+      ]
+    },
+    {
+      "id": "element-h1",
+      "kind": "element",
+      "name": "h1",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Encabezado de máximo nivel que describe el tema principal.",
+        "en": "Top-level heading that describes the main topic."
+      },
+      "syntax": "<h1>…</h1>",
+      "notes": {
+        "es": "Un h1 por página es una práctica sólida; no saltes niveles para cambiar el tamaño.",
+        "en": "One h1 per page is a solid practice; do not skip levels to change size."
+      },
+      "a11y": {
+        "es": "Los encabezados forman el índice de navegación del lector de pantalla.",
+        "en": "Headings form the screen reader’s navigation outline."
+      },
+      "example": "<h1>Guía de viaje</h1>",
+      "relatedLessonIds": [
+        "m04-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-01"
+      ]
+    },
+    {
+      "id": "element-h2",
+      "kind": "element",
+      "name": "h2",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Encabezado de segundo nivel para secciones dentro del tema principal.",
+        "en": "Second-level heading for sections within the main topic."
+      },
+      "syntax": "<h2>…</h2>",
+      "notes": {
+        "es": "Debe seguir a un h1 y agrupar contenido del mismo nivel.",
+        "en": "It should follow an h1 and group content at the same level."
+      },
+      "a11y": {
+        "es": "Permite saltar entre secciones sin recorrer todo el texto.",
+        "en": "It lets users jump between sections without reading all the text."
+      },
+      "example": "<h2>Qué llevar</h2>",
+      "relatedLessonIds": [
+        "m04-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-02"
+      ]
+    },
+    {
+      "id": "element-h3",
+      "kind": "element",
+      "name": "h3",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Encabezado de tercer nivel para subdivisiones de una sección.",
+        "en": "Third-level heading for subdivisions of a section."
+      },
+      "syntax": "<h3>…</h3>",
+      "notes": {
+        "es": "Usa h3 después de un h2, no para hacer texto más pequeño.",
+        "en": "Use h3 after an h2, not to make text smaller."
+      },
+      "a11y": {
+        "es": "Un nivel correcto mantiene el esquema de la página comprensible.",
+        "en": "A correct level keeps the page outline understandable."
+      },
+      "example": "<h3>Ropa</h3>",
+      "relatedLessonIds": [
+        "m04-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-02"
+      ]
+    },
+    {
+      "id": "element-h4",
+      "kind": "element",
+      "name": "h4",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Encabezado de cuarto nivel para detalles dentro de un h3.",
+        "en": "Fourth-level heading for details inside an h3."
+      },
+      "syntax": "<h4>…</h4>",
+      "notes": {
+        "es": "Reserva los niveles profundos para jerarquías que realmente los necesiten.",
+        "en": "Reserve deep levels for hierarchies that truly need them."
+      },
+      "a11y": {
+        "es": "Evita saltos de nivel que rompan el orden de navegación.",
+        "en": "Avoid level jumps that break the navigation order."
+      },
+      "example": "<h4>Calzado impermeable</h4>",
+      "relatedLessonIds": [
+        "m04-l01"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-h5",
+      "kind": "element",
+      "name": "h5",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Encabezado de quinto nivel para una subdivisión muy específica.",
+        "en": "Fifth-level heading for a very specific subdivision."
+      },
+      "syntax": "<h5>…</h5>",
+      "notes": {
+        "es": "Si necesitas muchos h5, valora dividir el contenido en páginas o secciones.",
+        "en": "If you need many h5 headings, consider splitting the content into pages or sections."
+      },
+      "a11y": {
+        "es": "La profundidad excesiva dificulta la navegación por encabezados.",
+        "en": "Excessive depth makes heading navigation harder."
+      },
+      "example": "<h5>Impermeabilidad</h5>",
+      "relatedLessonIds": [
+        "m04-l01"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-h6",
+      "kind": "element",
+      "name": "h6",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Encabezado de sexto nivel, el más profundo de la jerarquía.",
+        "en": "Sixth-level heading, the deepest level of the outline."
+      },
+      "syntax": "<h6>…</h6>",
+      "notes": {
+        "es": "Úsalo solo cuando la estructura lo exija; no es un estilo de texto pequeño.",
+        "en": "Use it only when the structure requires it; it is not a small-text style."
+      },
+      "a11y": {
+        "es": "Un nivel final claro evita que el lector pierda el contexto.",
+        "en": "A clear final level prevents readers from losing context."
+      },
+      "example": "<h6>Notas del fabricante</h6>",
+      "relatedLessonIds": [
+        "m04-l01"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-p",
+      "kind": "element",
+      "name": "p",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa una unidad de texto en prosa.",
+        "en": "Groups a unit of prose text."
+      },
+      "syntax": "<p>…</p>",
+      "notes": {
+        "es": "No uses p para contenedores; para listas o citas hay elementos propios.",
+        "en": "Do not use p as a container; lists and quotations have their own elements."
+      },
+      "a11y": {
+        "es": "Párrafos claros facilitan la lectura y la ampliación de texto.",
+        "en": "Clear paragraphs make reading and text zoom easier."
+      },
+      "example": "<p>El pan necesita tiempo y calor.</p>",
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-04"
+      ]
+    },
+    {
+      "id": "element-hr",
+      "kind": "element",
+      "name": "hr",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Representa un cambio temático entre bloques de contenido.",
+        "en": "Represents a thematic break between blocks of content."
+      },
+      "syntax": "<hr>",
+      "notes": {
+        "es": "No es una línea decorativa; si solo quieres un borde, usa CSS.",
+        "en": "It is not a decorative line; if you only want a border, use CSS."
+      },
+      "a11y": {
+        "es": "El cambio temático se anuncia; no sustituye a un encabezado.",
+        "en": "The thematic break is announced; it does not replace a heading."
+      },
+      "example": "<p>Antes del cambio.</p>\n<hr>\n<p>Después del cambio.</p>",
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-pre",
+      "kind": "element",
+      "name": "pre",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Conserva espacios y saltos de línea en texto preformateado.",
+        "en": "Preserves spaces and line breaks in preformatted text."
+      },
+      "syntax": "<pre>…</pre>",
+      "notes": {
+        "es": "Se usa con code para bloques de código; evita líneas muy largas.",
+        "en": "Use it with code for code blocks; avoid very long lines."
+      },
+      "a11y": {
+        "es": "El texto preformateado puede requerir desplazamiento; ofrece una alternativa legible.",
+        "en": "Preformatted text may require scrolling; provide a readable alternative."
+      },
+      "example": "<pre>\nNombre    Rol\nAna       Diseño\nLuis      Código\n</pre>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-12"
+      ]
+    },
+    {
+      "id": "element-blockquote",
+      "kind": "element",
+      "name": "blockquote",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Indica una cita extensa de otra fuente.",
+        "en": "Marks a long quotation from another source."
+      },
+      "syntax": "<blockquote>…</blockquote>",
+      "notes": {
+        "es": "cite es informativo y no muestra la fuente; añade un enlace visible si hace falta.",
+        "en": "cite is informative and does not display the source; add a visible link if needed."
+      },
+      "a11y": {
+        "es": "No confíes solo en el estilo visual para señalar una cita.",
+        "en": "Do not rely on visual styling alone to signal a quotation."
+      },
+      "example": "<blockquote cite=\"entrevista.html\">\n  <p>Enseñar es aprender dos veces.</p>\n</blockquote>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-10"
+      ]
+    },
+    {
+      "id": "element-ol",
+      "kind": "element",
+      "name": "ol",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Lista ordenada donde la posición de los elementos importa.",
+        "en": "Ordered list where the position of items matters."
+      },
+      "syntax": "<ol>…</ol>",
+      "notes": {
+        "es": "El orden se ajusta con start y reversed, no escribiendo números a mano.",
+        "en": "Adjust order with start and reversed, not by typing numbers manually."
+      },
+      "a11y": {
+        "es": "Los lectores de pantalla anuncian la posición de cada elemento.",
+        "en": "Screen readers announce the position of each item."
+      },
+      "example": "<ol>\n  <li>Calienta el agua.</li>\n  <li>Añade la pasta.</li>\n</ol>",
+      "relatedLessonIds": [
+        "m05-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-02",
+        "ex-m05-03"
+      ]
+    },
+    {
+      "id": "element-ul",
+      "kind": "element",
+      "name": "ul",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Lista no ordenada de elementos equivalentes.",
+        "en": "Unordered list of equivalent items."
+      },
+      "syntax": "<ul>…</ul>",
+      "notes": {
+        "es": "No la uses para maquetar columnas; su significado es una colección.",
+        "en": "Do not use it to lay out columns; its meaning is a collection."
+      },
+      "a11y": {
+        "es": "Los elementos se anuncian como un grupo con un recuento.",
+        "en": "The items are announced as a group with a count."
+      },
+      "example": "<ul>\n  <li>Harina</li>\n  <li>Agua</li>\n</ul>",
+      "relatedLessonIds": [
+        "m05-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-01"
+      ]
+    },
+    {
+      "id": "element-li",
+      "kind": "element",
+      "name": "li",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento de una lista ol, ul o menu.",
+        "en": "An item in an ol, ul, or menu list."
+      },
+      "syntax": "<li>…</li>",
+      "notes": {
+        "es": "Debe ser hijo directo de la lista; su contenido puede incluir enlaces o párrafos.",
+        "en": "It must be a direct child of the list; its content may include links or paragraphs."
+      },
+      "a11y": {
+        "es": "Una lista bien anidada se recorre con claridad.",
+        "en": "A well-nested list is easy to traverse."
+      },
+      "example": "<ul>\n  <li>Primer paso</li>\n</ul>",
+      "relatedLessonIds": [
+        "m05-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-01"
+      ]
+    },
+    {
+      "id": "element-dl",
+      "kind": "element",
+      "name": "dl",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Lista de descripción formada por términos y definiciones.",
+        "en": "Description list made of terms and definitions."
+      },
+      "syntax": "<dl>…</dl>",
+      "notes": {
+        "es": "Usa dt para el término y dd para la descripción; puede haber varios dd por dt.",
+        "en": "Use dt for the term and dd for the description; a dt may have several dd entries."
+      },
+      "a11y": {
+        "es": "La relación término-definición se anuncia al recorrer la lista.",
+        "en": "The term-definition relationship is announced while traversing the list."
+      },
+      "example": "<dl>\n  <dt>HTML</dt>\n  <dd>Lenguaje de marcado.</dd>\n  <dt>CSS</dt>\n  <dd>Hojas de estilo.</dd>\n</dl>",
+      "relatedLessonIds": [
+        "m05-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-05",
+        "ex-m05-06"
+      ]
+    },
+    {
+      "id": "element-dt",
+      "kind": "element",
+      "name": "dt",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Término que se define en una lista dl.",
+        "en": "Term being defined in a dl list."
+      },
+      "syntax": "<dt>…</dt>",
+      "notes": {
+        "es": "Va seguido de uno o más dd y debe ser breve y reconocible.",
+        "en": "It is followed by one or more dd entries and should be brief and recognizable."
+      },
+      "a11y": {
+        "es": "Un término claro se entiende al escucharlo fuera de la pantalla.",
+        "en": "A clear term makes sense when heard without the screen."
+      },
+      "example": "<dl>\n  <dt>HTML</dt>\n  <dd>Lenguaje de marcado.</dd>\n</dl>",
+      "relatedLessonIds": [
+        "m05-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-06"
+      ]
+    },
+    {
+      "id": "element-dd",
+      "kind": "element",
+      "name": "dd",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Descripción o definición asociada a un dt.",
+        "en": "Description or definition associated with a dt."
+      },
+      "syntax": "<dd>…</dd>",
+      "notes": {
+        "es": "Puede contener párrafos, listas o enlaces.",
+        "en": "It may contain paragraphs, lists, or links."
+      },
+      "a11y": {
+        "es": "Evita descripciones que dependan solo de la posición visual.",
+        "en": "Avoid descriptions that depend only on visual position."
+      },
+      "example": "<dl>\n  <dt>Faro</dt>\n  <dd>Torre alta en la costa.</dd>\n</dl>",
+      "relatedLessonIds": [
+        "m05-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-06"
+      ]
+    },
+    {
+      "id": "element-figure",
+      "kind": "element",
+      "name": "figure",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa una ilustración, tabla o código con su leyenda.",
+        "en": "Groups an illustration, table, or code sample with its caption."
+      },
+      "syntax": "<figure>…</figure>",
+      "notes": {
+        "es": "La leyenda es opcional, pero aporta contexto cuando la figura lo necesita.",
+        "en": "The caption is optional, but it adds context when the figure needs it."
+      },
+      "a11y": {
+        "es": "figcaption se asocia a la figura y evita descripciones sueltas.",
+        "en": "figcaption is associated with the figure and avoids loose descriptions."
+      },
+      "example": "<figure>\n  <img src=\"plano.svg\" alt=\"Plano de la casa\">\n  <figcaption>Planta baja.</figcaption>\n</figure>",
+      "relatedLessonIds": [
+        "m06-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-05"
+      ]
+    },
+    {
+      "id": "element-figcaption",
+      "kind": "element",
+      "name": "figcaption",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Leyenda que describe el contenido de una figure.",
+        "en": "Caption that describes the content of a figure."
+      },
+      "syntax": "<figcaption>…</figcaption>",
+      "notes": {
+        "es": "Debe ser el primer o el último hijo de figure.",
+        "en": "It must be the first or last child of figure."
+      },
+      "a11y": {
+        "es": "Una leyenda clara complementa el texto alternativo de una imagen.",
+        "en": "A clear caption complements an image’s alternative text."
+      },
+      "example": "<figure>\n  <img src=\"plano.svg\" alt=\"Plano de la casa\">\n  <figcaption>Planta baja de la casa.</figcaption>\n</figure>",
+      "relatedLessonIds": [
+        "m06-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-05",
+        "ex-m06-07"
+      ]
+    },
+    {
+      "id": "element-div",
+      "kind": "element",
+      "name": "div",
+      "category": "sections",
+      "status": "current",
+      "purpose": {
+        "es": "Contenedor genérico sin significado semántico para agrupar contenido y aplicar estilos.",
+        "en": "Generic container with no semantic meaning for grouping content and applying styles."
+      },
+      "syntax": "<div>…</div>",
+      "notes": {
+        "es": "Úsalo cuando ningún elemento semántico encaje; no reemplaza a main, nav o article.",
+        "en": "Use it when no semantic element fits; it does not replace main, nav, or article."
+      },
+      "a11y": {
+        "es": "Un div no se anuncia por sí mismo y no aporta estructura a lectores de pantalla.",
+        "en": "A div is not announced by itself and adds no structure for screen readers."
+      },
+      "example": "<div class=\"aviso\">\n  <p>Horario especial.</p>\n</div>",
+      "relatedLessonIds": [
+        "m01-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-a",
+      "kind": "element",
+      "name": "a",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Crea un enlace a otra página, a un recurso o a un fragmento del documento.",
+        "en": "Creates a link to another page, a resource, or a fragment of the document."
+      },
+      "syntax": "<a href=\"destino.html\">…</a>",
+      "notes": {
+        "es": "El texto debe describir el destino; sin href, a no es un enlace.",
+        "en": "The text should describe the destination; without href, a is not a link."
+      },
+      "a11y": {
+        "es": "Enlaces con texto descriptivo y foco visible son esenciales para teclado.",
+        "en": "Links with descriptive text and visible focus are essential for keyboard use."
+      },
+      "example": "<a href=\"recetas.html\">Ver recetas</a>",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-07",
+        "ex-m05-08"
+      ]
+    },
+    {
+      "id": "element-em",
+      "kind": "element",
+      "name": "em",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Marca énfasis que cambia el sentido de la frase.",
+        "en": "Marks stress emphasis that changes the sentence’s meaning."
+      },
+      "syntax": "<em>…</em>",
+      "notes": {
+        "es": "No es solo cursiva; para estilo visual usa CSS.",
+        "en": "It is not just italics; use CSS for visual styling."
+      },
+      "a11y": {
+        "es": "El énfasis se transmite con la entonación del lector de pantalla.",
+        "en": "Emphasis is conveyed through the screen reader’s intonation."
+      },
+      "example": "<p>Llega <em>tarde</em>, no temprano.</p>",
+      "relatedLessonIds": [
+        "m04-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-08"
+      ]
+    },
+    {
+      "id": "element-strong",
+      "kind": "element",
+      "name": "strong",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Indica una importancia fuerte en el contenido.",
+        "en": "Indicates strong importance in the content."
+      },
+      "syntax": "<strong>…</strong>",
+      "notes": {
+        "es": "No equivale a negrita; evita abusar porque diluye la importancia.",
+        "en": "It is not the same as bold; avoid overuse because it dilutes importance."
+      },
+      "a11y": {
+        "es": "El lector de pantalla puede cambiar la entonación para reflejar la importancia.",
+        "en": "The screen reader may change intonation to reflect importance."
+      },
+      "example": "<p><strong>No cierres la puerta.</strong></p>",
+      "relatedLessonIds": [
+        "m04-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-07"
+      ]
+    },
+    {
+      "id": "element-cite",
+      "kind": "element",
+      "name": "cite",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Identifica el título de una obra creativa citada.",
+        "en": "Identifies the title of a cited creative work."
+      },
+      "syntax": "<cite>…</cite>",
+      "notes": {
+        "es": "No marca a la persona autora; para eso usa texto normal o un enlace.",
+        "en": "It does not mark the author; use plain text or a link for that."
+      },
+      "a11y": {
+        "es": "El título de la obra se lee como parte de la frase.",
+        "en": "The work title is read as part of the sentence."
+      },
+      "example": "<p>Como dijo <cite>Ana Ruiz</cite>, conviene probar.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-q",
+      "kind": "element",
+      "name": "q",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Cita corta en línea; el navegador puede añadir comillas.",
+        "en": "Short inline quotation; the browser may add quotation marks."
+      },
+      "syntax": "<q>…</q>",
+      "notes": {
+        "es": "Para citas extensas usa blockquote; cita la fuente con cite o un enlace.",
+        "en": "Use blockquote for long quotations; cite the source with cite or a link."
+      },
+      "a11y": {
+        "es": "Las comillas automáticas no deben ser la única señal de que es una cita.",
+        "en": "Automatic quotation marks should not be the only signal that it is a quotation."
+      },
+      "example": "<p>Ella dijo: <q>Vamos por partes</q>.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-abbr",
+      "kind": "element",
+      "name": "abbr",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Marca una abreviatura o sigla y puede expandirla con title.",
+        "en": "Marks an abbreviation or acronym and may expand it with title."
+      },
+      "syntax": "<abbr title=\"…\">…</abbr>",
+      "notes": {
+        "es": "La primera aparición puede incluir la forma completa; no abuses de title.",
+        "en": "The first occurrence may include the full form; do not overuse title."
+      },
+      "a11y": {
+        "es": "Un title no siempre se anuncia; escribe la expansión en el texto cuando sea necesaria.",
+        "en": "A title is not always announced; write the expansion in the text when it is necessary."
+      },
+      "example": "<p>Usamos <abbr title=\"HyperText Markup Language\">HTML</abbr> a diario.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-code",
+      "kind": "element",
+      "name": "code",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Representa un fragmento de código informático.",
+        "en": "Represents a fragment of computer code."
+      },
+      "syntax": "<code>…</code>",
+      "notes": {
+        "es": "Combínalo con pre para bloques; para teclas usa kbd.",
+        "en": "Combine it with pre for blocks; use kbd for keys."
+      },
+      "a11y": {
+        "es": "El código se lee carácter a carácter; mantén los ejemplos cortos.",
+        "en": "Code is read character by character; keep examples short."
+      },
+      "example": "<p>La etiqueta <code>a</code> crea un enlace.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-11"
+      ]
+    },
+    {
+      "id": "element-kbd",
+      "kind": "element",
+      "name": "kbd",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Representa entrada de teclado del usuario.",
+        "en": "Represents user keyboard input."
+      },
+      "syntax": "<kbd>…</kbd>",
+      "notes": {
+        "es": "Puede anidarse en kbd para combinaciones; no es para todo texto monoespaciado.",
+        "en": "It may be nested in kbd for key combinations; it is not for all monospaced text."
+      },
+      "a11y": {
+        "es": "Indica las teclas de forma explícita para quienes no usan ratón.",
+        "en": "State keys explicitly for people who do not use a mouse."
+      },
+      "example": "<p>Pulsa <kbd>Ctrl</kbd> + <kbd>S</kbd> para guardar.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-mark",
+      "kind": "element",
+      "name": "mark",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Resalta texto relevante en el contexto actual, como una búsqueda.",
+        "en": "Highlights text relevant in the current context, such as a search match."
+      },
+      "syntax": "<mark>…</mark>",
+      "notes": {
+        "es": "No es para decorar; el resaltado debe tener un motivo.",
+        "en": "It is not decorative; the highlight should have a reason."
+      },
+      "a11y": {
+        "es": "No dependas solo del color; añade una explicación si el resaltado cambia el significado.",
+        "en": "Do not rely on color alone; add an explanation if the highlight changes meaning."
+      },
+      "example": "<p>La fecha <mark>12 de mayo</mark> está confirmada.</p>",
+      "relatedLessonIds": [
+        "m04-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-time",
+      "kind": "element",
+      "name": "time",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Representa una fecha u hora legible por máquinas.",
+        "en": "Represents a machine-readable date or time."
+      },
+      "syntax": "<time datetime=\"2026-05-12\">…</time>",
+      "notes": {
+        "es": "datetime usa un formato de fecha válido; el texto visible puede ser natural.",
+        "en": "datetime uses a valid date format; the visible text may be natural."
+      },
+      "a11y": {
+        "es": "El formato legible evita depender de la interpretación visual.",
+        "en": "The readable format avoids relying on visual interpretation."
+      },
+      "example": "<p>La charla es el <time datetime=\"2026-05-12\">12 de mayo</time>.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-span",
+      "kind": "element",
+      "name": "span",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Contenedor en línea genérico para aplicar estilos o atributos a una parte del texto.",
+        "en": "Generic inline container for styling or adding attributes to part of the text."
+      },
+      "syntax": "<span>…</span>",
+      "notes": {
+        "es": "No aporta semántica; si existe un elemento adecuado, úsalo.",
+        "en": "It adds no semantics; if a suitable element exists, use it."
+      },
+      "a11y": {
+        "es": "Un span no se anuncia; el texto sigue su curso normal.",
+        "en": "A span is not announced; the text keeps its normal flow."
+      },
+      "example": "<p>Color <span class=\"rojo\">rojo</span> para el aviso.</p>",
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-br",
+      "kind": "element",
+      "name": "br",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Introduce un salto de línea dentro de un mismo bloque de texto.",
+        "en": "Introduces a line break within the same block of text."
+      },
+      "syntax": "<br>",
+      "notes": {
+        "es": "No lo uses para crear párrafos; para eso usa p.",
+        "en": "Do not use it to create paragraphs; use p for that."
+      },
+      "a11y": {
+        "es": "Los saltos múltiples pueden desorientar; reserva br para poesía, direcciones o líneas cortas.",
+        "en": "Multiple breaks can disorient; reserve br for poetry, addresses, or short lines."
+      },
+      "example": "<p>Ana Ruiz<br>Plaza Mayor 3</p>",
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-05"
+      ]
+    },
+    {
+      "id": "element-sub",
+      "kind": "element",
+      "name": "sub",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Muestra texto en subíndice, como fórmulas químicas.",
+        "en": "Displays subscript text, such as chemical formulas."
+      },
+      "syntax": "<sub>…</sub>",
+      "notes": {
+        "es": "No es para bajar texto por estética.",
+        "en": "It is not for lowering text for visual effect."
+      },
+      "a11y": {
+        "es": "Los subíndices pueden leerse mal; explica la fórmula en palabras si es clave.",
+        "en": "Subscripts may be misread; explain the formula in words if it is important."
+      },
+      "example": "<p>El agua es H<sub>2</sub>O.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-sup",
+      "kind": "element",
+      "name": "sup",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Muestra texto en superíndice, como exponentes o marcas de notas.",
+        "en": "Displays superscript text, such as exponents or note markers."
+      },
+      "syntax": "<sup>…</sup>",
+      "notes": {
+        "es": "Para notas al pie, enlaza la marca con su nota.",
+        "en": "For footnotes, link the marker to its note."
+      },
+      "a11y": {
+        "es": "Asegúrate de que el superíndice no sea el único indicador de una nota.",
+        "en": "Make sure the superscript is not the only indicator of a note."
+      },
+      "example": "<p>El área es 5 m<sup>2</sup>.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-ins",
+      "kind": "element",
+      "name": "ins",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Marca contenido insertado en una edición.",
+        "en": "Marks content inserted in an edit."
+      },
+      "syntax": "<ins>…</ins>",
+      "notes": {
+        "es": "Puede incluir datetime y cite; no es un simple subrayado.",
+        "en": "It may include datetime and cite; it is not a simple underline."
+      },
+      "a11y": {
+        "es": "El cambio se anuncia como inserción; no uses solo color verde.",
+        "en": "The change is announced as an insertion; do not use green alone."
+      },
+      "example": "<p>El taller cuesta <ins>20</ins> euros.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-del",
+      "kind": "element",
+      "name": "del",
+      "category": "text",
+      "status": "current",
+      "purpose": {
+        "es": "Marca contenido eliminado en una edición.",
+        "en": "Marks content removed in an edit."
+      },
+      "syntax": "<del>…</del>",
+      "notes": {
+        "es": "Puede incluir datetime y cite; suele acompañarse de ins para mostrar el cambio.",
+        "en": "It may include datetime and cite; it often accompanies ins to show the change."
+      },
+      "a11y": {
+        "es": "El texto eliminado debe seguir siendo legible y anunciarse como tal.",
+        "en": "Removed text should remain readable and be announced as removed."
+      },
+      "example": "<p>El taller cuesta <del>30</del> euros.</p>",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-img",
+      "kind": "element",
+      "name": "img",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Incrusta una imagen y requiere un texto alternativo adecuado.",
+        "en": "Embeds an image and requires appropriate alternative text."
+      },
+      "syntax": "<img src=\"imagen.jpg\" alt=\"descripción\">",
+      "notes": {
+        "es": "Usa alt vacío si es decorativa; width y height ayudan a reservar espacio.",
+        "en": "Use an empty alt if it is decorative; width and height help reserve space."
+      },
+      "a11y": {
+        "es": "El alt describe la función o el contenido; no empieces con “imagen de”.",
+        "en": "Alt describes the function or content; do not start with “image of”."
+      },
+      "example": "<img src=\"retrato.svg\" alt=\"Retrato de Ana sonriendo\" width=\"320\" height=\"240\">",
+      "relatedLessonIds": [
+        "m06-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-01",
+        "ex-m06-03"
+      ]
+    },
+    {
+      "id": "element-picture",
+      "kind": "element",
+      "name": "picture",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Ofrece varias fuentes de imagen para arte dirigido o formatos modernos.",
+        "en": "Offers multiple image sources for art direction or modern formats."
+      },
+      "syntax": "<picture>…</picture>",
+      "notes": {
+        "es": "Incluye siempre un img de reserva; source usa media, type o srcset.",
+        "en": "Always include a fallback img; source uses media, type, or srcset."
+      },
+      "a11y": {
+        "es": "El alt del img de reserva es el que reciben las tecnologías de asistencia.",
+        "en": "The fallback img’s alt is what assistive technology receives."
+      },
+      "example": "<picture>\n  <source srcset=\"foto.avif\" type=\"image/avif\">\n  <img src=\"foto.jpg\" alt=\"Puente sobre el río\">\n</picture>",
+      "relatedLessonIds": [
+        "m06-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-06"
+      ]
+    },
+    {
+      "id": "element-source",
+      "kind": "element",
+      "name": "source",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Declara una fuente alternativa para picture, video o audio.",
+        "en": "Declares an alternative source for picture, video, or audio."
+      },
+      "syntax": "<source src=\"…\" type=\"…\">",
+      "notes": {
+        "es": "El navegador elige la primera fuente compatible; el orden importa.",
+        "en": "The browser picks the first supported source; order matters."
+      },
+      "a11y": {
+        "es": "Ofrece alternativas comprensibles; una fuente que falla no debe dejar la página vacía.",
+        "en": "Provide understandable alternatives; a failed source should not leave the page empty."
+      },
+      "example": "<video controls>\n  <source src=\"charla.webm\" type=\"video/webm\">\n  <source src=\"charla.mp4\" type=\"video/mp4\">\n</video>",
+      "relatedLessonIds": [
+        "m06-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-06"
+      ]
+    },
+    {
+      "id": "element-iframe",
+      "kind": "element",
+      "name": "iframe",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Incrusta otro documento HTML dentro de la página.",
+        "en": "Embeds another HTML document inside the page."
+      },
+      "syntax": "<iframe src=\"documento.html\" title=\"…\"></iframe>",
+      "notes": {
+        "es": "Usa title para describir el contenido y evita iframes innecesarios.",
+        "en": "Use title to describe the content and avoid unnecessary iframes."
+      },
+      "a11y": {
+        "es": "El title del iframe es el nombre accesible del marco.",
+        "en": "The iframe’s title is the frame’s accessible name."
+      },
+      "example": "<iframe src=\"mapa.html\" title=\"Mapa del barrio\"></iframe>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-video",
+      "kind": "element",
+      "name": "video",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Incrusta un vídeo con controles opcionales y fuentes alternativas.",
+        "en": "Embeds a video with optional controls and alternative sources."
+      },
+      "syntax": "<video controls>…</video>",
+      "notes": {
+        "es": "Incluye source y texto de reserva; controls es imprescindible si no hay controles propios.",
+        "en": "Include source elements and fallback text; controls is essential without custom controls."
+      },
+      "a11y": {
+        "es": "Los vídeos necesitan subtítulos o transcripción cuando transmiten información.",
+        "en": "Videos need captions or a transcript when they convey information."
+      },
+      "example": "<video controls width=\"480\">\n  <source src=\"charla.mp4\" type=\"video/mp4\">\n  Tu navegador no puede reproducir este vídeo.\n</video>",
+      "relatedLessonIds": [
+        "m06-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-audio",
+      "kind": "element",
+      "name": "audio",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Incrusta audio con controles y fuentes alternativas.",
+        "en": "Embeds audio with controls and alternative sources."
+      },
+      "syntax": "<audio controls>…</audio>",
+      "notes": {
+        "es": "Sin controls el audio no se puede reproducir de forma estándar.",
+        "en": "Without controls, audio cannot be played in the standard way."
+      },
+      "a11y": {
+        "es": "Acompaña el audio con transcripción si su contenido es relevante.",
+        "en": "Provide a transcript when the audio content matters."
+      },
+      "example": "<audio controls>\n  <source src=\"entrevista.mp3\" type=\"audio/mpeg\">\n  Tu navegador no puede reproducir este audio.\n</audio>",
+      "relatedLessonIds": [
+        "m06-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-table",
+      "kind": "element",
+      "name": "table",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Organiza datos en filas y columnas.",
+        "en": "Organizes data into rows and columns."
+      },
+      "syntax": "<table>…</table>",
+      "notes": {
+        "es": "No la uses para maquetar; añade caption y encabezados con scope.",
+        "en": "Do not use it for layout; add a caption and headings with scope."
+      },
+      "a11y": {
+        "es": "Una tabla de datos con encabezados correctos se navega por celdas.",
+        "en": "A data table with correct headings can be navigated by cell."
+      },
+      "example": "<table>\n  <caption>Horario</caption>\n  <tr><th scope=\"col\">Día</th><th scope=\"col\">Hora</th></tr>\n  <tr><td>Lunes</td><td>10:00</td></tr>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-caption",
+      "kind": "element",
+      "name": "caption",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Título o descripción breve de una tabla.",
+        "en": "Title or brief description of a table."
+      },
+      "syntax": "<caption>…</caption>",
+      "notes": {
+        "es": "Debe ser el primer hijo de table y ayuda a entender el conjunto.",
+        "en": "It must be the first child of table and helps understand the whole."
+      },
+      "a11y": {
+        "es": "El caption se anuncia al entrar en la tabla.",
+        "en": "The caption is announced when entering the table."
+      },
+      "example": "<table>\n  <caption>Horario semanal</caption>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-thead",
+      "kind": "element",
+      "name": "thead",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa las filas de encabezado de una tabla.",
+        "en": "Groups a table’s header rows."
+      },
+      "syntax": "<thead>…</thead>",
+      "notes": {
+        "es": "No sustituye a los th; puede repetirse visualmente al imprimir.",
+        "en": "It does not replace th elements; it may repeat visually when printing."
+      },
+      "a11y": {
+        "es": "Los encabezados de columna se anuncian con cada celda.",
+        "en": "Column headers are announced with each cell."
+      },
+      "example": "<table>\n  <thead>\n    <tr><th scope=\"col\">Día</th><th scope=\"col\">Hora</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Lunes</td><td>10:00</td></tr>\n  </tbody>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-tbody",
+      "kind": "element",
+      "name": "tbody",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa las filas de datos del cuerpo de la tabla.",
+        "en": "Groups the data rows in a table body."
+      },
+      "syntax": "<tbody>…</tbody>",
+      "notes": {
+        "es": "Puede haber varios tbody; el navegador lo crea si se omite.",
+        "en": "There may be several tbody elements; the browser creates one if omitted."
+      },
+      "a11y": {
+        "es": "Separar encabezado y cuerpo facilita recorrer los datos.",
+        "en": "Separating header and body makes data easier to traverse."
+      },
+      "example": "<table>\n  <tbody>\n    <tr><td>Lunes</td><td>10:00</td></tr>\n  </tbody>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-tfoot",
+      "kind": "element",
+      "name": "tfoot",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa filas de resumen o pie de tabla.",
+        "en": "Groups summary or footer rows in a table."
+      },
+      "syntax": "<tfoot>…</tfoot>",
+      "notes": {
+        "es": "Debe ir después de tbody en el marcado, aunque se muestre al final.",
+        "en": "It must follow tbody in the markup, even though it displays at the end."
+      },
+      "a11y": {
+        "es": "Los totales deben repetir el contexto de las columnas.",
+        "en": "Totals should repeat the column context."
+      },
+      "example": "<table>\n  <tfoot>\n    <tr><td>Total</td><td>3 h</td></tr>\n  </tfoot>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-tr",
+      "kind": "element",
+      "name": "tr",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Fila de celdas en una tabla.",
+        "en": "A row of cells in a table."
+      },
+      "syntax": "<tr>…</tr>",
+      "notes": {
+        "es": "Contiene th o td; no debe contener texto suelto.",
+        "en": "It contains th or td elements; it should not contain loose text."
+      },
+      "a11y": {
+        "es": "Cada fila debe mantener el mismo número de columnas que su encabezado.",
+        "en": "Each row should keep the same number of columns as its header."
+      },
+      "example": "<table>\n  <tr><td>Lunes</td><td>10:00</td></tr>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-th",
+      "kind": "element",
+      "name": "th",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Celda de encabezado que describe una fila o columna.",
+        "en": "Header cell that describes a row or column."
+      },
+      "syntax": "<th scope=\"col\">…</th>",
+      "notes": {
+        "es": "Usa scope=col o scope=row; no lo uses solo para poner negrita.",
+        "en": "Use scope=col or scope=row; do not use it only to make text bold."
+      },
+      "a11y": {
+        "es": "Los th con scope permiten anunciar la relación entre celda y encabezado.",
+        "en": "th elements with scope let software announce the cell-header relationship."
+      },
+      "example": "<table>\n  <tr><th scope=\"col\">Día</th></tr>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-td",
+      "kind": "element",
+      "name": "td",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Celda de datos de una tabla.",
+        "en": "Data cell in a table."
+      },
+      "syntax": "<td>…</td>",
+      "notes": {
+        "es": "Puede usar colspan y rowspan; no la uses como contenedor de diseño.",
+        "en": "It may use colspan and rowspan; do not use it as a layout container."
+      },
+      "a11y": {
+        "es": "Evita celdas vacías sin explicación; usa texto o encabezados claros.",
+        "en": "Avoid unexplained empty cells; use text or clear headers."
+      },
+      "example": "<table>\n  <tr><td>Lunes</td></tr>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-form",
+      "kind": "element",
+      "name": "form",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa controles que se envían juntos al servidor.",
+        "en": "Groups controls that are submitted together to a server."
+      },
+      "syntax": "<form action=\"…\" method=\"…\">…</form>",
+      "notes": {
+        "es": "Define action y method; no anides formularios.",
+        "en": "Define action and method; do not nest forms."
+      },
+      "a11y": {
+        "es": "Asocia cada control con una label y agrupa campos relacionados con fieldset.",
+        "en": "Associate each control with a label and group related fields with fieldset."
+      },
+      "example": "<form action=\"enviar.php\" method=\"post\">\n  <label for=\"correo\">Correo</label>\n  <input id=\"correo\" name=\"correo\" type=\"email\" required>\n  <button type=\"submit\">Enviar</button>\n</form>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-label",
+      "kind": "element",
+      "name": "label",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Etiqueta visible asociada a un control de formulario.",
+        "en": "Visible label associated with a form control."
+      },
+      "syntax": "<label for=\"control\">…</label>",
+      "notes": {
+        "es": "Usa for con el id del control o anida el control dentro.",
+        "en": "Use for with the control’s id or nest the control inside."
+      },
+      "a11y": {
+        "es": "Al pulsar la etiqueta se enfoca el control; es clave para móvil y lectores.",
+        "en": "Pressing the label focuses the control; this is key on mobile and for screen readers."
+      },
+      "example": "<label for=\"nombre\">Nombre</label>\n<input id=\"nombre\" name=\"nombre\" type=\"text\">",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-input",
+      "kind": "element",
+      "name": "input",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Control de formulario para texto, correo, casillas, fechas y más.",
+        "en": "Form control for text, email, checkboxes, dates, and more."
+      },
+      "syntax": "<input type=\"…\" name=\"…\">",
+      "notes": {
+        "es": "El type adecuado aporta validación y teclado móvil; añade name si el dato debe enviarse.",
+        "en": "The right type adds validation and a mobile keyboard; add name if the data must be submitted."
+      },
+      "a11y": {
+        "es": "La label debe indicar qué se espera, no solo el formato.",
+        "en": "The label should state what is expected, not just the format."
+      },
+      "example": "<input id=\"correo\" name=\"correo\" type=\"email\" autocomplete=\"email\" required>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-button",
+      "kind": "element",
+      "name": "button",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Botón para enviar, restablecer o ejecutar una acción.",
+        "en": "Button for submitting, resetting, or performing an action."
+      },
+      "syntax": "<button type=\"…\">…</button>",
+      "notes": {
+        "es": "Especifica type=button si no envía el formulario; puede contener texto e iconos.",
+        "en": "Set type=button when it does not submit; it may contain text and icons."
+      },
+      "a11y": {
+        "es": "Usa texto visible; un icono sin nombre accesible no basta.",
+        "en": "Use visible text; an icon without an accessible name is not enough."
+      },
+      "example": "<button type=\"submit\">Guardar cambios</button>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-select",
+      "kind": "element",
+      "name": "select",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Lista desplegable de opciones.",
+        "en": "Drop-down list of options."
+      },
+      "syntax": "<select name=\"…\">…</select>",
+      "notes": {
+        "es": "Para listas muy largas o con búsqueda, valora otros controles; usa label.",
+        "en": "For very long or searchable lists, consider other controls; use label."
+      },
+      "a11y": {
+        "es": "El teclado permite elegir opciones; verifica que sea usable sin ratón.",
+        "en": "The keyboard can select options; verify it works without a mouse."
+      },
+      "example": "<label for=\"tema\">Tema</label>\n<select id=\"tema\" name=\"tema\">\n  <option value=\"html\">HTML</option>\n  <option value=\"css\">CSS</option>\n</select>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-datalist",
+      "kind": "element",
+      "name": "datalist",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Proporciona sugerencias a un input sin limitar sus valores.",
+        "en": "Provides suggestions to an input without restricting its values."
+      },
+      "syntax": "<datalist id=\"…\">…</datalist>",
+      "notes": {
+        "es": "Se vincula con el atributo list del input; no es un select.",
+        "en": "It is linked with the input’s list attribute; it is not a select."
+      },
+      "a11y": {
+        "es": "Las sugerencias deben ser opcionales y comprensibles.",
+        "en": "Suggestions should be optional and understandable."
+      },
+      "example": "<label for=\"ciudad\">Ciudad</label>\n<input id=\"ciudad\" name=\"ciudad\" list=\"ciudades\">\n<datalist id=\"ciudades\">\n  <option value=\"Madrid\"></option>\n  <option value=\"Lima\"></option>\n</datalist>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-option",
+      "kind": "element",
+      "name": "option",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Opción dentro de select, datalist u optgroup.",
+        "en": "Option inside select, datalist, or optgroup."
+      },
+      "syntax": "<option value=\"…\">…</option>",
+      "notes": {
+        "es": "value se envía; el texto visible puede ser más descriptivo.",
+        "en": "value is submitted; the visible text can be more descriptive."
+      },
+      "a11y": {
+        "es": "No uses solo el color o el orden para transmitir el significado de una opción.",
+        "en": "Do not use color or order alone to convey an option’s meaning."
+      },
+      "example": "<select name=\"tema\">\n  <option value=\"html\">HTML</option>\n</select>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-textarea",
+      "kind": "element",
+      "name": "textarea",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Campo de texto multilínea.",
+        "en": "Multi-line text field."
+      },
+      "syntax": "<textarea rows=\"4\">…</textarea>",
+      "notes": {
+        "es": "El contenido inicial va entre etiquetas; rows y cols son pistas de tamaño.",
+        "en": "Initial content goes between the tags; rows and cols are size hints."
+      },
+      "a11y": {
+        "es": "Su label debe explicar qué escribir y si hay límite.",
+        "en": "Its label should explain what to write and whether there is a limit."
+      },
+      "example": "<label for=\"mensaje\">Mensaje</label>\n<textarea id=\"mensaje\" name=\"mensaje\" rows=\"4\"></textarea>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-fieldset",
+      "kind": "element",
+      "name": "fieldset",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Agrupa controles relacionados y permite deshabilitarlos juntos.",
+        "en": "Groups related controls and lets them be disabled together."
+      },
+      "syntax": "<fieldset>…</fieldset>",
+      "notes": {
+        "es": "Combínalo con legend para dar nombre al grupo.",
+        "en": "Combine it with legend to name the group."
+      },
+      "a11y": {
+        "es": "El legend se anuncia como contexto de cada control del grupo.",
+        "en": "The legend is announced as context for each control in the group."
+      },
+      "example": "<fieldset>\n  <legend>Contacto</legend>\n  <label for=\"correo\">Correo</label>\n  <input id=\"correo\" name=\"correo\" type=\"email\">\n</fieldset>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-legend",
+      "kind": "element",
+      "name": "legend",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Título de un grupo de controles dentro de fieldset.",
+        "en": "Title of a group of controls inside fieldset."
+      },
+      "syntax": "<legend>…</legend>",
+      "notes": {
+        "es": "Debe ser el primer hijo de fieldset y describir el grupo.",
+        "en": "It must be the first child of fieldset and describe the group."
+      },
+      "a11y": {
+        "es": "Sin legend, el grupo pierde contexto para lectores de pantalla.",
+        "en": "Without a legend, the group loses context for screen readers."
+      },
+      "example": "<fieldset>\n  <legend>Datos de contacto</legend>\n</fieldset>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-details",
+      "kind": "element",
+      "name": "details",
+      "category": "interactive",
+      "status": "current",
+      "purpose": {
+        "es": "Crea un bloque plegable que el usuario puede abrir o cerrar.",
+        "en": "Creates a collapsible block the user can open or close."
+      },
+      "syntax": "<details>…</details>",
+      "notes": {
+        "es": "summary es el disparador visible; open lo muestra abierto al cargar.",
+        "en": "summary is the visible trigger; open shows it expanded on load."
+      },
+      "a11y": {
+        "es": "El estado abierto o cerrado se anuncia; el summary debe describir el contenido.",
+        "en": "The open or closed state is announced; the summary should describe the content."
+      },
+      "example": "<details>\n  <summary>Envío y devoluciones</summary>\n  <p>Los envíos tardan de 2 a 4 días.</p>\n</details>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-summary",
+      "kind": "element",
+      "name": "summary",
+      "category": "interactive",
+      "status": "current",
+      "purpose": {
+        "es": "Resumen o título visible de un details.",
+        "en": "Visible summary or title of a details element."
+      },
+      "syntax": "<summary>…</summary>",
+      "notes": {
+        "es": "Debe ser el primer hijo de details; suele incluir texto, no solo un icono.",
+        "en": "It must be the first child of details; usually include text, not just an icon."
+      },
+      "a11y": {
+        "es": "Es el control de teclado para abrir y cerrar el bloque.",
+        "en": "It is the keyboard control for opening and closing the block."
+      },
+      "example": "<details>\n  <summary>Métodos de pago</summary>\n</details>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-script",
+      "kind": "element",
+      "name": "script",
+      "category": "scripting",
+      "status": "current",
+      "purpose": {
+        "es": "Incrusta o enlaza código JavaScript.",
+        "en": "Embeds or links JavaScript code."
+      },
+      "syntax": "<script src=\"app.js\"></script>",
+      "notes": {
+        "es": "Prefiere archivos locales con defer; no uses scripts remotos en este curso.",
+        "en": "Prefer local files with defer; do not use remote scripts in this course."
+      },
+      "a11y": {
+        "es": "El contenido esencial debe funcionar sin depender de JavaScript.",
+        "en": "Essential content should work without relying on JavaScript."
+      },
+      "example": "<script src=\"app.js\" defer></script>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-noscript",
+      "kind": "element",
+      "name": "noscript",
+      "category": "scripting",
+      "status": "current",
+      "purpose": {
+        "es": "Muestra contenido alternativo cuando JavaScript está desactivado.",
+        "en": "Shows alternative content when JavaScript is disabled."
+      },
+      "syntax": "<noscript>…</noscript>",
+      "notes": {
+        "es": "No sustituye a una página funcional sin scripts; úsalo para avisos.",
+        "en": "It does not replace a page that works without scripts; use it for notices."
+      },
+      "a11y": {
+        "es": "El aviso debe explicar qué falta y cómo continuar.",
+        "en": "The notice should explain what is missing and how to continue."
+      },
+      "example": "<noscript>\n  <p>Activa JavaScript para usar el formulario.</p>\n</noscript>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-template",
+      "kind": "element",
+      "name": "template",
+      "category": "scripting",
+      "status": "current",
+      "purpose": {
+        "es": "Guarda fragmentos HTML inertes para clonarlos con JavaScript.",
+        "en": "Stores inert HTML fragments for cloning with JavaScript."
+      },
+      "syntax": "<template>…</template>",
+      "notes": {
+        "es": "Su contenido no se renderiza ni se carga hasta usarlo; útil para filas o tarjetas.",
+        "en": "Its content is not rendered or loaded until used; useful for rows or cards."
+      },
+      "a11y": {
+        "es": "Al insertar el contenido, mantén la semántica y las etiquetas accesibles.",
+        "en": "When inserting the content, preserve semantics and accessible labels."
+      },
+      "example": "<template id=\"tarjeta\">\n  <article><h2>Título</h2></article>\n</template>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "element-font",
+      "kind": "element",
+      "name": "font",
+      "category": "obsolete",
+      "status": "obsolete",
+      "purpose": {
+        "es": "Aplicaba color, tamaño y tipo de letra sin CSS.",
+        "en": "Applied color, size, and typeface without CSS."
+      },
+      "syntax": "<font color=\"…\">…</font>",
+      "notes": {
+        "es": "Obsoleto: usa CSS (color, font-size, font-family) en una hoja de estilos.",
+        "en": "Obsolete: use CSS (color, font-size, font-family) in a stylesheet."
+      },
+      "a11y": {
+        "es": "Los estilos deben respetar el contraste y el tamaño de texto ajustable.",
+        "en": "Styles must respect contrast and adjustable text size."
+      },
+      "example": "<font color=\"red\">Texto destacado</font>",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-11"
+      ]
+    },
+    {
+      "id": "element-center",
+      "kind": "element",
+      "name": "center",
+      "category": "obsolete",
+      "status": "obsolete",
+      "purpose": {
+        "es": "Centraba contenido horizontalmente.",
+        "en": "Centered content horizontally."
+      },
+      "syntax": "<center>…</center>",
+      "notes": {
+        "es": "Obsoleto: usa CSS como text-align: center o margin: auto según el caso.",
+        "en": "Obsolete: use CSS such as text-align: center or margin: auto as appropriate."
+      },
+      "a11y": {
+        "es": "Centrar no debe ocultar la estructura ni el orden de lectura.",
+        "en": "Centering should not hide structure or reading order."
+      },
+      "example": "<center>Texto centrado</center>",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-11"
+      ]
+    },
+    {
+      "id": "element-marquee",
+      "kind": "element",
+      "name": "marquee",
+      "category": "obsolete",
+      "status": "obsolete",
+      "purpose": {
+        "es": "Desplazaba texto o imágenes de forma automática.",
+        "en": "Scrolled text or images automatically."
+      },
+      "syntax": "<marquee>…</marquee>",
+      "notes": {
+        "es": "Obsoleto: usa CSS animation solo si es necesario y respeta prefers-reduced-motion.",
+        "en": "Obsolete: use CSS animation only if necessary and respect prefers-reduced-motion."
+      },
+      "a11y": {
+        "es": "El movimiento automático puede causar mareo; evítalo o permite pausarlo.",
+        "en": "Automatic motion can cause dizziness; avoid it or allow pausing."
+      },
+      "example": "<marquee>Oferta de la semana</marquee>",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-11"
+      ]
+    },
+    {
+      "id": "element-big",
+      "kind": "element",
+      "name": "big",
+      "category": "obsolete",
+      "status": "obsolete",
+      "purpose": {
+        "es": "Aumentaba el tamaño del texto.",
+        "en": "Increased text size."
+      },
+      "syntax": "<big>…</big>",
+      "notes": {
+        "es": "Obsoleto: usa strong para importancia o CSS font-size para tamaño.",
+        "en": "Obsolete: use strong for importance or CSS font-size for size."
+      },
+      "a11y": {
+        "es": "No uses el tamaño como única señal de importancia.",
+        "en": "Do not use size as the only signal of importance."
+      },
+      "example": "<big>Importante</big>",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-11"
+      ]
+    },
+    {
+      "id": "element-strike",
+      "kind": "element",
+      "name": "strike",
+      "category": "obsolete",
+      "status": "obsolete",
+      "purpose": {
+        "es": "Mostraba texto tachado.",
+        "en": "Displayed struck-through text."
+      },
+      "syntax": "<strike>…</strike>",
+      "notes": {
+        "es": "Obsoleto: usa del para contenido eliminado o s para contenido ya no exacto.",
+        "en": "Obsolete: use del for removed content or s for content no longer accurate."
+      },
+      "a11y": {
+        "es": "El tachado debe tener un significado claro, no solo visual.",
+        "en": "Strikethrough should have a clear meaning, not just a visual one."
+      },
+      "example": "<strike>Precio antiguo</strike>",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-11"
+      ]
+    },
+    {
+      "id": "element-acronym",
+      "kind": "element",
+      "name": "acronym",
+      "category": "obsolete",
+      "status": "obsolete",
+      "purpose": {
+        "es": "Marcaba siglas y podía mostrar su expansión.",
+        "en": "Marked acronyms and could show their expansion."
+      },
+      "syntax": "<acronym title=\"…\">…</acronym>",
+      "notes": {
+        "es": "Obsoleto: usa abbr con title o escribe la forma completa.",
+        "en": "Obsolete: use abbr with title or write the full form."
+      },
+      "a11y": {
+        "es": "La expansión debe estar disponible sin depender de hover.",
+        "en": "The expansion should be available without relying on hover."
+      },
+      "example": "<acronym title=\"HyperText Markup Language\">HTML</acronym>",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-11"
+      ]
+    },
+    {
+      "id": "attribute-id",
+      "kind": "attribute",
+      "name": "id",
+      "category": "global",
+      "status": "current",
+      "purpose": {
+        "es": "Identificador único dentro del documento para enlazar, etiquetar o seleccionar.",
+        "en": "Unique identifier within the document for linking, labelling, or selecting."
+      },
+      "syntax": "id=\"nombre-unico\"",
+      "notes": {
+        "es": "No se repite; evita empezar con números si lo usarás en selectores CSS.",
+        "en": "It must not repeat; avoid starting with a digit if you will use it in CSS selectors."
+      },
+      "a11y": {
+        "es": "Permite que label, aria-labelledby y los enlaces apunten a un elemento concreto.",
+        "en": "It lets label, aria-labelledby, and links target a specific element."
+      },
+      "example": "<h2 id=\"contacto\">Contacto</h2>",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-04"
+      ]
+    },
+    {
+      "id": "attribute-class",
+      "kind": "attribute",
+      "name": "class",
+      "category": "global",
+      "status": "current",
+      "purpose": {
+        "es": "Etiqueta reutilizable para agrupar elementos y aplicar estilos.",
+        "en": "Reusable label for grouping elements and applying styles."
+      },
+      "syntax": "class=\"aviso destacado\"",
+      "notes": {
+        "es": "Puede haber varias clases separadas por espacios; no identifica de forma única.",
+        "en": "Several space-separated classes are allowed; it does not identify uniquely."
+      },
+      "a11y": {
+        "es": "No sustituye a la semántica; un lector de pantalla no anuncia clases.",
+        "en": "It does not replace semantics; screen readers do not announce classes."
+      },
+      "example": "<p class=\"aviso\">Horario especial.</p>",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-04"
+      ]
+    },
+    {
+      "id": "attribute-lang",
+      "kind": "attribute",
+      "name": "lang",
+      "category": "global",
+      "status": "current",
+      "purpose": {
+        "es": "Declara el idioma del contenido para pronunciación, guiones y traducción.",
+        "en": "Declares the content language for pronunciation, hyphenation, and translation."
+      },
+      "syntax": "lang=\"es\"",
+      "notes": {
+        "es": "Usa etiquetas de idioma válidas; en html indica el idioma principal y puede cambiarse en fragmentos.",
+        "en": "Use valid language tags; on html it sets the main language and can change on fragments."
+      },
+      "a11y": {
+        "es": "Los lectores de pantalla eligen la voz y la pronunciación correctas.",
+        "en": "Screen readers choose the right voice and pronunciation."
+      },
+      "example": "<p lang=\"en\">This paragraph is in English.</p>",
+      "relatedLessonIds": [
+        "m02-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-07",
+        "ex-m02-09"
+      ]
+    },
+    {
+      "id": "attribute-dir",
+      "kind": "attribute",
+      "name": "dir",
+      "category": "global",
+      "status": "current",
+      "purpose": {
+        "es": "Indica la dirección del texto: de izquierda a derecha o de derecha a izquierda.",
+        "en": "Sets text direction: left-to-right or right-to-left."
+      },
+      "syntax": "dir=\"rtl\"",
+      "notes": {
+        "es": "ltr y rtl son los valores habituales; auto deja que el navegador decida.",
+        "en": "ltr and rtl are the usual values; auto lets the browser decide."
+      },
+      "a11y": {
+        "es": "Una dirección incorrecta desordena la lectura y la puntuación.",
+        "en": "A wrong direction scrambles reading order and punctuation."
+      },
+      "example": "<p dir=\"rtl\" lang=\"ar\">مرحبا</p>",
+      "relatedLessonIds": [
+        "m02-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-08"
+      ]
+    },
+    {
+      "id": "attribute-hidden",
+      "kind": "attribute",
+      "name": "hidden",
+      "category": "global",
+      "status": "current",
+      "purpose": {
+        "es": "Oculta el elemento de la representación y de la navegación.",
+        "en": "Hides the element from rendering and navigation."
+      },
+      "syntax": "hidden",
+      "notes": {
+        "es": "Es un estado, no una animación; para ocultar solo visualmente usa CSS con cuidado.",
+        "en": "It is a state, not an animation; to hide only visually, use CSS carefully."
+      },
+      "a11y": {
+        "es": "Un elemento hidden no llega al lector de pantalla, a diferencia de una clase visually-hidden.",
+        "en": "A hidden element does not reach screen readers, unlike a visually-hidden class."
+      },
+      "example": "<p hidden>Contenido no disponible.</p>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-tabindex",
+      "kind": "attribute",
+      "name": "tabindex",
+      "category": "global",
+      "status": "current",
+      "purpose": {
+        "es": "Controla si un elemento recibe foco y su posición en el orden de tabulación.",
+        "en": "Controls whether an element receives focus and its position in the tab order."
+      },
+      "syntax": "tabindex=\"-1\"",
+      "notes": {
+        "es": "0 lo añade al orden natural; los valores positivos crean un orden frágil y se desaconsejan.",
+        "en": "0 adds it to the natural order; positive values create a fragile order and are discouraged."
+      },
+      "a11y": {
+        "es": "Permite llevar el foco a un mensaje o encabezado sin añadirlo a la tabulación.",
+        "en": "It lets you move focus to a message or heading without adding it to the tab sequence."
+      },
+      "example": "<h2 id=\"resultado\" tabindex=\"-1\">Resultado</h2>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-data-custom",
+      "kind": "attribute",
+      "name": "data-*",
+      "category": "global",
+      "status": "current",
+      "purpose": {
+        "es": "Guarda datos personalizados en el HTML para uso de CSS o JavaScript.",
+        "en": "Stores custom data in HTML for CSS or JavaScript use."
+      },
+      "syntax": "data-estado=\"abierto\"",
+      "notes": {
+        "es": "El nombre tras data- debe ir en minúsculas y sin caracteres raros; no guardes secretos.",
+        "en": "The name after data- should be lowercase and simple; do not store secrets."
+      },
+      "a11y": {
+        "es": "No uses data-* para información que deba anunciarse; usa texto visible o ARIA.",
+        "en": "Do not use data-* for information that must be announced; use visible text or ARIA."
+      },
+      "example": "<ul>\n  <li data-curso=\"html\">Introducción a HTML</li>\n</ul>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-role",
+      "kind": "attribute",
+      "name": "role",
+      "category": "aria",
+      "status": "current",
+      "purpose": {
+        "es": "Declara el papel semántico de un elemento para tecnologías de asistencia.",
+        "en": "Declares an element’s semantic role for assistive technology."
+      },
+      "syntax": "role=\"group\"",
+      "notes": {
+        "es": "Prefiere elementos nativos; no cambies el rol de un elemento que ya tiene uno adecuado.",
+        "en": "Prefer native elements; do not override a role that is already appropriate."
+      },
+      "a11y": {
+        "es": "Un rol incorrecto confunde más que la ausencia de rol.",
+        "en": "A wrong role causes more confusion than no role at all."
+      },
+      "example": "<div role=\"group\" aria-label=\"Filtros\"><button type=\"button\">Todos</button></div>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-aria-label",
+      "kind": "attribute",
+      "name": "aria-label",
+      "category": "aria",
+      "status": "current",
+      "purpose": {
+        "es": "Define un nombre accesible cuando no hay texto visible suficiente.",
+        "en": "Defines an accessible name when there is not enough visible text."
+      },
+      "syntax": "aria-label=\"Cerrar\"",
+      "notes": {
+        "es": "Sustituye al texto visible para el lector; no lo uses si ya hay una etiqueta visible clara.",
+        "en": "It overrides visible text for the reader; do not use it when a clear visible label exists."
+      },
+      "a11y": {
+        "es": "El nombre debe describir la acción o el contenido, no el icono.",
+        "en": "The name should describe the action or content, not the icon."
+      },
+      "example": "<button type=\"button\" aria-label=\"Cerrar aviso\">×</button>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-aria-labelledby",
+      "kind": "attribute",
+      "name": "aria-labelledby",
+      "category": "aria",
+      "status": "current",
+      "purpose": {
+        "es": "Toma el nombre accesible de otro elemento mediante su id.",
+        "en": "Takes the accessible name from another element through its id."
+      },
+      "syntax": "aria-labelledby=\"titulo-panel\"",
+      "notes": {
+        "es": "Puede referenciar varios ids separados por espacios; el orden importa.",
+        "en": "It may reference several space-separated ids; order matters."
+      },
+      "a11y": {
+        "es": "Vincula un panel con su encabezado visible sin duplicar texto.",
+        "en": "It links a panel to its visible heading without duplicating text."
+      },
+      "example": "<section aria-labelledby=\"titulo-ofertas\">\n  <h2 id=\"titulo-ofertas\">Ofertas</h2>\n</section>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-aria-describedby",
+      "kind": "attribute",
+      "name": "aria-describedby",
+      "category": "aria",
+      "status": "current",
+      "purpose": {
+        "es": "Asocia una descripción adicional a un elemento.",
+        "en": "Associates additional description with an element."
+      },
+      "syntax": "aria-describedby=\"ayuda-correo\"",
+      "notes": {
+        "es": "La descripción se anuncia después del nombre; úsala para ayuda o errores.",
+        "en": "The description is announced after the name; use it for help or errors."
+      },
+      "a11y": {
+        "es": "Los mensajes de error bien asociados llegan al usuario en el momento adecuado.",
+        "en": "Properly associated error messages reach the user at the right moment."
+      },
+      "example": "<label for=\"correo\">Correo</label>\n<input id=\"correo\" aria-describedby=\"ayuda-correo\">\n<p id=\"ayuda-correo\">Solo lo usaremos para responder.</p>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-aria-hidden",
+      "kind": "attribute",
+      "name": "aria-hidden",
+      "category": "aria",
+      "status": "current",
+      "purpose": {
+        "es": "Oculta contenido a tecnologías de asistencia sin ocultarlo visualmente.",
+        "en": "Hides content from assistive technology without hiding it visually."
+      },
+      "syntax": "aria-hidden=\"true\"",
+      "notes": {
+        "es": "No lo uses en elementos enfocables; para decoración usa alt vacío o CSS.",
+        "en": "Do not use it on focusable elements; for decoration, use an empty alt or CSS."
+      },
+      "a11y": {
+        "es": "Un elemento enfocable con aria-hidden crea un foco invisible y confuso.",
+        "en": "A focusable element with aria-hidden creates confusing invisible focus."
+      },
+      "example": "<span aria-hidden=\"true\">★</span>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-aria-expanded",
+      "kind": "attribute",
+      "name": "aria-expanded",
+      "category": "aria",
+      "status": "current",
+      "purpose": {
+        "es": "Indica si un control desplegable está abierto o cerrado.",
+        "en": "Indicates whether a collapsible control is open or closed."
+      },
+      "syntax": "aria-expanded=\"false\"",
+      "notes": {
+        "es": "Se actualiza al cambiar el estado; no basta con cambiar un icono.",
+        "en": "Update it when the state changes; changing an icon alone is not enough."
+      },
+      "a11y": {
+        "es": "Comunica el estado de menús y acordeones a lectores de pantalla.",
+        "en": "It communicates the state of menus and accordions to screen readers."
+      },
+      "example": "<button type=\"button\" aria-expanded=\"false\" aria-controls=\"menu\">Menú</button>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-aria-current",
+      "kind": "attribute",
+      "name": "aria-current",
+      "category": "aria",
+      "status": "current",
+      "purpose": {
+        "es": "Marca el elemento actual dentro de un conjunto, como la página activa.",
+        "en": "Marks the current item within a set, such as the active page."
+      },
+      "syntax": "aria-current=\"page\"",
+      "notes": {
+        "es": "Usa page, step, location o true según el contexto; no lo apliques a todos los enlaces.",
+        "en": "Use page, step, location, or true as appropriate; do not apply it to every link."
+      },
+      "a11y": {
+        "es": "Indica la ubicación actual sin depender solo del color.",
+        "en": "It indicates the current location without relying on color alone."
+      },
+      "example": "<a href=\"index.html\" aria-current=\"page\">Inicio</a>",
+      "relatedLessonIds": [
+        "m05-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-11"
+      ]
+    },
+    {
+      "id": "attribute-charset",
+      "kind": "attribute",
+      "name": "charset",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Declara la codificación de caracteres del documento.",
+        "en": "Declares the document’s character encoding."
+      },
+      "syntax": "charset=\"utf-8\"",
+      "notes": {
+        "es": "Debe aparecer en los primeros 1024 bytes; UTF-8 evita problemas con acentos.",
+        "en": "It should appear within the first 1024 bytes; UTF-8 avoids accent problems."
+      },
+      "a11y": {
+        "es": "Una codificación incorrecta convierte el texto en caracteres ilegibles.",
+        "en": "A wrong encoding turns text into unreadable characters."
+      },
+      "example": "<meta charset=\"utf-8\">",
+      "relatedLessonIds": [
+        "m02-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-02"
+      ]
+    },
+    {
+      "id": "attribute-name",
+      "kind": "attribute",
+      "name": "name",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Asigna el nombre con el que se envía un control o se identifica un metadato.",
+        "en": "Sets the name used to submit a control or identify a piece of metadata."
+      },
+      "syntax": "name=\"correo\"",
+      "notes": {
+        "es": "En formularios, los controles relacionados pueden compartir name (por ejemplo, un grupo de radios); en meta identifica el tipo de metadato y se combina con content.",
+        "en": "In forms, related controls may share a name (for example, a radio group); on meta it identifies the metadata type and combines with content."
+      },
+      "a11y": {
+        "es": "Un name claro ayuda a interpretar los datos, pero no sustituye a la label visible.",
+        "en": "A clear name helps interpret the data, but it does not replace a visible label."
+      },
+      "example": "<input id=\"correo\" name=\"correo\" type=\"email\">",
+      "relatedLessonIds": [
+        "m02-l01",
+        "m03-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-11"
+      ]
+    },
+    {
+      "id": "attribute-content",
+      "kind": "attribute",
+      "name": "content",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Contiene el valor de un metadato declarado con name o http-equiv.",
+        "en": "Holds the value of metadata declared with name or http-equiv."
+      },
+      "syntax": "content=\"width=device-width, initial-scale=1\"",
+      "notes": {
+        "es": "El formato depende del name; no inventes valores para metadatos estándar.",
+        "en": "The format depends on name; do not invent values for standard metadata."
+      },
+      "a11y": {
+        "es": "El contenido debe ser breve y honesto; no prometas más de lo que ofrece la página.",
+        "en": "Content should be brief and honest; do not promise more than the page offers."
+      },
+      "example": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+      "relatedLessonIds": [
+        "m02-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-10"
+      ]
+    },
+    {
+      "id": "attribute-rel",
+      "kind": "attribute",
+      "name": "rel",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Define la relación entre el documento y el recurso enlazado.",
+        "en": "Defines the relationship between the document and the linked resource."
+      },
+      "syntax": "rel=\"stylesheet\"",
+      "notes": {
+        "es": "Puede tener varios valores; stylesheet, icon o nofollow son comunes.",
+        "en": "It may have several values; stylesheet, icon, and nofollow are common."
+      },
+      "a11y": {
+        "es": "No aporta información visible; el texto del enlace sigue siendo la guía principal.",
+        "en": "It provides no visible information; the link text remains the main guide."
+      },
+      "example": "<link rel=\"stylesheet\" href=\"estilos.css\">",
+      "relatedLessonIds": [
+        "m02-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-href",
+      "kind": "attribute",
+      "name": "href",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Especifica el destino de un enlace o recurso.",
+        "en": "Specifies the destination of a link or resource."
+      },
+      "syntax": "href=\"recetas.html\"",
+      "notes": {
+        "es": "Puede ser relativo, absoluto o un fragmento con #; sin href, a no es un enlace.",
+        "en": "It may be relative, absolute, or a # fragment; without href, a is not a link."
+      },
+      "a11y": {
+        "es": "El destino debe ser alcanzable y el texto del enlace debe describirlo.",
+        "en": "The destination should be reachable and the link text should describe it."
+      },
+      "example": "<a href=\"recetas.html\">Abrir recetas</a>",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-07"
+      ]
+    },
+    {
+      "id": "attribute-target",
+      "kind": "attribute",
+      "name": "target",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Indica dónde abrir el destino de un enlace o formulario.",
+        "en": "Indicates where to open a link or form destination."
+      },
+      "syntax": "target=\"_blank\"",
+      "notes": {
+        "es": "_blank abre una pestaña nueva; úsalo solo si aporta y avísalo.",
+        "en": "_blank opens a new tab; use it only when helpful and warn the user."
+      },
+      "a11y": {
+        "es": "Abrir una pestaña sin avisar desorienta; añade una nota en el texto.",
+        "en": "Opening a tab without warning disorients; add a note in the text."
+      },
+      "example": "<a href=\"mapa.html\" target=\"_blank\" rel=\"noopener\">Abrir mapa en otra pestaña</a>",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-09"
+      ]
+    },
+    {
+      "id": "attribute-download",
+      "kind": "attribute",
+      "name": "download",
+      "category": "metadata",
+      "status": "current",
+      "purpose": {
+        "es": "Sugiere descargar el recurso enlazado en lugar de navegar a él.",
+        "en": "Suggests downloading the linked resource instead of navigating to it."
+      },
+      "syntax": "download=\"guia.pdf\"",
+      "notes": {
+        "es": "El nombre es opcional; el navegador puede ignorarlo por seguridad o tipo de archivo.",
+        "en": "The name is optional; the browser may ignore it for security or file type reasons."
+      },
+      "a11y": {
+        "es": "Indica en el texto que el enlace descarga un archivo y su formato.",
+        "en": "State in the text that the link downloads a file and its format."
+      },
+      "example": "<a href=\"guia.pdf\" download=\"guia-jardineria.pdf\">Descargar guía en PDF</a>",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-type",
+      "kind": "attribute",
+      "name": "type",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Define el tipo de control o de recurso según el elemento.",
+        "en": "Defines the control or resource type depending on the element."
+      },
+      "syntax": "type=\"email\"",
+      "notes": {
+        "es": "En input cambia teclado y validación; en button define el comportamiento; en link y script, el recurso.",
+        "en": "On input it changes keyboard and validation; on button it sets behavior; on link and script, the resource."
+      },
+      "a11y": {
+        "es": "Elige el tipo que corresponda al dato para reducir errores.",
+        "en": "Choose the type that matches the data to reduce errors."
+      },
+      "example": "<input id=\"telefono\" name=\"telefono\" type=\"tel\">",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-for",
+      "kind": "attribute",
+      "name": "for",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Asocia una label con el id de su control.",
+        "en": "Associates a label with its control’s id."
+      },
+      "syntax": "for=\"correo\"",
+      "notes": {
+        "es": "El valor debe coincidir exactamente con el id; también puedes anidar el control.",
+        "en": "The value must exactly match the id; you can also nest the control."
+      },
+      "a11y": {
+        "es": "Sin asociación, el lector no sabe qué etiqueta corresponde al campo.",
+        "en": "Without the association, the reader does not know which label belongs to the field."
+      },
+      "example": "<label for=\"correo\">Correo</label>\n<input id=\"correo\" name=\"correo\" type=\"email\">",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-placeholder",
+      "kind": "attribute",
+      "name": "placeholder",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Muestra un texto de ayuda dentro del control cuando está vacío.",
+        "en": "Shows hint text inside the control when it is empty."
+      },
+      "syntax": "placeholder=\"nombre@dominio.com\"",
+      "notes": {
+        "es": "No es una etiqueta: desaparece al escribir y no debe contener instrucciones esenciales.",
+        "en": "It is not a label: it disappears on input and must not hold essential instructions."
+      },
+      "a11y": {
+        "es": "El placeholder tiene bajo contraste y no sustituye a label.",
+        "en": "Placeholder text has low contrast and does not replace a label."
+      },
+      "example": "<label for=\"correo\">Correo</label>\n<input id=\"correo\" type=\"email\" placeholder=\"nombre@dominio.com\">",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-required",
+      "kind": "attribute",
+      "name": "required",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Indica que el control debe completarse antes de enviar el formulario.",
+        "en": "Indicates that the control must be completed before submitting the form."
+      },
+      "syntax": "required",
+      "notes": {
+        "es": "Es una validación del navegador; el servidor debe validar de nuevo.",
+        "en": "It is browser validation; the server must validate again."
+      },
+      "a11y": {
+        "es": "Marca el campo como obligatorio también en el texto o con aria-required.",
+        "en": "Mark the field as required in text as well, or with aria-required."
+      },
+      "example": "<input id=\"nombre\" name=\"nombre\" type=\"text\" required>",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-05"
+      ]
+    },
+    {
+      "id": "attribute-disabled",
+      "kind": "attribute",
+      "name": "disabled",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Desactiva un control para que no se pueda usar ni enviar.",
+        "en": "Disables a control so it cannot be used or submitted."
+      },
+      "syntax": "disabled",
+      "notes": {
+        "es": "Los controles deshabilitados no se envían; para solo lectura usa readonly.",
+        "en": "Disabled controls are not submitted; for read-only use readonly."
+      },
+      "a11y": {
+        "es": "Un control deshabilitado no recibe foco; explica por qué está inactivo.",
+        "en": "A disabled control cannot receive focus; explain why it is inactive."
+      },
+      "example": "<button type=\"submit\" disabled>Enviar</button>",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-05"
+      ]
+    },
+    {
+      "id": "attribute-readonly",
+      "kind": "attribute",
+      "name": "readonly",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Permite leer y enfocar un control, pero no modificarlo.",
+        "en": "Allows reading and focusing a control but not editing it."
+      },
+      "syntax": "readonly",
+      "notes": {
+        "es": "Su valor sí se envía; no se aplica a todos los tipos de input.",
+        "en": "Its value is submitted; it does not apply to every input type."
+      },
+      "a11y": {
+        "es": "El usuario puede copiar el valor y el lector lo anuncia como solo lectura.",
+        "en": "The user can copy the value and the reader announces it as read-only."
+      },
+      "example": "<input id=\"codigo\" name=\"codigo\" type=\"text\" value=\"ABC-123\" readonly>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-value",
+      "kind": "attribute",
+      "name": "value",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Establece el valor inicial o actual de un control.",
+        "en": "Sets a control’s initial or current value."
+      },
+      "syntax": "value=\"España\"",
+      "notes": {
+        "es": "En checkbox y radio define el dato enviado, no si está marcado.",
+        "en": "On checkboxes and radios it sets the submitted data, not whether it is checked."
+      },
+      "a11y": {
+        "es": "Un valor inicial debe ser un ejemplo útil, no datos personales inventados.",
+        "en": "An initial value should be a useful example, not invented personal data."
+      },
+      "example": "<input id=\"pais\" name=\"pais\" type=\"text\" value=\"España\">",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-autocomplete",
+      "kind": "attribute",
+      "name": "autocomplete",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Ayuda al navegador a rellenar campos con datos conocidos.",
+        "en": "Helps the browser fill fields with known data."
+      },
+      "syntax": "autocomplete=\"email\"",
+      "notes": {
+        "es": "Usa tokens estándar; off no garantiza que el navegador no guarde datos.",
+        "en": "Use standard tokens; off does not guarantee the browser will not store data."
+      },
+      "a11y": {
+        "es": "El autocompletado reduce errores de escritura y esfuerzo motor.",
+        "en": "Autocomplete reduces typing errors and motor effort."
+      },
+      "example": "<input id=\"correo\" name=\"correo\" type=\"email\" autocomplete=\"email\">",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-pattern",
+      "kind": "attribute",
+      "name": "pattern",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Exige que el valor coincida con una expresión regular.",
+        "en": "Requires the value to match a regular expression."
+      },
+      "syntax": "pattern=\"[0-9]{5}\"",
+      "notes": {
+        "es": "El patrón se valida al enviar; acompaña con una pista visible del formato.",
+        "en": "The pattern is validated on submit; pair it with a visible format hint."
+      },
+      "a11y": {
+        "es": "Un mensaje de error claro es necesario; el patrón solo no explica el formato.",
+        "en": "A clear error message is necessary; the pattern alone does not explain the format."
+      },
+      "example": "<label for=\"cp\">Código postal</label>\n<input id=\"cp\" name=\"cp\" type=\"text\" pattern=\"[0-9]{5}\" title=\"Cinco dígitos\">",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-multiple",
+      "kind": "attribute",
+      "name": "multiple",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Permite seleccionar varios valores o archivos.",
+        "en": "Allows selecting multiple values or files."
+      },
+      "syntax": "multiple",
+      "notes": {
+        "es": "Se usa en select y en input type=file o email; cambia la interacción.",
+        "en": "It is used on select and input type=file or email; it changes the interaction."
+      },
+      "a11y": {
+        "es": "Indica en la etiqueta que se pueden elegir varias opciones.",
+        "en": "State in the label that several options can be selected."
+      },
+      "example": "<input id=\"archivos\" name=\"archivos\" type=\"file\" multiple>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-action",
+      "kind": "attribute",
+      "name": "action",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "URL que recibe los datos del formulario al enviarlo.",
+        "en": "URL that receives the form data when submitted."
+      },
+      "syntax": "action=\"enviar.php\"",
+      "notes": {
+        "es": "Si se omite, se envía a la página actual; el servidor debe validar los datos.",
+        "en": "If omitted, data goes to the current page; the server must validate it."
+      },
+      "a11y": {
+        "es": "El resultado del envío debe anunciarse y ser comprensible.",
+        "en": "The submission result should be announced and understandable."
+      },
+      "example": "<form action=\"suscribir.php\" method=\"post\"><button type=\"submit\">Suscribirme</button></form>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-method",
+      "kind": "attribute",
+      "name": "method",
+      "category": "forms",
+      "status": "current",
+      "purpose": {
+        "es": "Método HTTP usado al enviar un formulario: get o post.",
+        "en": "HTTP method used to submit a form: get or post."
+      },
+      "syntax": "method=\"post\"",
+      "notes": {
+        "es": "get pone los datos en la URL; post los envía en el cuerpo. Usa post para datos sensibles o cambios.",
+        "en": "get puts data in the URL; post sends it in the body. Use post for sensitive data or changes."
+      },
+      "a11y": {
+        "es": "El método no cambia la accesibilidad, pero el flujo de respuesta sí.",
+        "en": "The method does not change accessibility, but the response flow does."
+      },
+      "example": "<form action=\"buscar.php\" method=\"get\"><button type=\"submit\">Buscar</button></form>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-src",
+      "kind": "attribute",
+      "name": "src",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Indica la URL del recurso que carga un elemento.",
+        "en": "Specifies the resource URL an element loads."
+      },
+      "syntax": "src=\"foto.jpg\"",
+      "notes": {
+        "es": "Se usa en img, script, iframe, video, audio y source; la ruta puede ser relativa.",
+        "en": "Used on img, script, iframe, video, audio, and source; the path may be relative."
+      },
+      "a11y": {
+        "es": "Si el recurso no carga, el texto alternativo o de reserva debe seguir explicando el contenido.",
+        "en": "If the resource fails, alternative or fallback text should still explain the content."
+      },
+      "example": "<img src=\"retrato.svg\" alt=\"Retrato de Ana\">",
+      "relatedLessonIds": [
+        "m06-l01"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-alt",
+      "kind": "attribute",
+      "name": "alt",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Proporciona el texto alternativo de una imagen.",
+        "en": "Provides an image’s alternative text."
+      },
+      "syntax": "alt=\"Retrato de Ana sonriendo\"",
+      "notes": {
+        "es": "Si la imagen es decorativa, usa alt vacío; no repitas el pie de foto.",
+        "en": "If the image is decorative, use an empty alt; do not repeat the caption."
+      },
+      "a11y": {
+        "es": "Es el contenido que recibe un lector de pantalla cuando la imagen no se ve.",
+        "en": "It is the content a screen reader receives when the image cannot be seen."
+      },
+      "example": "<img src=\"grafico.svg\" alt=\"Ventas crecen de enero a junio\">",
+      "relatedLessonIds": [
+        "m06-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-01",
+        "ex-m06-02",
+        "ex-m06-03"
+      ]
+    },
+    {
+      "id": "attribute-width",
+      "kind": "attribute",
+      "name": "width",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Sugiere el ancho del recurso en píxeles CSS.",
+        "en": "Suggests the resource width in CSS pixels."
+      },
+      "syntax": "width=\"320\"",
+      "notes": {
+        "es": "En img ayuda a reservar espacio; no sustituye al tamaño responsive con CSS.",
+        "en": "On img it helps reserve space; it does not replace responsive sizing with CSS."
+      },
+      "a11y": {
+        "es": "Reservar espacio evita saltos que desorientan al ampliar o cargar.",
+        "en": "Reserving space avoids jumps that disorient during zoom or loading."
+      },
+      "example": "<img src=\"foto.svg\" alt=\"Fachada del museo\" width=\"320\" height=\"200\">",
+      "relatedLessonIds": [
+        "m06-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-08"
+      ]
+    },
+    {
+      "id": "attribute-height",
+      "kind": "attribute",
+      "name": "height",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Sugiere la altura del recurso en píxeles CSS.",
+        "en": "Suggests the resource height in CSS pixels."
+      },
+      "syntax": "height=\"200\"",
+      "notes": {
+        "es": "Junto con width mantiene la proporción si no hay CSS.",
+        "en": "Together with width it preserves the aspect ratio when CSS is absent."
+      },
+      "a11y": {
+        "es": "Un cambio brusco de diseño puede hacer perder el punto de lectura.",
+        "en": "A sudden layout shift can make readers lose their place."
+      },
+      "example": "<img src=\"mapa.svg\" alt=\"Mapa del centro\" width=\"480\" height=\"320\">",
+      "relatedLessonIds": [
+        "m06-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-08"
+      ]
+    },
+    {
+      "id": "attribute-loading",
+      "kind": "attribute",
+      "name": "loading",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Controla si una imagen o iframe se carga de inmediato o al acercarse al viewport.",
+        "en": "Controls whether an image or iframe loads immediately or near the viewport."
+      },
+      "syntax": "loading=\"lazy\"",
+      "notes": {
+        "es": "lazy ahorra datos; no lo uses en imágenes visibles al inicio.",
+        "en": "lazy saves data; do not use it on images visible at the start."
+      },
+      "a11y": {
+        "es": "El contenido diferido debe aparecer sin romper el orden de foco.",
+        "en": "Deferred content should appear without breaking focus order."
+      },
+      "example": "<img src=\"foto.svg\" alt=\"Detalle de la puerta\" loading=\"lazy\">",
+      "relatedLessonIds": [
+        "m06-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-09"
+      ]
+    },
+    {
+      "id": "attribute-srcset",
+      "kind": "attribute",
+      "name": "srcset",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Ofrece varias versiones de una imagen para que el navegador elija.",
+        "en": "Offers several image versions for the browser to choose from."
+      },
+      "syntax": "srcset=\"foto-400.jpg 400w, foto-800.jpg 800w\"",
+      "notes": {
+        "es": "Combina con sizes para indicar el ancho de presentación.",
+        "en": "Combine it with sizes to state the display width."
+      },
+      "a11y": {
+        "es": "Todas las versiones deben mostrar lo mismo; el alt describe el contenido.",
+        "en": "All versions should show the same thing; alt describes the content."
+      },
+      "example": "<img src=\"foto-800.jpg\" srcset=\"foto-400.jpg 400w, foto-800.jpg 800w\" sizes=\"(max-width: 600px) 100vw, 50vw\" alt=\"Puente sobre el río\">",
+      "relatedLessonIds": [
+        "m06-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-06"
+      ]
+    },
+    {
+      "id": "attribute-sizes",
+      "kind": "attribute",
+      "name": "sizes",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Describe el ancho que ocupará una imagen para elegir la fuente de srcset.",
+        "en": "Describes the width an image will occupy so a srcset source can be chosen."
+      },
+      "syntax": "sizes=\"(max-width: 600px) 100vw, 50vw\"",
+      "notes": {
+        "es": "Solo tiene efecto con descriptores w en srcset; usa media queries.",
+        "en": "It only affects srcset descriptors using w; use media queries."
+      },
+      "a11y": {
+        "es": "Un tamaño mal declarado puede descargar una imagen innecesaria; no cambia el alt.",
+        "en": "A wrong size can download an unnecessary image; it does not change alt."
+      },
+      "example": "<img src=\"retrato-600.jpg\" srcset=\"retrato-300.jpg 300w, retrato-600.jpg 600w\" sizes=\"(max-width: 500px) 80vw, 240px\" alt=\"Retrato de Ana\">",
+      "relatedLessonIds": [
+        "m06-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-controls",
+      "kind": "attribute",
+      "name": "controls",
+      "category": "media",
+      "status": "current",
+      "purpose": {
+        "es": "Muestra los controles de reproducción de audio o video.",
+        "en": "Shows playback controls for audio or video."
+      },
+      "syntax": "controls",
+      "notes": {
+        "es": "Sin controls, el usuario no puede iniciar ni pausar el medio de forma estándar.",
+        "en": "Without controls, the user cannot start or pause the media in the standard way."
+      },
+      "a11y": {
+        "es": "Los controles nativos son accesibles por teclado; no los ocultes sin alternativa.",
+        "en": "Native controls are keyboard accessible; do not hide them without an alternative."
+      },
+      "example": "<video controls width=\"480\"><source src=\"charla.mp4\" type=\"video/mp4\"></video>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-colspan",
+      "kind": "attribute",
+      "name": "colspan",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Hace que una celda ocupe varias columnas.",
+        "en": "Makes a cell span several columns."
+      },
+      "syntax": "colspan=\"2\"",
+      "notes": {
+        "es": "Ajusta el número de celdas de la fila; no lo uses para maquetar.",
+        "en": "Adjust the number of cells in the row; do not use it for layout."
+      },
+      "a11y": {
+        "es": "Los encabezados deben seguir permitiendo asociar cada dato con su columna.",
+        "en": "Headers must still let each datum be associated with its column."
+      },
+      "example": "<table>\n  <tr><td colspan=\"2\">Total</td></tr>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-rowspan",
+      "kind": "attribute",
+      "name": "rowspan",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Hace que una celda ocupe varias filas.",
+        "en": "Makes a cell span several rows."
+      },
+      "syntax": "rowspan=\"2\"",
+      "notes": {
+        "es": "Las filas siguientes deben reducir sus celdas en consecuencia.",
+        "en": "Following rows must reduce their cells accordingly."
+      },
+      "a11y": {
+        "es": "Un rowspan mal usado rompe la lectura de la tabla por celdas.",
+        "en": "Misused rowspan breaks cell-by-cell table reading."
+      },
+      "example": "<table>\n  <tr><th scope=\"row\" rowspan=\"2\">Mañana</th><td>9:00</td></tr>\n  <tr><td>10:00</td></tr>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-scope",
+      "kind": "attribute",
+      "name": "scope",
+      "category": "tables",
+      "status": "current",
+      "purpose": {
+        "es": "Indica si un th encabeza una columna, una fila o un grupo.",
+        "en": "Indicates whether a th heads a column, a row, or a group."
+      },
+      "syntax": "scope=\"col\"",
+      "notes": {
+        "es": "Valores: col, row, colgroup y rowgroup; ayuda a asociar datos y encabezados.",
+        "en": "Values: col, row, colgroup, and rowgroup; it helps associate data and headers."
+      },
+      "a11y": {
+        "es": "Es la forma más robusta de dar contexto a las celdas de datos.",
+        "en": "It is the most robust way to give data cells context."
+      },
+      "example": "<table>\n  <tr><th scope=\"row\">Lunes</th><td>10:00</td></tr>\n</table>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-defer",
+      "kind": "attribute",
+      "name": "defer",
+      "category": "scripting",
+      "status": "current",
+      "purpose": {
+        "es": "Retrasa la ejecución de un script externo hasta que el documento se haya analizado.",
+        "en": "Delays execution of an external script until the document has been parsed."
+      },
+      "syntax": "defer",
+      "notes": {
+        "es": "Solo funciona con src; los scripts defer se ejecutan en orden.",
+        "en": "It only works with src; deferred scripts run in order."
+      },
+      "a11y": {
+        "es": "Permite que el contenido esté disponible antes de que el script lo modifique.",
+        "en": "It makes content available before the script modifies it."
+      },
+      "example": "<script src=\"menu.js\" defer></script>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "attribute-async",
+      "kind": "attribute",
+      "name": "async",
+      "category": "scripting",
+      "status": "current",
+      "purpose": {
+        "es": "Descarga un script externo sin bloquear el análisis y lo ejecuta en cuanto llega.",
+        "en": "Downloads an external script without blocking parsing and runs it as soon as it arrives."
+      },
+      "syntax": "async",
+      "notes": {
+        "es": "El orden de ejecución no está garantizado; úsalo para scripts independientes.",
+        "en": "Execution order is not guaranteed; use it for independent scripts."
+      },
+      "a11y": {
+        "es": "Un script que cambia contenido debe dejar el foco y los mensajes en un estado comprensible.",
+        "en": "A script that changes content should leave focus and messages in an understandable state."
+      },
+      "example": "<script src=\"app.js\" async></script>",
+      "relatedLessonIds": [],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-dom",
+      "kind": "term",
+      "name": "DOM",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Representación en árbol que el navegador crea del documento HTML y que usan los scripts.",
+        "en": "Tree representation the browser builds from the HTML document and scripts use."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "No es el código fuente; el navegador corrige errores al construir el árbol.",
+        "en": "It is not the source code; the browser corrects errors while building the tree."
+      },
+      "a11y": {
+        "es": "Las tecnologías de asistencia recorren ese árbol, no el texto del archivo.",
+        "en": "Assistive technology traverses that tree, not the file text."
+      },
+      "example": "El navegador convierte un h1 en un nodo de encabezado dentro del DOM.",
+      "relatedLessonIds": [
+        "m01-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m01-04"
+      ]
+    },
+    {
+      "id": "term-html",
+      "kind": "term",
+      "name": "HTML",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Lenguaje de marcado que describe la estructura y el significado del contenido web.",
+        "en": "Markup language that describes the structure and meaning of web content."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "El estándar es vivo y lo mantiene WHATWG; no existe un HTML6.",
+        "en": "The standard is a living document maintained by WHATWG; there is no HTML6."
+      },
+      "a11y": {
+        "es": "Un HTML semántico es la base de una página accesible.",
+        "en": "Semantic HTML is the foundation of an accessible page."
+      },
+      "example": "HTML indica que un texto es un encabezado, no solo que se ve grande.",
+      "relatedLessonIds": [
+        "m01-l01"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-tag",
+      "kind": "term",
+      "name": "tag",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Marca de apertura o cierre que delimita un elemento en el código.",
+        "en": "Opening or closing mark that delimits an element in the source."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Una etiqueta no es el elemento completo: el elemento incluye etiquetas y contenido.",
+        "en": "A tag is not the whole element: the element includes tags and content."
+      },
+      "a11y": {
+        "es": "El nombre de la etiqueta no se anuncia; importa el elemento resultante.",
+        "en": "The tag name is not announced; the resulting element matters."
+      },
+      "example": "Las etiquetas de un párrafo son su apertura y su cierre.",
+      "relatedLessonIds": [
+        "m03-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-01",
+        "ex-m03-03"
+      ]
+    },
+    {
+      "id": "term-element",
+      "kind": "term",
+      "name": "element",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Unidad estructural formada por etiquetas, contenido y atributos.",
+        "en": "Structural unit made of tags, content, and attributes."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "El tipo de elemento determina su semántica y su modelo de contenido.",
+        "en": "The element type determines its semantics and content model."
+      },
+      "a11y": {
+        "es": "El elemento, no su apariencia, define cómo se anuncia.",
+        "en": "The element, not its appearance, defines how it is announced."
+      },
+      "example": "Un enlace es un elemento formado por sus etiquetas, destino y texto.",
+      "relatedLessonIds": [
+        "m03-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-02"
+      ]
+    },
+    {
+      "id": "term-attribute",
+      "kind": "term",
+      "name": "attribute",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Pareja nombre-valor que configura un elemento.",
+        "en": "Name-value pair that configures an element."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Los atributos van en la etiqueta de apertura; algunos son booleanos.",
+        "en": "Attributes go in the opening tag; some are boolean."
+      },
+      "a11y": {
+        "es": "Atributos como alt o label aportan información que no está en el texto visible.",
+        "en": "Attributes such as alt or label provide information not present in visible text."
+      },
+      "example": "Una imagen usa src y alt como atributos.",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-04"
+      ]
+    },
+    {
+      "id": "term-value",
+      "kind": "term",
+      "name": "value",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Dato asignado a un atributo o a un control de formulario.",
+        "en": "Data assigned to an attribute or form control."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Puede ir entre comillas dobles o simples; en HTML las dobles son la convención.",
+        "en": "It may use double or single quotes; double quotes are the HTML convention."
+      },
+      "a11y": {
+        "es": "El valor debe ser significativo, no un texto de relleno.",
+        "en": "The value should be meaningful, not filler text."
+      },
+      "example": "En type=email, el valor del atributo es email.",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-void-element",
+      "kind": "term",
+      "name": "void element",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento que no puede tener contenido ni etiqueta de cierre.",
+        "en": "Element that cannot have content or a closing tag."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Ejemplos: br, img, input, meta, link y source. En HTML la barra final no es necesaria.",
+        "en": "Examples: br, img, input, meta, link, and source. A trailing slash is not necessary in HTML."
+      },
+      "a11y": {
+        "es": "Su contenido accesible llega por atributos, como alt o label.",
+        "en": "Its accessible content comes from attributes such as alt or label."
+      },
+      "example": "Una imagen no lleva etiqueta de cierre.",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-10"
+      ]
+    },
+    {
+      "id": "term-nesting",
+      "kind": "term",
+      "name": "nesting",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Inclusión de un elemento dentro de otro respetando el modelo de contenido.",
+        "en": "Placing an element inside another while respecting the content model."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Las etiquetas deben cerrarse en orden inverso al de apertura.",
+        "en": "Tags must close in reverse order of opening."
+      },
+      "a11y": {
+        "es": "Un anidamiento correcto produce un árbol comprensible para lectores de pantalla.",
+        "en": "Correct nesting produces a tree that screen readers can understand."
+      },
+      "example": "Una lista anida sus elementos dentro de ul.",
+      "relatedLessonIds": [
+        "m03-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-07",
+        "ex-m03-09"
+      ]
+    },
+    {
+      "id": "term-parent",
+      "kind": "term",
+      "name": "parent element",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento que contiene directamente a otro.",
+        "en": "Element that directly contains another."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "El padre inmediato es el ancestro más cercano; los demás son ancestros.",
+        "en": "The immediate parent is the closest ancestor; the rest are ancestors."
+      },
+      "a11y": {
+        "es": "La relación padre-hijo define grupos y regiones anunciadas.",
+        "en": "The parent-child relationship defines announced groups and regions."
+      },
+      "example": "En una lista, ul es el padre de cada li.",
+      "relatedLessonIds": [
+        "m03-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-07"
+      ]
+    },
+    {
+      "id": "term-child",
+      "kind": "term",
+      "name": "child element",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento contenido directamente dentro de otro.",
+        "en": "Element directly contained inside another."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "No todos los elementos permiten cualquier hijo; consulta el modelo de contenido.",
+        "en": "Not every element allows any child; check the content model."
+      },
+      "a11y": {
+        "es": "Un hijo en el lugar correcto conserva el significado del grupo.",
+        "en": "A child in the right place preserves the group’s meaning."
+      },
+      "example": "li es hijo de ul.",
+      "relatedLessonIds": [
+        "m03-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-07"
+      ]
+    },
+    {
+      "id": "term-sibling",
+      "kind": "term",
+      "name": "sibling",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento que comparte el mismo padre con otro.",
+        "en": "Element that shares the same parent with another."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Los hermanos pueden ser adyacentes o estar separados por otros elementos.",
+        "en": "Siblings may be adjacent or separated by other elements."
+      },
+      "a11y": {
+        "es": "La posición entre hermanos ayuda a entender secuencias como listas.",
+        "en": "Position among siblings helps convey sequences such as lists."
+      },
+      "example": "Dos li dentro del mismo ul son hermanos.",
+      "relatedLessonIds": [
+        "m03-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-root-element",
+      "kind": "term",
+      "name": "root element",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento superior del árbol del documento; en HTML es html.",
+        "en": "Top element of the document tree; in HTML it is html."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Todo el documento, salvo el doctype, queda dentro de html.",
+        "en": "Everything except the doctype sits inside html."
+      },
+      "a11y": {
+        "es": "El idioma declarado en la raíz afecta a toda la página.",
+        "en": "The language declared on the root affects the whole page."
+      },
+      "example": "html es la raíz del documento.",
+      "relatedLessonIds": [
+        "m02-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-document-tree",
+      "kind": "term",
+      "name": "document tree",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Estructura jerárquica de nodos que representa el documento.",
+        "en": "Hierarchical structure of nodes representing the document."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Incluye elementos, texto y comentarios; el DOM es su representación viva.",
+        "en": "It includes elements, text, and comments; the DOM is its live representation."
+      },
+      "a11y": {
+        "es": "La navegación por regiones y encabezados sigue ese árbol.",
+        "en": "Region and heading navigation follows that tree."
+      },
+      "example": "Un h1 dentro de main es un nodo descendiente de main.",
+      "relatedLessonIds": [
+        "m01-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-doctype",
+      "kind": "term",
+      "name": "doctype",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Declaración inicial que activa el modo estándar del navegador.",
+        "en": "Initial declaration that activates the browser’s standards mode."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "En HTML se escribe con la palabra DOCTYPE y html, sin URL ni número de versión.",
+        "en": "In HTML it is written with the word DOCTYPE and html, without a URL or version number."
+      },
+      "a11y": {
+        "es": "Evita el modo quirks, que puede alterar tamaños y diseño.",
+        "en": "It avoids quirks mode, which can alter sizes and layout."
+      },
+      "example": "La primera línea de un documento HTML es el doctype.",
+      "relatedLessonIds": [
+        "m02-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-02"
+      ]
+    },
+    {
+      "id": "term-metadata",
+      "kind": "term",
+      "name": "metadata",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Información sobre el documento que no se muestra como contenido principal.",
+        "en": "Information about the document that is not shown as main content."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Vive en head: título, codificación, descripción, estilos y enlaces.",
+        "en": "It lives in head: title, encoding, description, styles, and links."
+      },
+      "a11y": {
+        "es": "El título y el idioma son metadatos que sí afectan a la experiencia asistida.",
+        "en": "Title and language are metadata that do affect the assistive experience."
+      },
+      "example": "charset y title son metadatos del documento.",
+      "relatedLessonIds": [
+        "m02-l01"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-character-encoding",
+      "kind": "term",
+      "name": "character encoding",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Sistema que asigna números a los caracteres para guardarlos y leerlos.",
+        "en": "System that assigns numbers to characters so they can be stored and read."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "UTF-8 cubre casi todos los idiomas y evita texto corrupto.",
+        "en": "UTF-8 covers almost all languages and prevents corrupted text."
+      },
+      "a11y": {
+        "es": "Una codificación errónea hace ilegible el contenido para todos.",
+        "en": "A wrong encoding makes the content unreadable for everyone."
+      },
+      "example": "La etiqueta meta con charset declara la codificación.",
+      "relatedLessonIds": [
+        "m02-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-02"
+      ]
+    },
+    {
+      "id": "term-language-tag",
+      "kind": "term",
+      "name": "language tag",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Código que identifica un idioma, como es o en-US.",
+        "en": "Code that identifies a language, such as es or en-US."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se usa en lang y sigue un formato estándar de etiquetas de idioma.",
+        "en": "It is used in lang and follows a standard language-tag format."
+      },
+      "a11y": {
+        "es": "Permite elegir pronunciación y reglas de lectura adecuadas.",
+        "en": "It enables appropriate pronunciation and reading rules."
+      },
+      "example": "lang=es indica español.",
+      "relatedLessonIds": [
+        "m02-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-07"
+      ]
+    },
+    {
+      "id": "term-text-direction",
+      "kind": "term",
+      "name": "text direction",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Orientación en la que se escriben y leen los caracteres.",
+        "en": "Direction in which characters are written and read."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "ltr va de izquierda a derecha; rtl, de derecha a izquierda; auto deja decidir al navegador.",
+        "en": "ltr goes left to right; rtl goes right to left; auto lets the browser decide."
+      },
+      "a11y": {
+        "es": "Una dirección incorrecta cambia el orden de lectura y la puntuación.",
+        "en": "A wrong direction changes reading order and punctuation."
+      },
+      "example": "Un párrafo en árabe puede usar dir=rtl.",
+      "relatedLessonIds": [
+        "m02-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-08"
+      ]
+    },
+    {
+      "id": "term-semantic-html",
+      "kind": "term",
+      "name": "semantic HTML",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Uso de elementos por su significado, no solo por su apariencia.",
+        "en": "Using elements for their meaning, not only for their appearance."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "header, nav, main y article describen la función del contenido.",
+        "en": "header, nav, main, and article describe the content’s function."
+      },
+      "a11y": {
+        "es": "La semántica permite navegar por regiones y entender la estructura sin verla.",
+        "en": "Semantics let users navigate regions and understand structure without seeing it."
+      },
+      "example": "nav para enlaces de navegación es semántico; un div no lo es.",
+      "relatedLessonIds": [
+        "m01-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m01-07"
+      ]
+    },
+    {
+      "id": "term-landmark",
+      "kind": "term",
+      "name": "landmark",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Región de referencia que permite saltar a partes importantes de la página.",
+        "en": "Reference region that lets users jump to important parts of the page."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "header, nav, main, aside y footer crean landmarks en determinados contextos.",
+        "en": "header, nav, main, aside, and footer create landmarks in certain contexts."
+      },
+      "a11y": {
+        "es": "Los lectores de pantalla ofrecen atajos a estas regiones.",
+        "en": "Screen readers provide shortcuts to these regions."
+      },
+      "example": "main suele ser el landmark del contenido principal.",
+      "relatedLessonIds": [
+        "m05-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-10"
+      ]
+    },
+    {
+      "id": "term-heading",
+      "kind": "term",
+      "name": "heading",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Título que organiza el contenido en niveles jerárquicos.",
+        "en": "Title that organizes content into hierarchical levels."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Va de h1 a h6; no saltes niveles para cambiar el tamaño.",
+        "en": "It runs from h1 to h6; do not skip levels to change size."
+      },
+      "a11y": {
+        "es": "Los encabezados forman un índice navegable.",
+        "en": "Headings form a navigable outline."
+      },
+      "example": "Un h2 es un encabezado de segundo nivel.",
+      "relatedLessonIds": [
+        "m04-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-01",
+        "ex-m04-02"
+      ]
+    },
+    {
+      "id": "term-paragraph",
+      "kind": "term",
+      "name": "paragraph",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Bloque de texto en prosa con una idea principal.",
+        "en": "Block of prose text centered on one main idea."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se marca con p; no uses br para separar párrafos.",
+        "en": "It is marked with p; do not use br to separate paragraphs."
+      },
+      "a11y": {
+        "es": "Párrafos cortos facilitan la lectura y la ampliación.",
+        "en": "Short paragraphs make reading and zooming easier."
+      },
+      "example": "Un párrafo puede contener varias frases.",
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-04"
+      ]
+    },
+    {
+      "id": "term-inline-element",
+      "kind": "term",
+      "name": "inline element",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento que fluye dentro del texto sin empezar un bloque nuevo.",
+        "en": "Element that flows within text without starting a new block."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Ejemplos: a, em, strong y span. Puede partirse entre líneas.",
+        "en": "Examples: a, em, strong, and span. It may wrap across lines."
+      },
+      "a11y": {
+        "es": "Su semántica se aplica a una parte de la frase.",
+        "en": "Its semantics apply to part of the sentence."
+      },
+      "example": "em dentro de un párrafo es un elemento en línea.",
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-block-level-element",
+      "kind": "term",
+      "name": "block-level element",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento que ocupa un bloque propio en el flujo del documento.",
+        "en": "Element that occupies its own block in the document flow."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Es un término histórico; el estándar actual habla de contenido de flujo y modelos de caja.",
+        "en": "It is a historical term; the current standard speaks of flow content and box models."
+      },
+      "a11y": {
+        "es": "Los bloques definen la estructura que se anuncia.",
+        "en": "Blocks define the structure that is announced."
+      },
+      "example": "p y section se presentan como bloques.",
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-flow-content",
+      "kind": "term",
+      "name": "flow content",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Categoría amplia de contenido permitido en body y en muchos contenedores.",
+        "en": "Broad content category allowed in body and many containers."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Incluye párrafos, listas, encabezados, imágenes y formularios.",
+        "en": "It includes paragraphs, lists, headings, images, and forms."
+      },
+      "a11y": {
+        "es": "El orden del flujo es el orden de lectura.",
+        "en": "Flow order is reading order."
+      },
+      "example": "Un párrafo y una lista son contenido de flujo.",
+      "relatedLessonIds": [
+        "m03-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-phrasing-content",
+      "kind": "term",
+      "name": "phrasing content",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Contenido adecuado para formar parte de una frase o párrafo.",
+        "en": "Content suitable for forming part of a sentence or paragraph."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Incluye texto y elementos en línea como a, em, code y span.",
+        "en": "It includes text and inline elements such as a, em, code, and span."
+      },
+      "a11y": {
+        "es": "El contenido de fraseo se lee en el orden natural del texto.",
+        "en": "Phrasing content is read in the natural text order."
+      },
+      "example": "strong y code son contenido de fraseo.",
+      "relatedLessonIds": [
+        "m03-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-sectioning-content",
+      "kind": "term",
+      "name": "sectioning content",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Contenido que define secciones y encabezados propios.",
+        "en": "Content that defines sections with their own headings."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Incluye article, aside, nav y section.",
+        "en": "It includes article, aside, nav, and section."
+      },
+      "a11y": {
+        "es": "Cada sección con encabezado se convierte en una unidad navegable.",
+        "en": "Each section with a heading becomes a navigable unit."
+      },
+      "example": "section es contenido de seccionamiento.",
+      "relatedLessonIds": [
+        "m01-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-content-model",
+      "kind": "term",
+      "name": "content model",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Reglas que indican qué hijos y contenido admite cada elemento.",
+        "en": "Rules stating which children and content each element allows."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Determinan qué anidamientos son válidos, como li dentro de ul.",
+        "en": "They determine valid nesting, such as li inside ul."
+      },
+      "a11y": {
+        "es": "Un modelo respetado evita estructuras ambiguas para tecnologías de asistencia.",
+        "en": "A respected model avoids ambiguous structures for assistive technology."
+      },
+      "example": "El modelo de ul exige li como hijos.",
+      "relatedLessonIds": [
+        "m03-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-08"
+      ]
+    },
+    {
+      "id": "term-accessibility",
+      "kind": "term",
+      "name": "accessibility",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Práctica de diseñar y construir para que todas las personas puedan usar la página.",
+        "en": "Practice of designing and building so everyone can use the page."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Incluye semántica, teclado, contraste, texto alternativo y mensajes claros.",
+        "en": "It includes semantics, keyboard access, contrast, alternative text, and clear messages."
+      },
+      "a11y": {
+        "es": "Es el objetivo central del término: no un añadido posterior.",
+        "en": "It is the term’s central goal, not an afterthought."
+      },
+      "example": "Una imagen con alt útil es una decisión de accesibilidad.",
+      "relatedLessonIds": [
+        "m06-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-03"
+      ]
+    },
+    {
+      "id": "term-screen-reader",
+      "kind": "term",
+      "name": "screen reader",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Tecnología que convierte el contenido y la estructura en voz o braille.",
+        "en": "Technology that turns content and structure into speech or braille."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Interpreta el DOM y los nombres accesibles, no solo el texto visible.",
+        "en": "It interprets the DOM and accessible names, not only visible text."
+      },
+      "a11y": {
+        "es": "Los encabezados, landmarks y etiquetas son sus principales guías.",
+        "en": "Headings, landmarks, and labels are its main guides."
+      },
+      "example": "Un lector de pantalla anuncia “botón Enviar”.",
+      "relatedLessonIds": [
+        "m06-l01"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-alternative-text",
+      "kind": "term",
+      "name": "alternative text",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Descripción breve del contenido o la función de una imagen.",
+        "en": "Brief description of an image’s content or function."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se escribe en alt; si la imagen es decorativa, se deja vacío.",
+        "en": "It is written in alt; if the image is decorative, it is left empty."
+      },
+      "a11y": {
+        "es": "Es la información que sustituye a la imagen cuando no se puede ver.",
+        "en": "It is the information that replaces the image when it cannot be seen."
+      },
+      "example": "Un gráfico puede tener un alt que resuma su tendencia.",
+      "relatedLessonIds": [
+        "m06-l01"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-01",
+        "ex-m06-03"
+      ]
+    },
+    {
+      "id": "term-accessible-name",
+      "kind": "term",
+      "name": "accessible name",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Nombre que una tecnología de asistencia usa para identificar un elemento.",
+        "en": "Name assistive technology uses to identify an element."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Puede venir de texto visible, label, alt, aria-label o aria-labelledby.",
+        "en": "It may come from visible text, label, alt, aria-label, or aria-labelledby."
+      },
+      "a11y": {
+        "es": "Un nombre ausente o genérico hace que el control sea incomprensible.",
+        "en": "A missing or generic name makes the control incomprehensible."
+      },
+      "example": "Un botón con el texto Guardar tiene ese nombre accesible.",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-aria",
+      "kind": "term",
+      "name": "ARIA",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Conjunto de atributos que añaden roles, estados y propiedades a la accesibilidad.",
+        "en": "Set of attributes that add accessibility roles, states, and properties."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se usa cuando HTML nativo no basta; no reemplaza la semántica correcta.",
+        "en": "Use it when native HTML is not enough; it does not replace correct semantics."
+      },
+      "a11y": {
+        "es": "ARIA mal aplicada puede empeorar la experiencia.",
+        "en": "Misused ARIA can make the experience worse."
+      },
+      "example": "aria-expanded comunica si un menú está abierto.",
+      "relatedLessonIds": [
+        "m05-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-focus",
+      "kind": "term",
+      "name": "focus",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Estado de un elemento que recibe la entrada del teclado.",
+        "en": "State of an element that receives keyboard input."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Solo un elemento tiene foco a la vez; el indicador debe ser visible.",
+        "en": "Only one element has focus at a time; the indicator must be visible."
+      },
+      "a11y": {
+        "es": "Un indicador de foco claro es imprescindible para navegar con teclado.",
+        "en": "A clear focus indicator is essential for keyboard navigation."
+      },
+      "example": "Al pulsar Tab, el enlace recibe el foco.",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-keyboard-navigation",
+      "kind": "term",
+      "name": "keyboard navigation",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Uso de la página sin ratón, mediante Tab, Enter, flechas y atajos.",
+        "en": "Using the page without a mouse through Tab, Enter, arrows, and shortcuts."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Los controles nativos suelen funcionar; los personalizados requieren trabajo extra.",
+        "en": "Native controls usually work; custom ones require extra work."
+      },
+      "a11y": {
+        "es": "Es esencial para personas con movilidad reducida o sin ratón.",
+        "en": "It is essential for people with limited mobility or no mouse."
+      },
+      "example": "Tab recorre enlaces y botones en orden.",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-tab-order",
+      "kind": "term",
+      "name": "tab order",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Secuencia en la que Tab mueve el foco entre elementos interactivos.",
+        "en": "Sequence in which Tab moves focus among interactive elements."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Sigue el orden del documento salvo que se altere con tabindex.",
+        "en": "It follows document order unless changed with tabindex."
+      },
+      "a11y": {
+        "es": "Un orden lógico evita saltos impredecibles.",
+        "en": "A logical order avoids unpredictable jumps."
+      },
+      "example": "El orden natural va del encabezado al formulario.",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-skip-link",
+      "kind": "term",
+      "name": "skip link",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Enlace inicial que permite saltar directamente al contenido principal.",
+        "en": "Initial link that jumps straight to the main content."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Suele estar oculto hasta recibir foco y apunta a un id de main.",
+        "en": "It is often hidden until focused and points to a main id."
+      },
+      "a11y": {
+        "es": "Ahorra decenas de tabulaciones en páginas con mucha navegación.",
+        "en": "It saves dozens of tabs on pages with a lot of navigation."
+      },
+      "example": "Un enlace al inicio del body puede llevar al id del contenido.",
+      "relatedLessonIds": [
+        "m05-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-form-label",
+      "kind": "term",
+      "name": "form label",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Texto que identifica y describe el dato que espera un control.",
+        "en": "Text that identifies and describes the data a control expects."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se asocia con for/id o anidando el control dentro de label.",
+        "en": "It is associated with for/id or by nesting the control inside label."
+      },
+      "a11y": {
+        "es": "Al tocar la etiqueta se activa el campo y el lector anuncia su nombre.",
+        "en": "Tapping the label activates the field and the reader announces its name."
+      },
+      "example": "Una etiqueta Correo describe el campo de correo.",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-form-control",
+      "kind": "term",
+      "name": "form control",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento interactivo que recibe datos del usuario.",
+        "en": "Interactive element that receives user data."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Incluye input, select, textarea y button; debe tener name para enviarse.",
+        "en": "It includes input, select, textarea, and button; it needs name to be submitted."
+      },
+      "a11y": {
+        "es": "Cada control necesita nombre, estado y propósito claros.",
+        "en": "Every control needs a clear name, state, and purpose."
+      },
+      "example": "Un input de tipo email es un control de formulario.",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-constraint-validation",
+      "kind": "term",
+      "name": "constraint validation",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Validación automática del navegador basada en atributos como required o pattern.",
+        "en": "Automatic browser validation based on attributes such as required or pattern."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Mejora la experiencia, pero el servidor siempre debe validar.",
+        "en": "It improves the experience, but the server must always validate."
+      },
+      "a11y": {
+        "es": "Los errores deben explicarse en texto y asociarse al campo.",
+        "en": "Errors should be explained in text and associated with the field."
+      },
+      "example": "required impide enviar un campo vacío.",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-boolean-attribute",
+      "kind": "term",
+      "name": "boolean attribute",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Atributo cuya presencia activa la opción; no necesita valor.",
+        "en": "Attribute whose presence enables the option; it needs no value."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se escribe required, disabled o controls, no required=true por convención.",
+        "en": "Write required, disabled, or controls, not required=true by convention."
+      },
+      "a11y": {
+        "es": "Los estados que activa deben comunicarse también al usuario.",
+        "en": "The states it enables must also be communicated to the user."
+      },
+      "example": "El atributo required en un input es booleano.",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-05"
+      ]
+    },
+    {
+      "id": "term-character-reference",
+      "kind": "term",
+      "name": "character reference",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Código que representa un carácter especial, como &amp; o una entidad numérica.",
+        "en": "Code that represents a special character, such as &amp; or a numeric entity."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Empieza con & y termina con ;. No es lo mismo que una etiqueta.",
+        "en": "It starts with & and ends with ;. It is not the same as a tag."
+      },
+      "a11y": {
+        "es": "Un carácter mal escapado puede romper el texto o el marcado.",
+        "en": "A badly escaped character can break text or markup."
+      },
+      "example": "La referencia &amp; muestra el símbolo &.",
+      "relatedLessonIds": [
+        "m03-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-whitespace-collapsing",
+      "kind": "term",
+      "name": "whitespace collapsing",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Regla por la que el navegador reduce espacios y saltos múltiples a uno.",
+        "en": "Rule by which the browser reduces repeated spaces and line breaks to one."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "pre conserva el formato; el resto del HTML no.",
+        "en": "pre preserves formatting; the rest of HTML does not."
+      },
+      "a11y": {
+        "es": "El texto sigue siendo legible aunque el código esté indentado.",
+        "en": "Text remains readable even when the source is indented."
+      },
+      "example": "Varios espacios en el código se ven como uno en pantalla.",
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-05"
+      ]
+    },
+    {
+      "id": "term-preformatted-text",
+      "kind": "term",
+      "name": "preformatted text",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Texto que conserva espacios y saltos de línea.",
+        "en": "Text that preserves spaces and line breaks."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se marca con pre; suele combinarse con code.",
+        "en": "It is marked with pre; it is often combined with code."
+      },
+      "a11y": {
+        "es": "Puede requerir desplazamiento horizontal; evita líneas muy largas.",
+        "en": "It may require horizontal scrolling; avoid very long lines."
+      },
+      "example": "Una tabla de texto alineada puede ir en pre.",
+      "relatedLessonIds": [
+        "m04-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-12"
+      ]
+    },
+    {
+      "id": "term-line-break",
+      "kind": "term",
+      "name": "line break",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Salto a la línea siguiente dentro del mismo bloque.",
+        "en": "Jump to the next line within the same block."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se marca con br; no crea un párrafo nuevo.",
+        "en": "It is marked with br; it does not create a new paragraph."
+      },
+      "a11y": {
+        "es": "Úsalo con moderación; los saltos múltiples pueden desorientar.",
+        "en": "Use it sparingly; multiple breaks can disorient."
+      },
+      "example": "Una dirección puede separar sus líneas con br.",
+      "relatedLessonIds": [
+        "m04-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m04-05"
+      ]
+    },
+    {
+      "id": "term-quirks-mode",
+      "kind": "term",
+      "name": "quirks mode",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Modo de compatibilidad que imita comportamientos antiguos del navegador.",
+        "en": "Compatibility mode that imitates old browser behavior."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se activa sin un doctype válido o con uno antiguo; cambia el cálculo de cajas.",
+        "en": "It activates without a valid doctype or with an old one; it changes box calculations."
+      },
+      "a11y": {
+        "es": "Puede alterar tamaños y legibilidad de forma inesperada.",
+        "en": "It can unexpectedly alter sizes and readability."
+      },
+      "example": "Sin el doctype HTML actual, la página puede entrar en quirks mode.",
+      "relatedLessonIds": [
+        "m02-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-standards-mode",
+      "kind": "term",
+      "name": "standards mode",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Modo en el que el navegador aplica el modelo moderno de renderizado.",
+        "en": "Mode in which the browser applies the modern rendering model."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se activa con el doctype HTML actual.",
+        "en": "It is activated by the current HTML doctype."
+      },
+      "a11y": {
+        "es": "Un diseño predecible ayuda a mantener tamaños y foco estables.",
+        "en": "Predictable layout helps keep sizes and focus stable."
+      },
+      "example": "El doctype correcto activa standards mode.",
+      "relatedLessonIds": [
+        "m02-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m02-02"
+      ]
+    },
+    {
+      "id": "term-conforming-document",
+      "kind": "term",
+      "name": "conforming document",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Documento que cumple las reglas de sintaxis y contenido del estándar.",
+        "en": "Document that follows the standard’s syntax and content rules."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "La conformidad no garantiza accesibilidad ni buen diseño.",
+        "en": "Conformance does not guarantee accessibility or good design."
+      },
+      "a11y": {
+        "es": "Un documento conforme suele tener una estructura más fácil de interpretar.",
+        "en": "A conforming document usually has a structure that is easier to interpret."
+      },
+      "example": "Un li dentro de ul es conforme; un div suelto dentro de ul no.",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-nesting-error",
+      "kind": "term",
+      "name": "nesting error",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Anidamiento que incumple el modelo de contenido de un elemento.",
+        "en": "Nesting that violates an element’s content model."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "El navegador intenta corregirlo, pero el resultado puede no ser el esperado.",
+        "en": "The browser tries to correct it, but the result may not be what you intended."
+      },
+      "a11y": {
+        "es": "La corrección automática puede cambiar la estructura que se anuncia.",
+        "en": "Automatic correction can change the structure that is announced."
+      },
+      "example": "Un p dentro de otro p es un error de anidamiento.",
+      "relatedLessonIds": [
+        "m03-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-09"
+      ]
+    },
+    {
+      "id": "term-fallback-content",
+      "kind": "term",
+      "name": "fallback content",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Contenido alternativo que se muestra si un recurso o función no está disponible.",
+        "en": "Alternative content shown if a resource or feature is unavailable."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Ejemplos: texto dentro de video, img dentro de picture y contenido de object.",
+        "en": "Examples: text inside video, img inside picture, and content of object."
+      },
+      "a11y": {
+        "es": "Debe explicar lo mismo que el recurso ausente.",
+        "en": "It should explain the same thing as the missing resource."
+      },
+      "example": "El texto dentro de video aparece si el vídeo no carga.",
+      "relatedLessonIds": [
+        "m06-l02"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-06"
+      ]
+    },
+    {
+      "id": "term-responsive-image",
+      "kind": "term",
+      "name": "responsive image",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Imagen que adapta su tamaño y fuente al espacio disponible.",
+        "en": "Image that adapts its size and source to the available space."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se logra con max-width en CSS y, para arte dirigido, con picture y srcset.",
+        "en": "It is achieved with max-width in CSS and, for art direction, with picture and srcset."
+      },
+      "a11y": {
+        "es": "El alt describe la imagen en todas sus versiones.",
+        "en": "Alt describes the image in all its versions."
+      },
+      "example": "Una misma foto puede servirse en 400 y 800 píxeles.",
+      "relatedLessonIds": [
+        "m06-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-06"
+      ]
+    },
+    {
+      "id": "term-srcset-descriptor",
+      "kind": "term",
+      "name": "srcset descriptor",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Indicador que describe el ancho o la densidad de una fuente de imagen.",
+        "en": "Indicator describing an image source’s width or pixel density."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "w indica ancho intrínseco; x indica densidad de píxeles.",
+        "en": "w indicates intrinsic width; x indicates pixel density."
+      },
+      "a11y": {
+        "es": "No cambia el texto alternativo; elige la versión adecuada sin perder contenido.",
+        "en": "It does not change alternative text; it picks a suitable version without losing content."
+      },
+      "example": "Un descriptor w acompaña al ancho real de la imagen.",
+      "relatedLessonIds": [
+        "m06-l03"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-lazy-loading",
+      "kind": "term",
+      "name": "lazy loading",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Carga diferida de recursos hasta que se necesitan o se acercan a la vista.",
+        "en": "Deferred resource loading until needed or near the viewport."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se activa con loading=lazy en img e iframe.",
+        "en": "It is enabled with loading=lazy on img and iframe."
+      },
+      "a11y": {
+        "es": "El contenido debe aparecer sin mover el foco ni romper la lectura.",
+        "en": "Content should appear without moving focus or breaking reading."
+      },
+      "example": "Una imagen bajo el pliegue puede cargarse al acercarse.",
+      "relatedLessonIds": [
+        "m06-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m06-09"
+      ]
+    },
+    {
+      "id": "term-deprecated",
+      "kind": "term",
+      "name": "deprecated",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Estado de una función que el estándar aún reconoce pero ya no recomienda.",
+        "en": "State of a feature the standard still recognizes but no longer recommends."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Suele tener una alternativa mejor; no se elimina de inmediato por compatibilidad.",
+        "en": "It usually has a better alternative; it is not removed immediately for compatibility."
+      },
+      "a11y": {
+        "es": "Actualizar lo desaconsejado reduce deuda y mejora la coherencia.",
+        "en": "Updating discouraged features reduces debt and improves consistency."
+      },
+      "example": "Un atributo presentacional puede estar desaconsejado frente a CSS.",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-iframe",
+      "kind": "term",
+      "name": "iframe",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Marco que incrusta otro documento dentro de la página.",
+        "en": "Frame that embeds another document inside the page."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Usa title para nombrarlo; puede limitarse con sandbox.",
+        "en": "Use title to name it; it can be restricted with sandbox."
+      },
+      "a11y": {
+        "es": "El title se convierte en el nombre accesible del marco.",
+        "en": "The title becomes the frame’s accessible name."
+      },
+      "example": "Un mapa local puede mostrarse en un iframe.",
+      "relatedLessonIds": [
+        "m06-l02"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-custom-element",
+      "kind": "term",
+      "name": "custom element",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento definido por el autor con un guion en el nombre, como mi-tarjeta.",
+        "en": "Author-defined element with a hyphen in its name, such as my-card."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se registra con JavaScript; no obtiene semántica nativa automáticamente.",
+        "en": "It is registered with JavaScript; it does not automatically gain native semantics."
+      },
+      "a11y": {
+        "es": "Debe exponer rol, nombre y teclado como cualquier control personalizado.",
+        "en": "It must expose a role, name, and keyboard behavior like any custom control."
+      },
+      "example": "mi-tarjeta es un nombre válido de elemento personalizado.",
+      "relatedLessonIds": [
+        "m03-l01"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-progressive-enhancement",
+      "kind": "term",
+      "name": "progressive enhancement",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Estrategia de construir una base funcional y añadir mejoras encima.",
+        "en": "Strategy of building a working baseline and adding enhancements on top."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "El contenido y las acciones esenciales funcionan sin CSS o JavaScript avanzados.",
+        "en": "Essential content and actions work without advanced CSS or JavaScript."
+      },
+      "a11y": {
+        "es": "Una base semántica beneficia a todos y resiste fallos.",
+        "en": "A semantic baseline benefits everyone and survives failures."
+      },
+      "example": "Un formulario que envía sin JavaScript y luego valida en el cliente.",
+      "relatedLessonIds": [
+        "m01-l01"
+      ],
+      "relatedExerciseIds": []
+    },
+    {
+      "id": "term-obsolete-element",
+      "kind": "term",
+      "name": "obsolete element",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Elemento que ya no forma parte del lenguaje y no debe usarse en documentos nuevos.",
+        "en": "Element that is no longer part of the language and should not be used in new documents."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se reconoce solo por compatibilidad; tiene un reemplazo moderno.",
+        "en": "It is recognized only for compatibility; it has a modern replacement."
+      },
+      "a11y": {
+        "es": "Sustituirlo suele mejorar la semántica y la experiencia asistida.",
+        "en": "Replacing it usually improves semantics and the assistive experience."
+      },
+      "example": "font es obsoleto; el color se define con CSS.",
+      "relatedLessonIds": [
+        "m03-l04"
+      ],
+      "relatedExerciseIds": [
+        "ex-m03-11"
+      ]
+    },
+    {
+      "id": "term-relative-url",
+      "kind": "term",
+      "name": "relative URL",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Dirección que se interpreta respecto a la ubicación del documento actual.",
+        "en": "Address interpreted relative to the current document’s location."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "recetas.html o ../img/foto.svg son relativas.",
+        "en": "recetas.html or ../img/foto.svg are relative."
+      },
+      "a11y": {
+        "es": "Las rutas rotas dejan enlaces e imágenes sin contenido útil.",
+        "en": "Broken paths leave links and images without useful content."
+      },
+      "example": "Un enlace a recetas.html apunta a un archivo vecino.",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-07"
+      ]
+    },
+    {
+      "id": "term-url-fragment",
+      "kind": "term",
+      "name": "URL fragment",
+      "category": "glossary",
+      "status": "current",
+      "purpose": {
+        "es": "Parte de una URL que empieza con # e identifica un fragmento del documento.",
+        "en": "Part of a URL that starts with # and identifies a document fragment."
+      },
+      "syntax": "—",
+      "notes": {
+        "es": "Se usa para enlazar a un id, como #contacto; no se envía al servidor.",
+        "en": "It links to an id, such as #contacto; it is not sent to the server."
+      },
+      "a11y": {
+        "es": "Permite crear enlaces de salto y llevar el foco a una sección.",
+        "en": "It enables skip links and can move focus to a section."
+      },
+      "example": "Un enlace con #contacto salta al elemento con ese id.",
+      "relatedLessonIds": [
+        "m05-l03"
+      ],
+      "relatedExerciseIds": [
+        "ex-m05-07"
+      ]
+    }
+  ]
+}

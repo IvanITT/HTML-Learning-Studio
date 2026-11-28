@@ -1,0 +1,622 @@
+{
+  "module": {
+    "id": "m16",
+    "number": 16,
+    "title": {
+      "es": "Análisis y errores del HTML",
+      "en": "HTML parsing and common errors"
+    },
+    "summary": {
+      "es": "Cómo se construye el DOM, qué errores repara el navegador y cómo depurar el marcado con método.",
+      "en": "How the DOM is built, which errors the browser repairs, and how to debug markup methodically."
+    },
+    "lessons": [
+      {
+        "id": "m16-l01",
+        "moduleId": "m16",
+        "order": 1,
+        "title": {
+          "es": "Cómo el parser construye el DOM",
+          "en": "How the parser builds the DOM"
+        },
+        "summary": {
+          "es": "Tokenizador, árbol y reparaciones silenciosas: por qué el DOM no siempre coincide con el código.",
+          "en": "Tokenizer, tree, and silent repairs: why the DOM does not always match the code."
+        },
+        "estimatedMinutes": 13,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m15-l04"
+        ],
+        "objectives": [
+          {
+            "es": "Explicar las fases de tokenización y construcción del árbol.",
+            "en": "Explain the tokenization and tree-construction phases."
+          },
+          {
+            "es": "Predecir elementos implícitos y cierres automáticos.",
+            "en": "Predict implied elements and automatic closings."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "El navegador no interpreta tu HTML como un dibujo: lo convierte en tokens y luego construye un árbol DOM con reglas fijas. El tokenizador reconoce etiquetas, atributos, texto y comentarios. El constructor del árbol decide dónde vive cada token y repara lo que falta.\n\nPor eso el DOM puede tener elementos que no escribiste. `html`, `head` y `body` se crean si faltan; una `tr` suelta dentro de `table` recibe un `tbody`; un `p` se cierra solo cuando aparece un bloque; dos `li` consecutivos se cierran entre sí. La reparación no es magia: es parte del estándar.",
+              "en": "The browser does not read your HTML as a picture: it turns it into tokens and then builds a DOM tree with fixed rules. The tokenizer recognizes tags, attributes, text, and comments. The tree constructor decides where each token lives and repairs what is missing.\n\nThat is why the DOM can contain elements you did not write. `html`, `head`, and `body` are created if missing; a loose `tr` inside `table` receives a `tbody`; a `p` closes itself when a block appears; two consecutive `li` close each other. Repair is not magic: it is part of the standard."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Los errores de anidamiento también se reparan. `<strong>` abierto antes de un `</p>` se cierra con el párrafo y puede reaparecer en el siguiente. El resultado es un árbol válido, pero distinto del que imaginabas. Por eso se depura sobre el DOM inspeccionado, no sobre la intención.",
+              "en": "Nesting errors are repaired too. A `<strong>` opened before a `</p>` closes with the paragraph and may reappear in the next one. The result is a valid tree, but different from the one you imagined. That is why you debug against the inspected DOM, not against your intent."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<!-- Fuente -->\n<ul>\n  <li>Uno\n  <li>Dos\n</ul>\n\n<!-- DOM construido -->\n<html>\n  <head></head>\n  <body>\n    <ul>\n      <li>Uno</li>\n      <li>Dos</li>\n    </ul>\n  </body>\n</html>",
+            "caption": {
+              "es": "Los cierres de li, html, head y body son implícitos.",
+              "en": "The li, html, head, and body closings are implied."
+            }
+          },
+          {
+            "id": "compara",
+            "type": "compare",
+            "title": {
+              "es": "Compara",
+              "en": "Compare"
+            },
+            "bad": "<p>Introducción<div>Detalle</div></p>",
+            "good": "<p>Introducción</p><div>Detalle</div>",
+            "why": {
+              "es": "El parser cierra el párrafo antes del div; el cierre final queda huérfano.",
+              "en": "The parser closes the paragraph before the div; the final closing tag is left orphaned."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Recuerda",
+              "en": "Remember"
+            },
+            "body": {
+              "es": "El parser repara sintaxis, no significado. Un DOM válido puede seguir siendo una página mal estructurada.",
+              "en": "The parser repairs syntax, not meaning. A valid DOM can still be a badly structured page."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Sé qué elementos crea el parser aunque no los escriba.",
+                "Sé qué etiquetas se cierran solas.",
+                "Compruebo el DOM resultante, no solo el código."
+              ],
+              "en": [
+                "I know which elements the parser creates even if I do not write them.",
+                "I know which tags close themselves.",
+                "I check the resulting DOM, not only the code."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Reconstruye un documento incompleto y comprueba qué partes no son implícitas.",
+              "en": "Rebuild an incomplete document and check which parts are not implied."
+            },
+            "exerciseId": "ex-m16-01"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El parser construye un árbol con reglas del estándar.",
+            "html, head, body y tbody pueden ser implícitos.",
+            "La reparación puede alejar el DOM de tu intención."
+          ],
+          "en": [
+            "The parser builds a tree with standard rules.",
+            "html, head, body, and tbody can be implied.",
+            "Repair can move the DOM away from your intent."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<table><tr><td>Dato</td></tr></table>",
+            "good": "<table><tbody><tr><td>Dato</td></tr></tbody></table>",
+            "why": {
+              "es": "El navegador inserta `tbody`, pero escribirlo hace explícita la estructura.",
+              "en": "The browser inserts `tbody`, but writing it makes the structure explicit."
+            }
+          },
+          {
+            "bad": "<p>Texto<div>Bloque</div></p>",
+            "good": "<p>Texto</p><div>Bloque</div>",
+            "why": {
+              "es": "Un div no puede vivir dentro de un párrafo; el parser cierra el p antes.",
+              "en": "A div cannot live inside a paragraph; the parser closes the p first."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué elemento inserta el parser si falta en el documento?",
+              "en": "Which element does the parser insert if it is missing?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "body",
+                  "en": "body"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "footer",
+                  "en": "footer"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "caption",
+                  "en": "caption"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`html`, `head` y `body` se crean siempre; `footer` y `caption` no.",
+              "en": "`html`, `head`, and `body` are always created; `footer` and `caption` are not."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m16-01",
+          "ex-m16-02",
+          "ex-m16-03",
+          "ex-m16-04"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "parsing HTML documents",
+            "tree construction",
+            "optional tags",
+            "the table element"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m16-l02",
+        "moduleId": "m16",
+        "order": 2,
+        "title": {
+          "es": "Errores frecuentes de marcado",
+          "en": "Common markup errors"
+        },
+        "summary": {
+          "es": "Cierres olvidados, anidamiento cruzado, IDs duplicados y atributos mal citados: qué rompe y cómo se repara.",
+          "en": "Forgotten closings, crossed nesting, duplicate IDs, and badly quoted attributes: what breaks and how to repair it."
+        },
+        "estimatedMinutes": 13,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m16-l01"
+        ],
+        "objectives": [
+          {
+            "es": "Reconocer los errores que el navegador repara en silencio.",
+            "en": "Recognize errors the browser repairs silently."
+          },
+          {
+            "es": "Corregir anidamiento, atributos e identificadores sin cambiar el contenido.",
+            "en": "Fix nesting, attributes, and identifiers without changing content."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Los errores más caros son los que no se ven. Una etiqueta sin cerrar puede tragarse el resto del documento; un `id` duplicado rompe etiquetas y anclas; un atributo sin comillas se parte en varios atributos inventados.\n\nEl anidamiento cruzado es otra fuente de sorpresas: `<strong>` debe cerrarse antes que el párrafo que lo contiene. Si el orden se invierte, el navegador repara y el énfasis aparece donde no esperabas.",
+              "en": "The most expensive errors are the ones you cannot see. An unclosed tag can swallow the rest of the document; a duplicate `id` breaks labels and anchors; an unquoted attribute splits into several invented attributes.\n\nCrossed nesting is another source of surprises: `<strong>` must close before the paragraph that contains it. If the order is reversed, the browser repairs it and emphasis appears where you did not expect."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Los modelos de contenido también cuentan. Una lista contiene `li`; una tabla contiene filas y celdas; un `p` contiene texto y elementos en línea, no bloques. Cuando el modelo se rompe, el parser reordena o cierra elementos para producir un árbol que pueda representar.\n\nLa disciplina es simple: una etiqueta abierta, una cerrada; un identificador, un uso; un valor con espacios, entre comillas.",
+              "en": "Content models matter too. A list contains `li`; a table contains rows and cells; a `p` contains text and inline elements, not blocks. When the model breaks, the parser reorders or closes elements to produce a tree it can represent.\n\nThe discipline is simple: one tag opened, one closed; one identifier, one use; a value with spaces, quoted."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<!-- Roto -->\n<p><strong>Importante: lee las instrucciones</p></strong>\n<img src=foto del mar.svg alt=\"Vista del mar\">\n<section id=\"contacto\">...</section>\n<section id=\"contacto\">...</section>\n\n<!-- Corregido -->\n<p><strong>Importante:</strong> lee las instrucciones.</p>\n<img src=\"foto-del-mar.svg\" alt=\"Vista del mar\">\n<section id=\"contacto\">...</section>\n<section id=\"horario\">...</section>",
+            "caption": {
+              "es": "Cierre cruzado, atributo sin comillas e id duplicado.",
+              "en": "Crossed closing, unquoted attribute, and duplicate id."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "warning",
+            "title": {
+              "es": "Cuidado",
+              "en": "Watch out"
+            },
+            "body": {
+              "es": "Un `id` duplicado hace que `label for`, `aria-labelledby` y los enlaces internos apunten al primero que aparezca. El segundo queda inalcanzable.",
+              "en": "A duplicate `id` makes `label for`, `aria-labelledby`, and internal links point to the first one. The second becomes unreachable."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "Cada etiqueta abierta tiene su cierre en el orden correcto.",
+                "Cada `id` aparece una sola vez.",
+                "Los valores con espacios van entre comillas."
+              ],
+              "en": [
+                "Every opened tag has its closing in the correct order.",
+                "Every `id` appears only once.",
+                "Values with spaces are quoted."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Repara un documento con IDs duplicados y comprueba que cada campo conserva su etiqueta.",
+              "en": "Repair a document with duplicate IDs and check that each field keeps its label."
+            },
+            "exerciseId": "ex-m16-05"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El parser repara sin avisar, pero el resultado puede ser otro.",
+            "Los IDs duplicados rompen etiquetas y anclas.",
+            "Las comillas evitan atributos partidos."
+          ],
+          "en": [
+            "The parser repairs without warning, but the result may differ.",
+            "Duplicate IDs break labels and anchors.",
+            "Quotes prevent split attributes."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<img src=mi foto.svg alt=\"Foto\">",
+            "good": "<img src=\"mi-foto.svg\" alt=\"Foto\">",
+            "why": {
+              "es": "Sin comillas, el espacio separa atributos y `src` queda incompleto.",
+              "en": "Without quotes, the space separates attributes and `src` is incomplete."
+            }
+          },
+          {
+            "bad": "<label for=\"correo\">Correo</label><input id=\"correo\"><input id=\"correo\">",
+            "good": "<label for=\"correo\">Correo</label><input id=\"correo\"><label for=\"telefono\">Teléfono</label><input id=\"telefono\">",
+            "why": {
+              "es": "Dos controles con el mismo `id` no pueden distinguirse.",
+              "en": "Two controls with the same `id` cannot be distinguished."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Qué problema crea un `id` duplicado?",
+              "en": "What problem does a duplicate `id` create?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "Las referencias apuntan solo al primero",
+                  "en": "References point only to the first one"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "El navegador borra el segundo elemento",
+                  "en": "The browser deletes the second element"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "La página deja de cargar",
+                  "en": "The page stops loading"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "`getElementById` y las referencias ARIA resuelven al primer `id` encontrado.",
+              "en": "`getElementById` and ARIA references resolve to the first matching `id`."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m16-05",
+          "ex-m16-06",
+          "ex-m16-07"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "parsing HTML documents",
+            "tree construction",
+            "optional tags",
+            "the table element"
+          ],
+          "date": "2026-11-27"
+        }
+      },
+      {
+        "id": "m16-l03",
+        "moduleId": "m16",
+        "order": 3,
+        "title": {
+          "es": "Depurar y reparar marcado",
+          "en": "Debugging and repairing markup"
+        },
+        "summary": {
+          "es": "Un método para aislar el error, corregirlo y comprobar que no has roto otra cosa.",
+          "en": "A method to isolate the error, fix it, and check that nothing else broke."
+        },
+        "estimatedMinutes": 12,
+        "difficulty": "intermediate",
+        "prerequisites": [
+          "m16-l02"
+        ],
+        "objectives": [
+          {
+            "es": "Localizar el primer error real de un documento roto.",
+            "en": "Locate the first real error in a broken document."
+          },
+          {
+            "es": "Verificar la reparación con el árbol y las comprobaciones.",
+            "en": "Verify the repair with the tree and the checks."
+          }
+        ],
+        "sections": [
+          {
+            "id": "idea",
+            "type": "prose",
+            "title": {
+              "es": "La idea",
+              "en": "The idea"
+            },
+            "body": {
+              "es": "Depurar marcado es reducir incertidumbre. Empieza por el validador y por el árbol del DOM; después elimina contenido hasta que el error desaparezca; por último, vuelve a añadirlo por partes. El primer error suele explicar los siguientes.\n\nNo confundas «el navegador lo muestra» con «está bien». Una tabla sin `thead` se ve perfecta porque el parser inserta `tbody`, pero la estructura que anuncian las tecnologías de asistencia no es la que escribiste.",
+              "en": "Debugging markup is about reducing uncertainty. Start with the validator and the DOM tree; then remove content until the error disappears; finally, add it back in pieces. The first error usually explains the ones after it.\n\nDo not confuse \"the browser shows it\" with \"it is correct\". A table without `thead` looks perfect because the parser inserts `tbody`, but the structure announced by assistive technology is not the one you wrote."
+            }
+          },
+          {
+            "id": "contexto",
+            "type": "prose",
+            "title": {
+              "es": "Un paso más",
+              "en": "One step further"
+            },
+            "body": {
+              "es": "Repara de uno en uno y vuelve a comprobar. Un cambio de anidamiento puede arreglar un bloque y romper otro. Al final, revisa que el contenido sigue completo: la reparación más peligrosa es la que borra texto para que el árbol cierre.",
+              "en": "Repair one issue at a time and re-check. A nesting change can fix one block and break another. At the end, verify that the content is still complete: the most dangerous repair is the one that deletes text so the tree closes."
+            }
+          },
+          {
+            "id": "ejemplo",
+            "type": "code",
+            "title": {
+              "es": "Ejemplo",
+              "en": "Example"
+            },
+            "code": "<table>\n  <caption>Horario de apertura</caption>\n  <thead>\n    <tr>\n      <th scope=\"col\">Día</th>\n      <th scope=\"col\">Horario</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr><td>Lunes</td><td>9:00–18:00</td></tr>\n    <tr><td>Martes</td><td>9:00–18:00</td></tr>\n  </tbody>\n</table>",
+            "caption": {
+              "es": "Cabecera explícita, cuerpo explícito y título de tabla.",
+              "en": "Explicit header, explicit body, and a table caption."
+            }
+          },
+          {
+            "id": "recuerda",
+            "type": "callout",
+            "tone": "info",
+            "title": {
+              "es": "Método",
+              "en": "Method"
+            },
+            "body": {
+              "es": "Valida, inspecciona, reduce, corrige y vuelve a comprobar. En ese orden.",
+              "en": "Validate, inspect, reduce, fix, and re-check. In that order."
+            }
+          },
+          {
+            "id": "checklist",
+            "type": "checklist",
+            "title": {
+              "es": "Antes de seguir",
+              "en": "Before you move on"
+            },
+            "items": {
+              "es": [
+                "He localizado el primer error, no solo el último síntoma.",
+                "He comprobado el árbol después de corregir.",
+                "No se ha perdido contenido en la reparación."
+              ],
+              "en": [
+                "I found the first error, not only the last symptom.",
+                "I checked the tree after fixing.",
+                "No content was lost in the repair."
+              ]
+            }
+          },
+          {
+            "id": "practica",
+            "type": "try",
+            "title": {
+              "es": "Practica ahora",
+              "en": "Practice now"
+            },
+            "body": {
+              "es": "Elimina un cierre sobrante y comprueba que el documento vuelve a equilibrarse.",
+              "en": "Remove an extra closing tag and check that the document balances again."
+            },
+            "exerciseId": "ex-m16-08"
+          }
+        ],
+        "keyTakeaways": {
+          "es": [
+            "El primer error suele causar los siguientes.",
+            "El árbol del DOM es la fuente de verdad.",
+            "Repara de uno en uno y vuelve a comprobar."
+          ],
+          "en": [
+            "The first error usually causes the ones after it.",
+            "The DOM tree is the source of truth.",
+            "Fix one issue at a time and re-check."
+          ]
+        },
+        "commonMistakes": [
+          {
+            "bad": "<section><p>Texto</section></p>",
+            "good": "<section><p>Texto</p></section>",
+            "why": {
+              "es": "El cierre de section antes que el de p cruza el árbol.",
+              "en": "Closing section before p crosses the tree."
+            }
+          },
+          {
+            "bad": "<table><tr><td>Dato</td></tr></table>",
+            "good": "<table><thead><tr><th scope=\"col\">Dato</th></tr></thead><tbody><tr><td>Valor</td></tr></tbody></table>",
+            "why": {
+              "es": "El parser inserta `tbody`, pero no inventa cabeceras ni cuerpo explícitos.",
+              "en": "The parser inserts `tbody`, but it does not invent headers or an explicit body."
+            }
+          }
+        ],
+        "knowledgeCheck": [
+          {
+            "id": "kc1",
+            "type": "single-choice",
+            "prompt": {
+              "es": "¿Cuál es la fuente de verdad al depurar estructura?",
+              "en": "What is the source of truth when debugging structure?"
+            },
+            "options": [
+              {
+                "id": "a",
+                "text": {
+                  "es": "El DOM inspeccionado",
+                  "en": "The inspected DOM"
+                }
+              },
+              {
+                "id": "b",
+                "text": {
+                  "es": "El color del texto",
+                  "en": "The text color"
+                }
+              },
+              {
+                "id": "c",
+                "text": {
+                  "es": "El nombre del archivo",
+                  "en": "The file name"
+                }
+              }
+            ],
+            "answer": "a",
+            "explanation": {
+              "es": "El DOM refleja lo que el parser construyó realmente.",
+              "en": "The DOM reflects what the parser actually built."
+            }
+          }
+        ],
+        "exerciseIds": [
+          "ex-m16-08",
+          "ex-m16-09",
+          "ex-m16-10"
+        ],
+        "relatedLessonIds": [],
+        "reviewedAgainst": {
+          "source": "WHATWG HTML Living Standard",
+          "sections": [
+            "parsing HTML documents",
+            "tree construction",
+            "optional tags",
+            "the table element"
+          ],
+          "date": "2026-11-27"
+        }
+      }
+    ]
+  }
+}

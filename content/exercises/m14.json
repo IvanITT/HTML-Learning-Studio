@@ -1,0 +1,1368 @@
+{
+  "moduleId": "m14",
+  "exercises": [
+    {
+      "id": "ex-m14-01",
+      "moduleId": "m14",
+      "lessonId": "m14-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Pregunta plegable",
+        "en": "Collapsible question"
+      },
+      "brief": {
+        "es": "Crea una pregunta frecuente que se abra y se cierre sin JavaScript.",
+        "en": "Create a FAQ entry that opens and closes without JavaScript."
+      },
+      "task": {
+        "es": [
+          "Incluye: details con hijos summary",
+          "Incluye: Texto en summary"
+        ],
+        "en": [
+          "Include: details with summary children",
+          "Include: Text in summary"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Pregunta plegable</title>\n  </head>\n  <body>\n    <main>\n      <h1>Preguntas frecuentes</h1>\n      <div><p>¿Qué es HTML?</p></div>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "details",
+            "childSelector": "summary"
+          },
+          "label": {
+            "es": "details con hijos summary",
+            "en": "details with summary children"
+          },
+          "message": {
+            "es": "No se cumple: details con hijos summary.",
+            "en": "Not met: details with summary children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "summary",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en summary",
+            "en": "Text in summary"
+          },
+          "message": {
+            "es": "No se cumple: Texto en summary.",
+            "en": "Not met: Text in summary."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: details con hijos summary.",
+          "en": "Start with: details with summary children."
+        },
+        {
+          "es": "Después revisa: Texto en summary.",
+          "en": "Then check: Text in summary."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Pregunta plegable.",
+        "en": "Correct document. You practiced: Collapsible question."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Pregunta plegable</title>\n  </head>\n  <body>\n    <main>\n      <h1>Preguntas frecuentes</h1>\n      <details>\n        <summary>¿Qué es HTML?</summary>\n        <p>Un lenguaje de marcado para estructurar documentos.</p>\n      </details>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "details"
+      ],
+      "concepts": [
+        "details",
+        "summary"
+      ]
+    },
+    {
+      "id": "ex-m14-02",
+      "moduleId": "m14",
+      "lessonId": "m14-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Detalle abierto",
+        "en": "Open detail"
+      },
+      "brief": {
+        "es": "Muestra la información de envío abierta desde el principio.",
+        "en": "Show shipping information open from the start."
+      },
+      "task": {
+        "es": [
+          "Incluye: details con open",
+          "Incluye: details con hijos summary",
+          "Incluye: Texto en details"
+        ],
+        "en": [
+          "Include: details with open",
+          "Include: details with summary children",
+          "Include: Text in details"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Detalle abierto</title>\n  </head>\n  <body>\n    <main>\n      <h1>Envíos</h1>\n      <details>\n        <summary>Envío y devoluciones</summary>\n        <p>Los envíos tardan entre 2 y 4 días laborables.</p>\n      </details>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "details",
+            "name": "open",
+            "minCount": 1
+          },
+          "label": {
+            "es": "details con open",
+            "en": "details with open"
+          },
+          "message": {
+            "es": "No se cumple: details con open.",
+            "en": "Not met: details with open."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "details",
+            "childSelector": "summary"
+          },
+          "label": {
+            "es": "details con hijos summary",
+            "en": "details with summary children"
+          },
+          "message": {
+            "es": "No se cumple: details con hijos summary.",
+            "en": "Not met: details with summary children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "details",
+            "minLength": 15
+          },
+          "label": {
+            "es": "Texto en details",
+            "en": "Text in details"
+          },
+          "message": {
+            "es": "No se cumple: Texto en details.",
+            "en": "Not met: Text in details."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: details con open.",
+          "en": "Start with: details with open."
+        },
+        {
+          "es": "Después revisa: details con hijos summary.",
+          "en": "Then check: details with summary children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Detalle abierto.",
+        "en": "Correct document. You practiced: Open detail."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Detalle abierto</title>\n  </head>\n  <body>\n    <main>\n      <h1>Envíos</h1>\n      <details open>\n        <summary>Envío y devoluciones</summary>\n        <p>Los envíos tardan entre 2 y 4 días laborables.</p>\n      </details>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "details"
+      ],
+      "concepts": [
+        "details",
+        "open"
+      ]
+    },
+    {
+      "id": "ex-m14-03",
+      "moduleId": "m14",
+      "lessonId": "m14-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Dos detalles",
+        "en": "Two details"
+      },
+      "brief": {
+        "es": "Añade dos preguntas plegables con respuestas propias.",
+        "en": "Add two collapsible questions with their own answers."
+      },
+      "task": {
+        "es": [
+          "Incluye: Cantidad de details",
+          "Incluye: details con hijos summary",
+          "Incluye: Texto en p"
+        ],
+        "en": [
+          "Include: Count of details",
+          "Include: details with summary children",
+          "Include: Text in p"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dos detalles</title>\n  </head>\n  <body>\n    <main>\n      <h1>Ayuda</h1>\n      <details>\n        <summary>Horario de atención</summary>\n        <p>Abrimos de 9 a 18 horas.</p>\n      </details>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "details",
+            "min": 2,
+            "max": 3
+          },
+          "label": {
+            "es": "Cantidad de details",
+            "en": "Count of details"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de details.",
+            "en": "Not met: Count of details."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "details",
+            "childSelector": "summary"
+          },
+          "label": {
+            "es": "details con hijos summary",
+            "en": "details with summary children"
+          },
+          "message": {
+            "es": "No se cumple: details con hijos summary.",
+            "en": "Not met: details with summary children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "p",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en p",
+            "en": "Text in p"
+          },
+          "message": {
+            "es": "No se cumple: Texto en p.",
+            "en": "Not met: Text in p."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Cantidad de details.",
+          "en": "Start with: Count of details."
+        },
+        {
+          "es": "Después revisa: details con hijos summary.",
+          "en": "Then check: details with summary children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Dos detalles.",
+        "en": "Correct document. You practiced: Two details."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Dos detalles</title>\n  </head>\n  <body>\n    <main>\n      <h1>Ayuda</h1>\n      <details>\n        <summary>Horario de atención</summary>\n        <p>Abrimos de 9 a 18 horas.</p>\n      </details>\n      <details>\n        <summary>Contacto</summary>\n        <p>Escríbenos a hola@ejemplo.test.</p>\n      </details>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "details"
+      ],
+      "concepts": [
+        "details",
+        "summary"
+      ]
+    },
+    {
+      "id": "ex-m14-04",
+      "moduleId": "m14",
+      "lessonId": "m14-l02",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Diálogo visible",
+        "en": "Visible dialog"
+      },
+      "brief": {
+        "es": "Muestra un diálogo abierto con un mensaje de confirmación.",
+        "en": "Show an open dialog with a confirmation message."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento dialog",
+          "Incluye: dialog con open",
+          "Incluye: Texto en dialog"
+        ],
+        "en": [
+          "Include: dialog element",
+          "Include: dialog with open",
+          "Include: Text in dialog"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Diálogo visible</title>\n  </head>\n  <body>\n    <main>\n      <h1>Confirmación</h1>\n      <div>\n        <p>Los cambios se han guardado correctamente.</p>\n      </div>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "dialog"
+          },
+          "label": {
+            "es": "Elemento dialog",
+            "en": "dialog element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento dialog.",
+            "en": "Not met: dialog element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "dialog",
+            "name": "open",
+            "minCount": 1
+          },
+          "label": {
+            "es": "dialog con open",
+            "en": "dialog with open"
+          },
+          "message": {
+            "es": "No se cumple: dialog con open.",
+            "en": "Not met: dialog with open."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "dialog",
+            "minLength": 10
+          },
+          "label": {
+            "es": "Texto en dialog",
+            "en": "Text in dialog"
+          },
+          "message": {
+            "es": "No se cumple: Texto en dialog.",
+            "en": "Not met: Text in dialog."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento dialog.",
+          "en": "Start with: dialog element."
+        },
+        {
+          "es": "Después revisa: dialog con open.",
+          "en": "Then check: dialog with open."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Diálogo visible.",
+        "en": "Correct document. You practiced: Visible dialog."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Diálogo visible</title>\n  </head>\n  <body>\n    <main>\n      <h1>Confirmación</h1>\n      <dialog open>\n        <p>Los cambios se han guardado correctamente.</p>\n      </dialog>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "dialog"
+      ],
+      "concepts": [
+        "dialog",
+        "open"
+      ]
+    },
+    {
+      "id": "ex-m14-05",
+      "moduleId": "m14",
+      "lessonId": "m14-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Cerrar el diálogo",
+        "en": "Close the dialog"
+      },
+      "brief": {
+        "es": "Añade un formulario que cierre el diálogo sin navegar.",
+        "en": "Add a form that closes the dialog without navigating."
+      },
+      "task": {
+        "es": [
+          "Incluye: dialog con hijos form",
+          "Incluye: form con method",
+          "Incluye: Texto en button"
+        ],
+        "en": [
+          "Include: dialog with form children",
+          "Include: form with method",
+          "Include: Text in button"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cerrar el diálogo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Borradores</h1>\n      <dialog open>\n        <p>Esta acción no se puede deshacer.</p>\n        <form action=\"cerrar.html\">\n          <button>Cancelar</button>\n        </form>\n      </dialog>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "dialog",
+            "childSelector": "form"
+          },
+          "label": {
+            "es": "dialog con hijos form",
+            "en": "dialog with form children"
+          },
+          "message": {
+            "es": "No se cumple: dialog con hijos form.",
+            "en": "Not met: dialog with form children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "form",
+            "name": "method",
+            "equals": "dialog"
+          },
+          "label": {
+            "es": "form con method",
+            "en": "form with method"
+          },
+          "message": {
+            "es": "No se cumple: form con method.",
+            "en": "Not met: form with method."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "button",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en button",
+            "en": "Text in button"
+          },
+          "message": {
+            "es": "No se cumple: Texto en button.",
+            "en": "Not met: Text in button."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: dialog con hijos form.",
+          "en": "Start with: dialog with form children."
+        },
+        {
+          "es": "Después revisa: form con method.",
+          "en": "Then check: form with method."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Cerrar el diálogo.",
+        "en": "Correct document. You practiced: Close the dialog."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cerrar el diálogo</title>\n  </head>\n  <body>\n    <main>\n      <h1>Borradores</h1>\n      <dialog open aria-labelledby=\"titulo-dialogo\">\n        <h2 id=\"titulo-dialogo\">Eliminar borrador</h2>\n        <p>Esta acción no se puede deshacer.</p>\n        <form method=\"dialog\">\n          <button>Cancelar</button>\n        </form>\n      </dialog>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "dialog",
+        "forms"
+      ],
+      "concepts": [
+        "dialog",
+        "method dialog"
+      ]
+    },
+    {
+      "id": "ex-m14-06",
+      "moduleId": "m14",
+      "lessonId": "m14-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Diálogo con título",
+        "en": "Titled dialog"
+      },
+      "brief": {
+        "es": "Nombra el diálogo con el id de su encabezado.",
+        "en": "Name the dialog with the id of its heading."
+      },
+      "task": {
+        "es": [
+          "Incluye: dialog con aria-labelledby",
+          "Incluye: h2 con id",
+          "Incluye: IDs únicos"
+        ],
+        "en": [
+          "Include: dialog with aria-labelledby",
+          "Include: h2 with id",
+          "Include: Unique IDs"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Diálogo con título</title>\n  </head>\n  <body>\n    <main>\n      <h1>Pedidos</h1>\n      <dialog open>\n        <h2>Detalles del pedido</h2>\n        <p>El pedido llegará el martes.</p>\n      </dialog>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "dialog",
+            "name": "aria-labelledby",
+            "equals": "titulo-dialogo"
+          },
+          "label": {
+            "es": "dialog con aria-labelledby",
+            "en": "dialog with aria-labelledby"
+          },
+          "message": {
+            "es": "No se cumple: dialog con aria-labelledby.",
+            "en": "Not met: dialog with aria-labelledby."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "h2",
+            "name": "id",
+            "equals": "titulo-dialogo"
+          },
+          "label": {
+            "es": "h2 con id",
+            "en": "h2 with id"
+          },
+          "message": {
+            "es": "No se cumple: h2 con id.",
+            "en": "Not met: h2 with id."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.uniqueIds"
+          },
+          "label": {
+            "es": "IDs únicos",
+            "en": "Unique IDs"
+          },
+          "message": {
+            "es": "No se cumple: IDs únicos.",
+            "en": "Not met: Unique IDs."
+          },
+          "why": {
+            "es": "Los IDs deben ser únicos para que enlaces y etiquetas funcionen.",
+            "en": "IDs must be unique for links and labels to work."
+          },
+          "hint": {
+            "es": "Haz que cada `id` aparezca una sola vez.",
+            "en": "Make each `id` appear only once."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: dialog con aria-labelledby.",
+          "en": "Start with: dialog with aria-labelledby."
+        },
+        {
+          "es": "Después revisa: h2 con id.",
+          "en": "Then check: h2 with id."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Diálogo con título.",
+        "en": "Correct document. You practiced: Titled dialog."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Diálogo con título</title>\n  </head>\n  <body>\n    <main>\n      <h1>Pedidos</h1>\n      <dialog open aria-labelledby=\"titulo-dialogo\">\n        <h2 id=\"titulo-dialogo\">Detalles del pedido</h2>\n        <p>El pedido llegará el martes.</p>\n      </dialog>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "dialog",
+        "a11y"
+      ],
+      "concepts": [
+        "aria-labelledby",
+        "dialog"
+      ]
+    },
+    {
+      "id": "ex-m14-07",
+      "moduleId": "m14",
+      "lessonId": "m14-l03",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Progreso de descarga",
+        "en": "Download progress"
+      },
+      "brief": {
+        "es": "Indica un avance del 70 % con texto de respaldo.",
+        "en": "Indicate 70% progress with fallback text."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento progress",
+          "Incluye: progress con value",
+          "Incluye: progress con max"
+        ],
+        "en": [
+          "Include: progress element",
+          "Include: progress with value",
+          "Include: progress with max"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Progreso de descarga</title>\n  </head>\n  <body>\n    <main>\n      <h1>Descarga</h1>\n      <p>Progreso de la descarga:</p>\n      <div>70 %</div>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "progress"
+          },
+          "label": {
+            "es": "Elemento progress",
+            "en": "progress element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento progress.",
+            "en": "Not met: progress element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "progress",
+            "name": "value",
+            "equals": "70"
+          },
+          "label": {
+            "es": "progress con value",
+            "en": "progress with value"
+          },
+          "message": {
+            "es": "No se cumple: progress con value.",
+            "en": "Not met: progress with value."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "progress",
+            "name": "max",
+            "equals": "100"
+          },
+          "label": {
+            "es": "progress con max",
+            "en": "progress with max"
+          },
+          "message": {
+            "es": "No se cumple: progress con max.",
+            "en": "Not met: progress with max."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento progress.",
+          "en": "Start with: progress element."
+        },
+        {
+          "es": "Después revisa: progress con value.",
+          "en": "Then check: progress with value."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Progreso de descarga.",
+        "en": "Correct document. You practiced: Download progress."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Progreso de descarga</title>\n  </head>\n  <body>\n    <main>\n      <h1>Descarga</h1>\n      <p>Progreso de la descarga:</p>\n      <progress value=\"70\" max=\"100\">70 %</progress>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "progress"
+      ],
+      "concepts": [
+        "progress",
+        "value",
+        "max"
+      ]
+    },
+    {
+      "id": "ex-m14-08",
+      "moduleId": "m14",
+      "lessonId": "m14-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Medida de batería",
+        "en": "Battery measurement"
+      },
+      "brief": {
+        "es": "Representa una batería al 60 % dentro de un rango de 0 a 1.",
+        "en": "Represent a battery at 60% within a 0 to 1 range."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento meter",
+          "Incluye: meter con value",
+          "Incluye: meter con low",
+          "Incluye: meter con high"
+        ],
+        "en": [
+          "Include: meter element",
+          "Include: meter with value",
+          "Include: meter with low",
+          "Include: meter with high"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Medida de batería</title>\n  </head>\n  <body>\n    <main>\n      <h1>Dispositivo</h1>\n      <label for=\"bateria\">Nivel de batería</label>\n      <progress id=\"bateria\" value=\"60\" max=\"100\">60 %</progress>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "meter"
+          },
+          "label": {
+            "es": "Elemento meter",
+            "en": "meter element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento meter.",
+            "en": "Not met: meter element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meter",
+            "name": "value",
+            "equals": "0.6"
+          },
+          "label": {
+            "es": "meter con value",
+            "en": "meter with value"
+          },
+          "message": {
+            "es": "No se cumple: meter con value.",
+            "en": "Not met: meter with value."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meter",
+            "name": "low",
+            "equals": "0.3"
+          },
+          "label": {
+            "es": "meter con low",
+            "en": "meter with low"
+          },
+          "message": {
+            "es": "No se cumple: meter con low.",
+            "en": "Not met: meter with low."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "meter",
+            "name": "high",
+            "equals": "0.7"
+          },
+          "label": {
+            "es": "meter con high",
+            "en": "meter with high"
+          },
+          "message": {
+            "es": "No se cumple: meter con high.",
+            "en": "Not met: meter with high."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento meter.",
+          "en": "Start with: meter element."
+        },
+        {
+          "es": "Después revisa: meter con value.",
+          "en": "Then check: meter with value."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Medida de batería.",
+        "en": "Correct document. You practiced: Battery measurement."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Medida de batería</title>\n  </head>\n  <body>\n    <main>\n      <h1>Dispositivo</h1>\n      <label for=\"bateria\">Nivel de batería</label>\n      <meter id=\"bateria\" value=\"0.6\" min=\"0\" max=\"1\" low=\"0.3\" high=\"0.7\">60 %</meter>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "meter"
+      ],
+      "concepts": [
+        "meter",
+        "low",
+        "high"
+      ]
+    },
+    {
+      "id": "ex-m14-09",
+      "moduleId": "m14",
+      "lessonId": "m14-l04",
+      "order": 9,
+      "type": "complete",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Ayuda con progreso",
+        "en": "Help with progress"
+      },
+      "brief": {
+        "es": "Combina un detalle plegable con el progreso de una migración.",
+        "en": "Combine a collapsible detail with migration progress."
+      },
+      "task": {
+        "es": [
+          "Incluye: Elemento details",
+          "Incluye: details con hijos summary",
+          "Incluye: Elemento progress",
+          "Incluye: progress con value"
+        ],
+        "en": [
+          "Include: details element",
+          "Include: details with summary children",
+          "Include: progress element",
+          "Include: progress with value"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Ayuda con progreso</title>\n  </head>\n  <body>\n    <main>\n      <h1>Centro de ayuda</h1>\n      <p>Estado de la migración: 40 %.</p>\n    </main>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "details"
+          },
+          "label": {
+            "es": "Elemento details",
+            "en": "details element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento details.",
+            "en": "Not met: details element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "details",
+            "childSelector": "summary"
+          },
+          "label": {
+            "es": "details con hijos summary",
+            "en": "details with summary children"
+          },
+          "message": {
+            "es": "No se cumple: details con hijos summary.",
+            "en": "Not met: details with summary children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "progress"
+          },
+          "label": {
+            "es": "Elemento progress",
+            "en": "progress element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento progress.",
+            "en": "Not met: progress element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "progress",
+            "name": "value",
+            "equals": "40"
+          },
+          "label": {
+            "es": "progress con value",
+            "en": "progress with value"
+          },
+          "message": {
+            "es": "No se cumple: progress con value.",
+            "en": "Not met: progress with value."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Elemento details.",
+          "en": "Start with: details element."
+        },
+        {
+          "es": "Después revisa: details con hijos summary.",
+          "en": "Then check: details with summary children."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Ayuda con progreso.",
+        "en": "Correct document. You practiced: Help with progress."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Ayuda con progreso</title>\n  </head>\n  <body>\n    <main>\n      <h1>Centro de ayuda</h1>\n      <details>\n        <summary>Estado de la migración</summary>\n        <p>La migración avanza según el plan.</p>\n      </details>\n      <p>Progreso total:</p>\n      <progress value=\"40\" max=\"100\">40 %</progress>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "page"
+      ],
+      "concepts": [
+        "details",
+        "progress"
+      ]
+    },
+    {
+      "id": "ex-m14-10",
+      "moduleId": "m14",
+      "lessonId": "m14-l04",
+      "order": 10,
+      "type": "fix",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Interacción reparada",
+        "en": "Repaired interaction"
+      },
+      "brief": {
+        "es": "Sustituye la estructura rota por detalles y un diálogo con nombre.",
+        "en": "Replace the broken structure with details and a named dialog."
+      },
+      "task": {
+        "es": [
+          "Incluye: details con hijos summary",
+          "Incluye: Elemento dialog",
+          "Incluye: dialog con aria-labelledby",
+          "Incluye: Etiquetas equilibradas"
+        ],
+        "en": [
+          "Include: details with summary children",
+          "Include: dialog element",
+          "Include: dialog with aria-labelledby",
+          "Include: Balanced tags"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Interacción reparada</title>\n  </head>\n  <body>\n    <div>\n      <details>\n        <p>Pregunta sin summary.</p>\n      </details>\n      <dialog>\n        <p>Diálogo sin título.</p>\n    </div>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "details",
+            "childSelector": "summary"
+          },
+          "label": {
+            "es": "details con hijos summary",
+            "en": "details with summary children"
+          },
+          "message": {
+            "es": "No se cumple: details con hijos summary.",
+            "en": "Not met: details with summary children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.exists",
+            "selector": "dialog"
+          },
+          "label": {
+            "es": "Elemento dialog",
+            "en": "dialog element"
+          },
+          "message": {
+            "es": "No se cumple: Elemento dialog.",
+            "en": "Not met: dialog element."
+          },
+          "why": {
+            "es": "La estructura esperada necesita este elemento.",
+            "en": "The expected structure needs this element."
+          },
+          "hint": {
+            "es": "Revisa que el elemento exista y esté escrito correctamente.",
+            "en": "Check that the element exists and is spelled correctly."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "dialog",
+            "name": "aria-labelledby",
+            "minCount": 1
+          },
+          "label": {
+            "es": "dialog con aria-labelledby",
+            "en": "dialog with aria-labelledby"
+          },
+          "message": {
+            "es": "No se cumple: dialog con aria-labelledby.",
+            "en": "Not met: dialog with aria-labelledby."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "source.tagBalance"
+          },
+          "label": {
+            "es": "Etiquetas equilibradas",
+            "en": "Balanced tags"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas equilibradas.",
+            "en": "Not met: Balanced tags."
+          },
+          "why": {
+            "es": "El marcado equilibrado produce un DOM predecible.",
+            "en": "Balanced markup produces a predictable DOM."
+          },
+          "hint": {
+            "es": "Cierra las etiquetas en el orden correcto.",
+            "en": "Close tags in the correct order."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: details con hijos summary.",
+          "en": "Start with: details with summary children."
+        },
+        {
+          "es": "Después revisa: Elemento dialog.",
+          "en": "Then check: dialog element."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Interacción reparada.",
+        "en": "Correct document. You practiced: Repaired interaction."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Interacción reparada</title>\n  </head>\n  <body>\n    <main>\n      <h1>Interacción</h1>\n      <details>\n        <summary>¿Cómo funciona?</summary>\n        <p>Se abre y se cierra sin JavaScript.</p>\n      </details>\n      <dialog open aria-labelledby=\"titulo-dialogo\">\n        <h2 id=\"titulo-dialogo\">Aviso</h2>\n        <p>Contenido del diálogo.</p>\n      </dialog>\n    </main>\n  </body>\n</html>",
+      "tags": [
+        "interactive",
+        "fix",
+        "a11y"
+      ],
+      "concepts": [
+        "details",
+        "dialog",
+        "balance"
+      ]
+    }
+  ]
+}

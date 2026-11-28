@@ -1,0 +1,1336 @@
+{
+  "moduleId": "m11",
+  "exercises": [
+    {
+      "id": "ex-m11-01",
+      "moduleId": "m11",
+      "lessonId": "m11-l01",
+      "order": 1,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Etiqueta explícita",
+        "en": "Explicit label"
+      },
+      "brief": {
+        "es": "Asocia una etiqueta visible con su campo usando for e id.",
+        "en": "Associate a visible label with its field using for and id."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas de formulario",
+          "Incluye: label con for",
+          "Incluye: input con id"
+        ],
+        "en": [
+          "Include: Form labels",
+          "Include: label with for",
+          "Include: input with id"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Etiqueta explícita</title>\n  </head>\n  <body>\n    <form action=\"alta.html\" method=\"post\">\n      <p>Nombre completo</p>\n      <input type=\"text\" name=\"nombre\">\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "label",
+            "name": "for",
+            "equals": "nombre"
+          },
+          "label": {
+            "es": "label con for",
+            "en": "label with for"
+          },
+          "message": {
+            "es": "No se cumple: label con for.",
+            "en": "Not met: label with for."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "id",
+            "equals": "nombre"
+          },
+          "label": {
+            "es": "input con id",
+            "en": "input with id"
+          },
+          "message": {
+            "es": "No se cumple: input con id.",
+            "en": "Not met: input with id."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas de formulario.",
+          "en": "Start with: Form labels."
+        },
+        {
+          "es": "Después revisa: label con for.",
+          "en": "Then check: label with for."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Etiqueta explícita.",
+        "en": "Correct document. You practiced: Explicit label."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Etiqueta explícita</title>\n  </head>\n  <body>\n    <form action=\"alta.html\" method=\"post\">\n      <label for=\"nombre\">Nombre completo</label>\n      <input id=\"nombre\" type=\"text\" name=\"nombre\">\n      <button type=\"submit\">Enviar</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "a11y",
+        "labels"
+      ],
+      "concepts": [
+        "label",
+        "for",
+        "id"
+      ]
+    },
+    {
+      "id": "ex-m11-02",
+      "moduleId": "m11",
+      "lessonId": "m11-l01",
+      "order": 2,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Etiqueta envolvente",
+        "en": "Wrapping label"
+      },
+      "brief": {
+        "es": "Envuelve el campo con su etiqueta en lugar de usar for.",
+        "en": "Wrap the field with its label instead of using for."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas de formulario",
+          "Incluye: input dentro de label"
+        ],
+        "en": [
+          "Include: Form labels",
+          "Include: input inside label"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Etiqueta envolvente</title>\n  </head>\n  <body>\n    <form action=\"suscripcion.html\" method=\"post\">\n      <p>Correo electrónico</p>\n      <input type=\"email\" name=\"correo\">\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.parent",
+            "selector": "input",
+            "parentSelector": "label"
+          },
+          "label": {
+            "es": "input dentro de label",
+            "en": "input inside label"
+          },
+          "message": {
+            "es": "No se cumple: input dentro de label.",
+            "en": "Not met: input inside label."
+          },
+          "why": {
+            "es": "El elemento debe vivir dentro del contenedor adecuado.",
+            "en": "The element must live inside the right container."
+          },
+          "hint": {
+            "es": "Mueve el elemento dentro del contenedor adecuado.",
+            "en": "Move the element inside the right container."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas de formulario.",
+          "en": "Start with: Form labels."
+        },
+        {
+          "es": "Después revisa: input dentro de label.",
+          "en": "Then check: input inside label."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Etiqueta envolvente.",
+        "en": "Correct document. You practiced: Wrapping label."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Etiqueta envolvente</title>\n  </head>\n  <body>\n    <form action=\"suscripcion.html\" method=\"post\">\n      <label>Correo electrónico <input type=\"email\" name=\"correo\"></label>\n      <button type=\"submit\">Suscribirme</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "a11y",
+        "labels"
+      ],
+      "concepts": [
+        "label",
+        "wrapping"
+      ]
+    },
+    {
+      "id": "ex-m11-03",
+      "moduleId": "m11",
+      "lessonId": "m11-l01",
+      "order": 3,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Buscador sin texto visible",
+        "en": "Icon-only search"
+      },
+      "brief": {
+        "es": "Da un nombre accesible a un buscador que no muestra etiqueta.",
+        "en": "Give an accessible name to a search box with no visible label."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas de formulario",
+          "Incluye: input con aria-label",
+          "Incluye: input con name"
+        ],
+        "en": [
+          "Include: Form labels",
+          "Include: input with aria-label",
+          "Include: input with name"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Buscador sin texto visible</title>\n  </head>\n  <body>\n    <form action=\"buscar.html\" method=\"get\">\n      <input type=\"search\" name=\"q\" placeholder=\"Buscar\">\n      <button type=\"submit\">Buscar</button>\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "aria-label",
+            "pattern": "\\S"
+          },
+          "label": {
+            "es": "input con aria-label",
+            "en": "input with aria-label"
+          },
+          "message": {
+            "es": "No se cumple: input con aria-label.",
+            "en": "Not met: input with aria-label."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "name",
+            "equals": "q"
+          },
+          "label": {
+            "es": "input con name",
+            "en": "input with name"
+          },
+          "message": {
+            "es": "No se cumple: input con name.",
+            "en": "Not met: input with name."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas de formulario.",
+          "en": "Start with: Form labels."
+        },
+        {
+          "es": "Después revisa: input con aria-label.",
+          "en": "Then check: input with aria-label."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Buscador sin texto visible.",
+        "en": "Correct document. You practiced: Icon-only search."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Buscador sin texto visible</title>\n  </head>\n  <body>\n    <form action=\"buscar.html\" method=\"get\">\n      <input type=\"search\" name=\"q\" aria-label=\"Buscar en el sitio\">\n      <button type=\"submit\">Buscar</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "a11y"
+      ],
+      "concepts": [
+        "aria-label",
+        "search"
+      ]
+    },
+    {
+      "id": "ex-m11-04",
+      "moduleId": "m11",
+      "lessonId": "m11-l01",
+      "order": 4,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Tres campos nombrados",
+        "en": "Three named fields"
+      },
+      "brief": {
+        "es": "Etiqueta tres campos distintos sin dejar ninguno anónimo.",
+        "en": "Label three different fields and leave none anonymous."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas de formulario",
+          "Incluye: Cantidad de label",
+          "Incluye: label con for"
+        ],
+        "en": [
+          "Include: Form labels",
+          "Include: Count of label",
+          "Include: label with for"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tres campos nombrados</title>\n  </head>\n  <body>\n    <form action=\"perfil.html\" method=\"post\">\n      <input type=\"text\" name=\"nombre\">\n      <input type=\"email\" name=\"correo\">\n      <input type=\"tel\" name=\"telefono\">\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.count",
+            "selector": "label",
+            "min": 2,
+            "max": 4
+          },
+          "label": {
+            "es": "Cantidad de label",
+            "en": "Count of label"
+          },
+          "message": {
+            "es": "No se cumple: Cantidad de label.",
+            "en": "Not met: Count of label."
+          },
+          "why": {
+            "es": "La cantidad correcta evita duplicados y páginas ambiguas.",
+            "en": "The right count prevents duplicates and ambiguous pages."
+          },
+          "hint": {
+            "es": "Ajusta cuántos elementos de ese tipo aparecen.",
+            "en": "Adjust how many elements of that type appear."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "label",
+            "name": "for",
+            "minCount": 2
+          },
+          "label": {
+            "es": "label con for",
+            "en": "label with for"
+          },
+          "message": {
+            "es": "No se cumple: label con for.",
+            "en": "Not met: label with for."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas de formulario.",
+          "en": "Start with: Form labels."
+        },
+        {
+          "es": "Después revisa: Cantidad de label.",
+          "en": "Then check: Count of label."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Tres campos nombrados.",
+        "en": "Correct document. You practiced: Three named fields."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Tres campos nombrados</title>\n  </head>\n  <body>\n    <form action=\"perfil.html\" method=\"post\">\n      <label for=\"nombre\">Nombre</label>\n      <input id=\"nombre\" type=\"text\" name=\"nombre\">\n      <label for=\"correo\">Correo</label>\n      <input id=\"correo\" type=\"email\" name=\"correo\">\n      <label for=\"telefono\">Teléfono</label>\n      <input id=\"telefono\" type=\"tel\" name=\"telefono\">\n      <button type=\"submit\">Guardar perfil</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "a11y"
+      ],
+      "concepts": [
+        "label",
+        "for"
+      ]
+    },
+    {
+      "id": "ex-m11-05",
+      "moduleId": "m11",
+      "lessonId": "m11-l02",
+      "order": 5,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Correo obligatorio",
+        "en": "Required email"
+      },
+      "brief": {
+        "es": "Haz que el correo sea obligatorio y use el tipo correcto.",
+        "en": "Make email required and use the correct type."
+      },
+      "task": {
+        "es": [
+          "Incluye: input con required",
+          "Incluye: input con type",
+          "Incluye: Etiquetas de formulario"
+        ],
+        "en": [
+          "Include: input with required",
+          "Include: input with type",
+          "Include: Form labels"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Correo obligatorio</title>\n  </head>\n  <body>\n    <form action=\"alta.html\" method=\"post\">\n      <label for=\"correo\">Correo</label>\n      <input id=\"correo\" type=\"text\" name=\"correo\">\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "required"
+          },
+          "label": {
+            "es": "input con required",
+            "en": "input with required"
+          },
+          "message": {
+            "es": "No se cumple: input con required.",
+            "en": "Not met: input with required."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "type",
+            "equals": "email"
+          },
+          "label": {
+            "es": "input con type",
+            "en": "input with type"
+          },
+          "message": {
+            "es": "No se cumple: input con type.",
+            "en": "Not met: input with type."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: input con required.",
+          "en": "Start with: input with required."
+        },
+        {
+          "es": "Después revisa: input con type.",
+          "en": "Then check: input with type."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Correo obligatorio.",
+        "en": "Correct document. You practiced: Required email."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Correo obligatorio</title>\n  </head>\n  <body>\n    <form action=\"alta.html\" method=\"post\">\n      <label for=\"correo\">Correo</label>\n      <input id=\"correo\" type=\"email\" name=\"correo\" required>\n      <button type=\"submit\">Enviar</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "validation"
+      ],
+      "concepts": [
+        "required",
+        "email"
+      ]
+    },
+    {
+      "id": "ex-m11-06",
+      "moduleId": "m11",
+      "lessonId": "m11-l02",
+      "order": 6,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Código con formato",
+        "en": "Formatted code"
+      },
+      "brief": {
+        "es": "Exige un código con patrón y longitud mínima, explicando el formato.",
+        "en": "Require a patterned code with a minimum length, explaining the format."
+      },
+      "task": {
+        "es": [
+          "Incluye: input con pattern",
+          "Incluye: input con minlength",
+          "Incluye: Etiquetas de formulario"
+        ],
+        "en": [
+          "Include: input with pattern",
+          "Include: input with minlength",
+          "Include: Form labels"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Código con formato</title>\n  </head>\n  <body>\n    <form action=\"reserva.html\" method=\"post\">\n      <label for=\"codigo\">Código de reserva</label>\n      <input id=\"codigo\" type=\"text\" name=\"codigo\">\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "pattern",
+            "minCount": 1
+          },
+          "label": {
+            "es": "input con pattern",
+            "en": "input with pattern"
+          },
+          "message": {
+            "es": "No se cumple: input con pattern.",
+            "en": "Not met: input with pattern."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "minlength",
+            "equals": "6"
+          },
+          "label": {
+            "es": "input con minlength",
+            "en": "input with minlength"
+          },
+          "message": {
+            "es": "No se cumple: input con minlength.",
+            "en": "Not met: input with minlength."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: input con pattern.",
+          "en": "Start with: input with pattern."
+        },
+        {
+          "es": "Después revisa: input con minlength.",
+          "en": "Then check: input with minlength."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Código con formato.",
+        "en": "Correct document. You practiced: Formatted code."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Código con formato</title>\n  </head>\n  <body>\n    <form action=\"reserva.html\" method=\"post\">\n      <label for=\"codigo\">Código de reserva</label>\n      <input id=\"codigo\" type=\"text\" name=\"codigo\" pattern=\"[A-Z]{3}-[0-9]{2}\" minlength=\"6\" required aria-describedby=\"ayuda-codigo\">\n      <p id=\"ayuda-codigo\">Tres letras mayúsculas, un guion y dos dígitos.</p>\n      <button type=\"submit\">Reservar</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "validation"
+      ],
+      "concepts": [
+        "pattern",
+        "minlength"
+      ]
+    },
+    {
+      "id": "ex-m11-07",
+      "moduleId": "m11",
+      "lessonId": "m11-l02",
+      "order": 7,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Rango de edad",
+        "en": "Age range"
+      },
+      "brief": {
+        "es": "Limita la edad entre 18 y 99 con pasos de uno.",
+        "en": "Limit age between 18 and 99 in steps of one."
+      },
+      "task": {
+        "es": [
+          "Incluye: input con min",
+          "Incluye: input con max",
+          "Incluye: input con step",
+          "Incluye: Etiquetas de formulario"
+        ],
+        "en": [
+          "Include: input with min",
+          "Include: input with max",
+          "Include: input with step",
+          "Include: Form labels"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Rango de edad</title>\n  </head>\n  <body>\n    <form action=\"registro.html\" method=\"post\">\n      <label for=\"edad\">Edad</label>\n      <input id=\"edad\" type=\"number\" name=\"edad\">\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "min",
+            "equals": "18"
+          },
+          "label": {
+            "es": "input con min",
+            "en": "input with min"
+          },
+          "message": {
+            "es": "No se cumple: input con min.",
+            "en": "Not met: input with min."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "max",
+            "equals": "99"
+          },
+          "label": {
+            "es": "input con max",
+            "en": "input with max"
+          },
+          "message": {
+            "es": "No se cumple: input con max.",
+            "en": "Not met: input with max."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "step",
+            "equals": "1"
+          },
+          "label": {
+            "es": "input con step",
+            "en": "input with step"
+          },
+          "message": {
+            "es": "No se cumple: input con step.",
+            "en": "Not met: input with step."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: input con min.",
+          "en": "Start with: input with min."
+        },
+        {
+          "es": "Después revisa: input con max.",
+          "en": "Then check: input with max."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Rango de edad.",
+        "en": "Correct document. You practiced: Age range."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Rango de edad</title>\n  </head>\n  <body>\n    <form action=\"registro.html\" method=\"post\">\n      <label for=\"edad\">Edad</label>\n      <input id=\"edad\" type=\"number\" name=\"edad\" min=\"18\" max=\"99\" step=\"1\">\n      <button type=\"submit\">Continuar</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "validation"
+      ],
+      "concepts": [
+        "min",
+        "max",
+        "step"
+      ]
+    },
+    {
+      "id": "ex-m11-08",
+      "moduleId": "m11",
+      "lessonId": "m11-l03",
+      "order": 8,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Ayuda asociada",
+        "en": "Associated help"
+      },
+      "brief": {
+        "es": "Conecta una contraseña con el texto que explica su requisito.",
+        "en": "Connect a password with the text explaining its requirement."
+      },
+      "task": {
+        "es": [
+          "Incluye: input con aria-describedby",
+          "Incluye: p con id",
+          "Incluye: Etiquetas de formulario"
+        ],
+        "en": [
+          "Include: input with aria-describedby",
+          "Include: p with id",
+          "Include: Form labels"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Ayuda asociada</title>\n  </head>\n  <body>\n    <form action=\"alta.html\" method=\"post\">\n      <label for=\"clave\">Contraseña</label>\n      <input id=\"clave\" type=\"password\" name=\"clave\">\n      <p>Usa al menos 10 caracteres.</p>\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "aria-describedby",
+            "equals": "ayuda-clave"
+          },
+          "label": {
+            "es": "input con aria-describedby",
+            "en": "input with aria-describedby"
+          },
+          "message": {
+            "es": "No se cumple: input con aria-describedby.",
+            "en": "Not met: input with aria-describedby."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "p",
+            "name": "id",
+            "equals": "ayuda-clave"
+          },
+          "label": {
+            "es": "p con id",
+            "en": "p with id"
+          },
+          "message": {
+            "es": "No se cumple: p con id.",
+            "en": "Not met: p with id."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: input con aria-describedby.",
+          "en": "Start with: input with aria-describedby."
+        },
+        {
+          "es": "Después revisa: p con id.",
+          "en": "Then check: p with id."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Ayuda asociada.",
+        "en": "Correct document. You practiced: Associated help."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Ayuda asociada</title>\n  </head>\n  <body>\n    <form action=\"alta.html\" method=\"post\">\n      <label for=\"clave\">Contraseña</label>\n      <input id=\"clave\" type=\"password\" name=\"clave\" minlength=\"10\" aria-describedby=\"ayuda-clave\">\n      <p id=\"ayuda-clave\">Usa al menos 10 caracteres.</p>\n      <button type=\"submit\">Crear cuenta</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "a11y",
+        "validation"
+      ],
+      "concepts": [
+        "aria-describedby",
+        "help"
+      ]
+    },
+    {
+      "id": "ex-m11-09",
+      "moduleId": "m11",
+      "lessonId": "m11-l03",
+      "order": 9,
+      "type": "build",
+      "difficulty": 1,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Grupo de preferencias",
+        "en": "Preference group"
+      },
+      "brief": {
+        "es": "Agrupa dos casillas de contacto bajo un legend claro.",
+        "en": "Group two contact checkboxes under a clear legend."
+      },
+      "task": {
+        "es": [
+          "Incluye: fieldset con hijos legend",
+          "Incluye: Texto en legend",
+          "Incluye: Etiquetas de formulario"
+        ],
+        "en": [
+          "Include: fieldset with legend children",
+          "Include: Text in legend",
+          "Include: Form labels"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Grupo de preferencias</title>\n  </head>\n  <body>\n    <form action=\"preferencias.html\" method=\"post\">\n      <fieldset>\n        <input type=\"checkbox\" name=\"email\">\n        <input type=\"checkbox\" name=\"sms\">\n      </fieldset>\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "fieldset",
+            "childSelector": "legend"
+          },
+          "label": {
+            "es": "fieldset con hijos legend",
+            "en": "fieldset with legend children"
+          },
+          "message": {
+            "es": "No se cumple: fieldset con hijos legend.",
+            "en": "Not met: fieldset with legend children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.text",
+            "selector": "legend",
+            "minLength": 5
+          },
+          "label": {
+            "es": "Texto en legend",
+            "en": "Text in legend"
+          },
+          "message": {
+            "es": "No se cumple: Texto en legend.",
+            "en": "Not met: Text in legend."
+          },
+          "why": {
+            "es": "El contenido textual es lo que las personas leen y los lectores anuncian.",
+            "en": "Text content is what people read and screen readers announce."
+          },
+          "hint": {
+            "es": "Añade texto suficiente y con sentido.",
+            "en": "Add enough meaningful text."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: fieldset con hijos legend.",
+          "en": "Start with: fieldset with legend children."
+        },
+        {
+          "es": "Después revisa: Texto en legend.",
+          "en": "Then check: Text in legend."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Grupo de preferencias.",
+        "en": "Correct document. You practiced: Preference group."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Grupo de preferencias</title>\n  </head>\n  <body>\n    <form action=\"preferencias.html\" method=\"post\">\n      <fieldset>\n        <legend>Preferencias de contacto</legend>\n        <input id=\"email\" type=\"checkbox\" name=\"email\">\n        <label for=\"email\">Correo electrónico</label>\n        <input id=\"sms\" type=\"checkbox\" name=\"sms\">\n        <label for=\"sms\">Mensaje de texto</label>\n      </fieldset>\n      <button type=\"submit\">Guardar preferencias</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "a11y",
+        "fieldset"
+      ],
+      "concepts": [
+        "fieldset",
+        "legend"
+      ]
+    },
+    {
+      "id": "ex-m11-10",
+      "moduleId": "m11",
+      "lessonId": "m11-l03",
+      "order": 10,
+      "type": "complete",
+      "difficulty": 2,
+      "estimatedMinutes": 6,
+      "title": {
+        "es": "Cuenta accesible",
+        "en": "Accessible account form"
+      },
+      "brief": {
+        "es": "Reúne grupo, etiquetas, campos obligatorios y ayuda asociada.",
+        "en": "Combine a group, labels, required fields, and associated help."
+      },
+      "task": {
+        "es": [
+          "Incluye: Etiquetas de formulario",
+          "Incluye: input con required",
+          "Incluye: form con hijos fieldset",
+          "Incluye: input con aria-describedby"
+        ],
+        "en": [
+          "Include: Form labels",
+          "Include: input with required",
+          "Include: form with fieldset children",
+          "Include: input with aria-describedby"
+        ]
+      },
+      "starter": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cuenta accesible</title>\n  </head>\n  <body>\n    <form action=\"alta.html\" method=\"post\">\n      <input type=\"text\" name=\"nombre\">\n      <input type=\"email\" name=\"correo\">\n    </form>\n  </body>\n</html>",
+      "requirements": [
+        {
+          "id": "r1",
+          "required": true,
+          "check": {
+            "type": "a11y.formLabel"
+          },
+          "label": {
+            "es": "Etiquetas de formulario",
+            "en": "Form labels"
+          },
+          "message": {
+            "es": "No se cumple: Etiquetas de formulario.",
+            "en": "Not met: Form labels."
+          },
+          "why": {
+            "es": "Cada control necesita un nombre accesible.",
+            "en": "Every control needs an accessible name."
+          },
+          "hint": {
+            "es": "Asocia una etiqueta al control con `for`/`id`, envoltura o `aria-label`.",
+            "en": "Associate a label with `for`/`id`, wrapping, or `aria-label`."
+          }
+        },
+        {
+          "id": "r2",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "required",
+            "minCount": 2
+          },
+          "label": {
+            "es": "input con required",
+            "en": "input with required"
+          },
+          "message": {
+            "es": "No se cumple: input con required.",
+            "en": "Not met: input with required."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        },
+        {
+          "id": "r3",
+          "required": true,
+          "check": {
+            "type": "element.child",
+            "selector": "form",
+            "childSelector": "fieldset"
+          },
+          "label": {
+            "es": "form con hijos fieldset",
+            "en": "form with fieldset children"
+          },
+          "message": {
+            "es": "No se cumple: form con hijos fieldset.",
+            "en": "Not met: form with fieldset children."
+          },
+          "why": {
+            "es": "La relación padre-hijo correcta conserva el significado.",
+            "en": "The correct parent-child relationship preserves meaning."
+          },
+          "hint": {
+            "es": "Coloca el hijo directo dentro del padre correcto.",
+            "en": "Place the direct child inside the right parent."
+          }
+        },
+        {
+          "id": "r4",
+          "required": true,
+          "check": {
+            "type": "element.attr",
+            "selector": "input",
+            "name": "aria-describedby",
+            "minCount": 1
+          },
+          "label": {
+            "es": "input con aria-describedby",
+            "en": "input with aria-describedby"
+          },
+          "message": {
+            "es": "No se cumple: input con aria-describedby.",
+            "en": "Not met: input with aria-describedby."
+          },
+          "why": {
+            "es": "El atributo aporta información necesaria para este elemento.",
+            "en": "The attribute provides information this element needs."
+          },
+          "hint": {
+            "es": "Revisa el nombre y el valor del atributo.",
+            "en": "Check the attribute name and value."
+          }
+        }
+      ],
+      "hints": [
+        {
+          "es": "Empieza por: Etiquetas de formulario.",
+          "en": "Start with: Form labels."
+        },
+        {
+          "es": "Después revisa: input con required.",
+          "en": "Then check: input with required."
+        }
+      ],
+      "successMessage": {
+        "es": "Documento correcto. Has practicado: Cuenta accesible.",
+        "en": "Correct document. You practiced: Accessible account form."
+      },
+      "solution": "<!DOCTYPE html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Práctica: Cuenta accesible</title>\n  </head>\n  <body>\n    <form action=\"alta.html\" method=\"post\">\n      <fieldset>\n        <legend>Datos de la cuenta</legend>\n        <label for=\"nombre\">Nombre</label>\n        <input id=\"nombre\" type=\"text\" name=\"nombre\" required>\n        <label for=\"correo\">Correo</label>\n        <input id=\"correo\" type=\"email\" name=\"correo\" required aria-describedby=\"ayuda-correo\">\n      </fieldset>\n      <p id=\"ayuda-correo\">Usaremos el correo solo para confirmar la cuenta.</p>\n      <button type=\"submit\">Crear cuenta</button>\n    </form>\n  </body>\n</html>",
+      "tags": [
+        "forms",
+        "a11y",
+        "validation"
+      ],
+      "concepts": [
+        "label",
+        "required",
+        "fieldset"
+      ]
+    }
+  ]
+}
